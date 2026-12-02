@@ -1,0 +1,825 @@
+public final class com/davils/konfig/store/Coalescing : com/davils/kore/core/validation/Validatable {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDebounce-UwyO8pc ()J
+	public final fun getMaxDelay-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/konfig/store/CoalescingBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getDebounce-UwyO8pc ()J
+	public final fun getMaxDelay-UwyO8pc ()J
+	public final fun setDebounce-LRDsOJo (J)V
+	public final fun setMaxDelay-LRDsOJo (J)V
+}
+
+public final class com/davils/konfig/store/Config {
+	public final fun backup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun downgrade (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun flush (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getChanges ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getDefinition ()Lcom/davils/konfig/core/ConfigDefinition;
+	public final fun getPendingRestart ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getValue ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getWarnings ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun history (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun inspect ()Lcom/davils/konfig/store/ConfigInspection;
+	public final fun isClosed ()Z
+	public final fun isDegraded ()Z
+	public final fun isWritable ()Z
+	public final fun originOf (Lcom/davils/kaml/document/pointer/JsonPointer;)Lcom/davils/konfig/core/origin/ConfigOrigin;
+	public final fun reload (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun reset-vixiutE (Lcom/davils/kaml/document/pointer/JsonPointer;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun reset-vixiutE$default (Lcom/davils/konfig/store/Config;Lcom/davils/kaml/document/pointer/JsonPointer;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun restore (Lcom/davils/konfig/store/history/ConfigSnapshot;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun rollback (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun select (Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/flow/Flow;
+	public fun toString ()Ljava/lang/String;
+	public final fun update-d00wzlY (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun update-d00wzlY$default (Lcom/davils/konfig/store/Config;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/store/ConfigCollection {
+	public final fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getDefinition ()Lcom/davils/konfig/core/ConfigDefinition;
+	public final fun getDirectory ()Ljava/lang/String;
+	public final fun getItems ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getRefused ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun isClosed ()Z
+	public final fun put (Ljava/lang/String;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun refresh (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class com/davils/konfig/store/ConfigEvent : com/davils/konfetti/core/Event {
+	public static final field Companion Lcom/davils/konfig/store/ConfigEvent$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDefinition ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$Closed : com/davils/konfig/store/ConfigEvent {
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$Companion {
+	public final fun getTOPIC ()Lcom/davils/konfetti/core/TopicKey;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$ManifestQuarantined : com/davils/konfig/store/ConfigEvent {
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$OpenFailed : com/davils/konfig/store/ConfigEvent {
+	public final fun getOutcome ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$Opened : com/davils/konfig/store/ConfigEvent {
+	public final fun getResources ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$PendingDropped : com/davils/konfig/store/ConfigEvent {
+	public final fun getOutcome ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$Quarantined : com/davils/konfig/store/ConfigEvent {
+	public final fun getQuarantine ()Ljava/lang/String;
+	public final fun getResource ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$Recovered : com/davils/konfig/store/ConfigEvent {
+	public final fun getOutcome ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$ReloadFailed : com/davils/konfig/store/ConfigEvent {
+	public final fun getOutcome ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$Reloaded : com/davils/konfig/store/ConfigEvent {
+	public final fun getChanges ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$Restored : com/davils/konfig/store/ConfigEvent {
+	public final fun getSnapshot ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$SnapshotRefused : com/davils/konfig/store/ConfigEvent {
+	public final fun getCode ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$WriteFailed : com/davils/konfig/store/ConfigEvent {
+	public final fun getOutcome ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigEvent$Written : com/davils/konfig/store/ConfigEvent {
+	public final fun getCause ()Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public final fun getResources ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigInspection {
+	public final fun getId ()Ljava/lang/String;
+	public final fun getPendingRestart ()Ljava/util/List;
+	public final fun getResources ()Ljava/util/List;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getVersion ()I
+	public final fun getWarnings ()Ljava/util/List;
+	public final fun isDegraded ()Z
+	public final fun isWritable ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/store/ConfigResult {
+}
+
+public final class com/davils/konfig/store/ConfigResult$Applied : com/davils/konfig/store/ConfigResult {
+	public final fun getChanges ()Ljava/util/List;
+	public final fun getDiagnostics ()Ljava/util/List;
+	public final fun getShadowed ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigResult$Closed : com/davils/konfig/store/ConfigResult {
+	public static final field INSTANCE Lcom/davils/konfig/store/ConfigResult$Closed;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigResult$Conflict : com/davils/konfig/store/ConfigResult {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResource ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigResult$Failed : com/davils/konfig/store/ConfigResult {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/konfig/store/storage/StorageFailure;
+	public final fun getResource ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigResult$LimitExceeded : com/davils/konfig/store/ConfigResult {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLimit ()J
+	public final fun getResource ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigResult$ReadOnly : com/davils/konfig/store/ConfigResult {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigResult$Recorded : com/davils/konfig/store/ConfigResult {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSnapshot ()Lcom/davils/konfig/store/history/ConfigSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigResult$Rejected : com/davils/konfig/store/ConfigResult {
+	public final fun getDiagnostics ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigResult$Unchanged : com/davils/konfig/store/ConfigResult {
+	public static final field INSTANCE Lcom/davils/konfig/store/ConfigResult$Unchanged;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigStore : com/davils/kollect/core/health/HealthIndicator {
+	public fun check (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun collection (Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/String;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun collection$default (Lcom/davils/konfig/store/ConfigStore;Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/String;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getConfigs ()Ljava/util/List;
+	public final fun getConfiguration ()Lcom/davils/konfig/store/ConfigStoreConfiguration;
+	public final fun isClosed ()Z
+	public final fun open (Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun open$default (Lcom/davils/konfig/store/ConfigStore;Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigStoreBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getChangeBuffer ()I
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getEnvironment ()Lcom/davils/knot/environment/Environment;
+	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
+	public final fun getLockTimeout-UwyO8pc ()J
+	public final fun getMaxResourceSize ()J
+	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
+	public final fun getScope ()Lkotlinx/coroutines/CoroutineScope;
+	public final fun getStorage ()Lcom/davils/konfig/store/storage/ConfigStorage;
+	public final fun getWatchDebounce-UwyO8pc ()J
+	public final fun history (Lkotlin/jvm/functions/Function1;)V
+	public final fun isWatching ()Z
+	public final fun secrets (Lkotlin/jvm/functions/Function1;)V
+	public final fun setChangeBuffer (I)V
+	public final fun setClock (Lkotlin/time/Clock;)V
+	public final fun setEnvironment (Lcom/davils/knot/environment/Environment;)V
+	public final fun setEvents (Lcom/davils/konfetti/core/EventBus;)V
+	public final fun setLockTimeout-LRDsOJo (J)V
+	public final fun setMaxResourceSize (J)V
+	public final fun setMeters (Lcom/davils/kollect/core/MeterRegistry;)V
+	public final fun setStorage (Lcom/davils/konfig/store/storage/ConfigStorage;)V
+	public final fun setWatchDebounce-LRDsOJo (J)V
+	public final fun setWatching (Z)V
+}
+
+public final class com/davils/konfig/store/ConfigStoreConfiguration : com/davils/kore/core/validation/Validatable {
+	public final fun getChangeBuffer ()I
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getEnvironment ()Lcom/davils/knot/environment/Environment;
+	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
+	public final fun getHistory ()Lcom/davils/konfig/store/history/HistoryPolicy;
+	public final fun getLockTimeout-UwyO8pc ()J
+	public final fun getMaxResourceSize ()J
+	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
+	public final fun getScope ()Lkotlinx/coroutines/CoroutineScope;
+	public final fun getSecrets ()Lcom/davils/konfig/store/SecretOptions;
+	public final fun getStorage ()Lcom/davils/konfig/store/storage/ConfigStorage;
+	public final fun getWatchDebounce-UwyO8pc ()J
+	public final fun isWatching ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/konfig/store/ConfigStoreShutdownsKt {
+	public static final fun configStore-exY8QGI (Lcom/davils/knot/shutdown/ShutdownPlanBuilder;Lcom/davils/konfig/store/ConfigStore;JLjava/lang/String;)V
+	public static synthetic fun configStore-exY8QGI$default (Lcom/davils/knot/shutdown/ShutdownPlanBuilder;Lcom/davils/konfig/store/ConfigStore;JLjava/lang/String;ILjava/lang/Object;)V
+}
+
+public final class com/davils/konfig/store/ConfigStoresKt {
+	public static final fun configStore (Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;)Lcom/davils/konfig/store/ConfigStore;
+}
+
+public abstract interface class com/davils/konfig/store/ConfigUpdate {
+}
+
+public final class com/davils/konfig/store/ConfigUpdate$Changed : com/davils/konfig/store/ConfigUpdate {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChanges ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/ConfigUpdate$Resynchronized : com/davils/konfig/store/ConfigUpdate {
+	public static final field INSTANCE Lcom/davils/konfig/store/ConfigUpdate$Resynchronized;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/FileSecretsKt {
+	public static final field FILE_SCHEME Ljava/lang/String;
+	public static final fun fileSecrets (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;J)Lcom/davils/konfig/core/secret/SecretResolver;
+	public static synthetic fun fileSecrets$default (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;JILjava/lang/Object;)Lcom/davils/konfig/core/secret/SecretResolver;
+}
+
+public final class com/davils/konfig/store/InspectedResource {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAt ()Lcom/davils/kaml/document/pointer/JsonPointer;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getProfile ()Ljava/lang/String;
+	public final fun getRole ()Lcom/davils/konfig/core/layer/LayerRole;
+	public final fun getScope-4ne-Qm0 ()Ljava/lang/String;
+	public final fun getVersion ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public final fun isNewer ()Z
+	public final fun isPresent ()Z
+	public final fun isWritable ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/OnCorrupt : java/lang/Enum {
+	public static final field Fail Lcom/davils/konfig/store/OnCorrupt;
+	public static final field Quarantine Lcom/davils/konfig/store/OnCorrupt;
+	public static final field Reset Lcom/davils/konfig/store/OnCorrupt;
+	public static final field Restore Lcom/davils/konfig/store/OnCorrupt;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/store/OnCorrupt;
+	public static fun values ()[Lcom/davils/konfig/store/OnCorrupt;
+}
+
+public final class com/davils/konfig/store/OnNewer : java/lang/Enum {
+	public static final field Fail Lcom/davils/konfig/store/OnNewer;
+	public static final field ReadOnly Lcom/davils/konfig/store/OnNewer;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/store/OnNewer;
+	public static fun values ()[Lcom/davils/konfig/store/OnNewer;
+}
+
+public abstract interface class com/davils/konfig/store/Opening {
+}
+
+public final class com/davils/konfig/store/Opening$Corrupt : com/davils/konfig/store/Opening {
+	public final fun getDiagnostics ()Ljava/util/List;
+	public final fun getResource ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/Opening$Invalid : com/davils/konfig/store/Opening {
+	public final fun getDiagnostics ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/Opening$Opened : com/davils/konfig/store/Opening {
+	public final fun getConfig ()Lcom/davils/konfig/store/Config;
+	public final fun getWarnings ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/Opening$TooNew : com/davils/konfig/store/Opening {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResource ()Ljava/lang/String;
+	public final fun getStored ()I
+	public final fun getSupported ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/Opening$Unavailable : com/davils/konfig/store/Opening {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/konfig/store/storage/StorageFailure;
+	public final fun getResource ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/OpeningBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public final fun allowInclude (Ljava/lang/String;)V
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun coalescing (Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun coalescing$default (Lcom/davils/konfig/store/OpeningBuilder;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public final fun getEnvironmentPrefix ()Ljava/lang/String;
+	public final fun getOnCorrupt ()Lcom/davils/konfig/store/OnCorrupt;
+	public final fun getOnNewer ()Lcom/davils/konfig/store/OnNewer;
+	public final fun getWriteTo-w7evnlI ()Ljava/lang/String;
+	public final fun isDefaultElided ()Z
+	public final fun override (Lcom/davils/kaml/document/pointer/JsonPointer;Ljava/lang/String;)V
+	public final fun profiles ([Ljava/lang/String;)V
+	public final fun scope-E7vAYVE (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun scope-E7vAYVE$default (Lcom/davils/konfig/store/OpeningBuilder;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public final fun setDefaultElided (Z)V
+	public final fun setEnvironmentPrefix (Ljava/lang/String;)V
+	public final fun setOnCorrupt (Lcom/davils/konfig/store/OnCorrupt;)V
+	public final fun setOnNewer (Lcom/davils/konfig/store/OnNewer;)V
+	public final fun setWriteTo-H6OiNxw (Ljava/lang/String;)V
+}
+
+public final class com/davils/konfig/store/OpeningOptions : com/davils/kore/core/validation/Validatable {
+	public final fun getCoalescing ()Lcom/davils/konfig/store/Coalescing;
+	public final fun getEnvironmentPrefix ()Ljava/lang/String;
+	public final fun getIncludeSchemes ()Ljava/util/Set;
+	public final fun getOnCorrupt ()Lcom/davils/konfig/store/OnCorrupt;
+	public final fun getOnNewer ()Lcom/davils/konfig/store/OnNewer;
+	public final fun getOverrides ()Ljava/util/Map;
+	public final fun getProfiles ()Ljava/util/List;
+	public final fun getScopes ()Ljava/util/List;
+	public final fun getWriteTo-w7evnlI ()Ljava/lang/String;
+	public final fun isDefaultElided ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/konfig/store/ScopeBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getAt ()Lcom/davils/kaml/document/pointer/JsonPointer;
+	public final fun getResource ()Ljava/lang/String;
+	public final fun getScope-4ne-Qm0 ()Ljava/lang/String;
+	public final fun isReadOnly ()Z
+	public final fun setAt (Lcom/davils/kaml/document/pointer/JsonPointer;)V
+	public final fun setReadOnly (Z)V
+}
+
+public final class com/davils/konfig/store/ScopeOptions : com/davils/kore/core/validation/Validatable {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAt ()Lcom/davils/kaml/document/pointer/JsonPointer;
+	public final fun getResource ()Ljava/lang/String;
+	public final fun getScope-4ne-Qm0 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isReadOnly ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/konfig/store/SecretOptions : com/davils/kore/core/validation/Validatable {
+	public final fun getResolvers ()Ljava/util/List;
+	public final fun getTimeout-UwyO8pc ()J
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/konfig/store/SecretsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getTimeout-UwyO8pc ()J
+	public final fun resolver (Lcom/davils/konfig/core/secret/SecretResolver;)V
+	public final fun setTimeout-LRDsOJo (J)V
+}
+
+public final class com/davils/konfig/store/StoreLimits {
+	public static final field HARD_HISTORY_ENTRIES I
+	public static final field HARD_HISTORY_SIZE J
+	public static final field HARD_KEYS I
+	public static final field HARD_PENDING_CHANGES I
+	public static final field HARD_RESOURCE_SIZE J
+	public static final field HARD_SECRET_SIZE J
+	public static final field HARD_VALUE_LENGTH I
+	public static final field INSTANCE Lcom/davils/konfig/store/StoreLimits;
+	public static final field MAX_COLLECTION_ITEMS I
+	public static final field MAX_HISTORY_ENTRIES I
+	public static final field MAX_HISTORY_SIZE J
+	public static final field MAX_ITEM_NAME_LENGTH I
+	public static final field MAX_JOURNAL_LENGTH I
+	public static final field MAX_KEYS I
+	public static final field MAX_LABEL_LENGTH I
+	public static final field MAX_LISTED_RESOURCES I
+	public static final field MAX_MANIFEST_LENGTH I
+	public static final field MAX_OPEN I
+	public static final field MAX_PENDING_CHANGES I
+	public static final field MAX_PROFILES I
+	public static final field MAX_QUARANTINE_ATTEMPTS I
+	public static final field MAX_RESOURCE_NAME_LENGTH I
+	public static final field MAX_RESOURCE_SIZE J
+	public static final field MAX_RETIRED_GENERATIONS I
+	public static final field MAX_SCOPES I
+	public static final field MAX_SECRET_SIZE J
+	public static final field MAX_VALUE_LENGTH I
+	public final fun getDEFAULT_LOCK_TIMEOUT-UwyO8pc ()J
+	public final fun getMAX_LOCK_TIMEOUT-UwyO8pc ()J
+}
+
+public final class com/davils/konfig/store/StoreViolationCodes {
+	public static final field INSTANCE Lcom/davils/konfig/store/StoreViolationCodes;
+	public final fun getINCLUDE_CYCLE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINCLUDE_DENIED-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINCLUDE_LIMIT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINCLUDE_MISSING-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_LIMIT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_NAME-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_POINTER-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_PREFIX-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_PROFILE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_RESOURCE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_SCOPE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_SETTING-J_S2PC0 ()Ljava/lang/String;
+	public final fun getJOURNAL_TOO_LARGE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getMANIFEST_TOO_LARGE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTOO_LARGE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTOO_MANY-J_S2PC0 ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/history/ConfigSnapshot {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAt ()Lkotlin/time/Instant;
+	public final fun getCause ()Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getResources ()Ljava/util/List;
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/history/HistoryBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getGrace-UwyO8pc ()J
+	public final fun getMaxAge-UwyO8pc ()J
+	public final fun getMaxEntries ()I
+	public final fun getMaxSize ()J
+	public final fun isEnabled ()Z
+	public final fun setEnabled (Z)V
+	public final fun setGrace-LRDsOJo (J)V
+	public final fun setMaxAge-LRDsOJo (J)V
+	public final fun setMaxEntries (I)V
+	public final fun setMaxSize (J)V
+}
+
+public final class com/davils/konfig/store/history/HistoryPolicy : com/davils/kore/core/validation/Validatable {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGrace-UwyO8pc ()J
+	public final fun getMaxAge-UwyO8pc ()J
+	public final fun getMaxEntries ()I
+	public final fun getMaxSize ()J
+	public fun hashCode ()I
+	public final fun isEnabled ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public abstract interface class com/davils/konfig/store/storage/ConfigStorage {
+	public fun canonicalOf (Lcom/davils/konfig/store/storage/Resource;Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun delete-rkFFN8E (Lcom/davils/konfig/store/storage/Resource;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getKind ()Ljava/lang/String;
+	public abstract fun isReadOnly ()Z
+	public abstract fun list (Lcom/davils/konfig/store/storage/ResourceArea;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun lock-8Mi8wO0 (Lcom/davils/konfig/store/storage/Resource;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun read (Lcom/davils/konfig/store/storage/Resource;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun watch ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun write-kuA9DAs (Lcom/davils/konfig/store/storage/Resource;Ljava/lang/String;Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/store/storage/FileStoragesKt {
+	public static final fun fileStorage (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;Lcom/davils/katalog/core/path/Path;)Lcom/davils/konfig/store/storage/ConfigStorage;
+}
+
+public abstract interface class com/davils/konfig/store/storage/KeyValueChange {
+}
+
+public final class com/davils/konfig/store/storage/KeyValueChange$Changed : com/davils/konfig/store/storage/KeyValueChange {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/KeyValueChange$Resynchronized : com/davils/konfig/store/storage/KeyValueChange {
+	public static final field INSTANCE Lcom/davils/konfig/store/storage/KeyValueChange$Resynchronized;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/store/storage/KeyValueListing {
+}
+
+public final class com/davils/konfig/store/storage/KeyValueListing$Failed : com/davils/konfig/store/storage/KeyValueListing {
+	public fun <init> (Lcom/davils/konfig/store/storage/StorageFailure;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/konfig/store/storage/StorageFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/KeyValueListing$Listed : com/davils/konfig/store/storage/KeyValueListing {
+	public fun <init> (Ljava/util/List;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKeys ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/KeyValueOptions : com/davils/kore/core/validation/Validatable {
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getGrace-UwyO8pc ()J
+	public final fun getMaxKeys ()I
+	public final fun getMaxValueLength ()I
+	public final fun getPrefix ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public abstract interface class com/davils/konfig/store/storage/KeyValueRead {
+}
+
+public final class com/davils/konfig/store/storage/KeyValueRead$Absent : com/davils/konfig/store/storage/KeyValueRead {
+	public static final field INSTANCE Lcom/davils/konfig/store/storage/KeyValueRead$Absent;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/KeyValueRead$Failed : com/davils/konfig/store/storage/KeyValueRead {
+	public fun <init> (Lcom/davils/konfig/store/storage/StorageFailure;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/konfig/store/storage/StorageFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/KeyValueRead$Value : com/davils/konfig/store/storage/KeyValueRead {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/KeyValueStorageBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getGrace-UwyO8pc ()J
+	public final fun getMaxKeys ()I
+	public final fun getMaxValueLength ()I
+	public final fun getPrefix ()Ljava/lang/String;
+	public final fun setClock (Lkotlin/time/Clock;)V
+	public final fun setGrace-LRDsOJo (J)V
+	public final fun setMaxKeys (I)V
+	public final fun setMaxValueLength (I)V
+	public final fun setPrefix (Ljava/lang/String;)V
+}
+
+public final class com/davils/konfig/store/storage/KeyValueStoragesKt {
+	public static final fun keyValueStorage (Lcom/davils/konfig/store/storage/KeyValueStore;Lkotlin/jvm/functions/Function1;)Lcom/davils/konfig/store/storage/ConfigStorage;
+	public static synthetic fun keyValueStorage$default (Lcom/davils/konfig/store/storage/KeyValueStore;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/konfig/store/storage/ConfigStorage;
+	public static final fun webStorageValues (Lcom/davils/katalog/web/WebStorage;)Lcom/davils/konfig/store/storage/KeyValueStore;
+}
+
+public abstract interface class com/davils/konfig/store/storage/KeyValueStore {
+	public abstract fun changes ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun get (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getKind ()Ljava/lang/String;
+	public abstract fun getMaxKeyLength ()I
+	public abstract fun getMaxValueLength ()I
+	public abstract fun keys (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun lock-8Mi8wO0 (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun set (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/store/storage/MemoryStoragesKt {
+	public static final fun memoryStorage ()Lcom/davils/konfig/store/storage/ConfigStorage;
+}
+
+public final class com/davils/konfig/store/storage/Resource : java/lang/Comparable {
+	public static final field Companion Lcom/davils/konfig/store/storage/Resource$Companion;
+	public fun <init> (Lcom/davils/konfig/store/storage/ResourceArea;Ljava/lang/String;)V
+	public fun compareTo (Lcom/davils/konfig/store/storage/Resource;)I
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArea ()Lcom/davils/konfig/store/storage/ResourceArea;
+	public final fun getDirectory ()Ljava/lang/String;
+	public final fun getFileName ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getScheme ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/Resource$Companion {
+	public final fun isValid (Lcom/davils/konfig/store/storage/ResourceArea;Ljava/lang/String;)Z
+	public final fun parseOrNull (Lcom/davils/konfig/store/storage/ResourceArea;Ljava/lang/String;)Lcom/davils/konfig/store/storage/Resource;
+}
+
+public final class com/davils/konfig/store/storage/ResourceArea : java/lang/Enum {
+	public static final field Config Lcom/davils/konfig/store/storage/ResourceArea;
+	public static final field State Lcom/davils/konfig/store/storage/ResourceArea;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/store/storage/ResourceArea;
+	public static fun values ()[Lcom/davils/konfig/store/storage/ResourceArea;
+}
+
+public abstract interface class com/davils/konfig/store/storage/ResourceChange {
+}
+
+public final class com/davils/konfig/store/storage/ResourceChange$Changed : com/davils/konfig/store/storage/ResourceChange {
+	public fun <init> (Lcom/davils/konfig/store/storage/Resource;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResource ()Lcom/davils/konfig/store/storage/Resource;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/ResourceChange$Resynchronized : com/davils/konfig/store/storage/ResourceChange {
+	public static final field INSTANCE Lcom/davils/konfig/store/storage/ResourceChange$Resynchronized;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/store/storage/ResourceListing {
+}
+
+public final class com/davils/konfig/store/storage/ResourceListing$Failed : com/davils/konfig/store/storage/ResourceListing {
+	public fun <init> (Lcom/davils/konfig/store/storage/StorageFailure;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/konfig/store/storage/StorageFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/ResourceListing$Listed : com/davils/konfig/store/storage/ResourceListing {
+	public fun <init> (Ljava/util/List;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNames ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/store/storage/ResourceLock {
+	public abstract fun release (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/davils/konfig/store/storage/ResourceLocking {
+}
+
+public final class com/davils/konfig/store/storage/ResourceLocking$Failed : com/davils/konfig/store/storage/ResourceLocking {
+	public fun <init> (Lcom/davils/konfig/store/storage/StorageFailure;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/konfig/store/storage/StorageFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/ResourceLocking$Locked : com/davils/konfig/store/storage/ResourceLocking {
+	public fun <init> (Lcom/davils/konfig/store/storage/ResourceLock;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLock ()Lcom/davils/konfig/store/storage/ResourceLock;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/store/storage/ResourceRead {
+}
+
+public final class com/davils/konfig/store/storage/ResourceRead$Absent : com/davils/konfig/store/storage/ResourceRead {
+	public static final field INSTANCE Lcom/davils/konfig/store/storage/ResourceRead$Absent;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/ResourceRead$Failed : com/davils/konfig/store/storage/ResourceRead {
+	public fun <init> (Lcom/davils/konfig/store/storage/StorageFailure;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/konfig/store/storage/StorageFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/ResourceRead$Present : com/davils/konfig/store/storage/ResourceRead {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStamp-oYcL0C0 ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/ResourceRead$TooLarge : com/davils/konfig/store/storage/ResourceRead {
+	public fun <init> (J)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSize ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/ResourceStamp {
+	public static final field Companion Lcom/davils/konfig/store/storage/ResourceStamp$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/konfig/store/storage/ResourceStamp;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/ResourceStamp$Companion {
+	public final fun getABSENT-oYcL0C0 ()Ljava/lang/String;
+	public final fun of-NbsviL8 (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/store/storage/ResourceWrite {
+}
+
+public final class com/davils/konfig/store/storage/ResourceWrite$Conflict : com/davils/konfig/store/storage/ResourceWrite {
+	public static final field INSTANCE Lcom/davils/konfig/store/storage/ResourceWrite$Conflict;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/ResourceWrite$Failed : com/davils/konfig/store/storage/ResourceWrite {
+	public fun <init> (Lcom/davils/konfig/store/storage/StorageFailure;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/konfig/store/storage/StorageFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/ResourceWrite$Written : com/davils/konfig/store/storage/ResourceWrite {
+	public static final field INSTANCE Lcom/davils/konfig/store/storage/ResourceWrite$Written;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/storage/StorageFailure : java/lang/Enum {
+	public static final field AccessDenied Lcom/davils/konfig/store/storage/StorageFailure;
+	public static final field Corrupt Lcom/davils/konfig/store/storage/StorageFailure;
+	public static final field Failed Lcom/davils/konfig/store/storage/StorageFailure;
+	public static final field LimitExceeded Lcom/davils/konfig/store/storage/StorageFailure;
+	public static final field Locked Lcom/davils/konfig/store/storage/StorageFailure;
+	public static final field QuotaExceeded Lcom/davils/konfig/store/storage/StorageFailure;
+	public static final field ReadOnly Lcom/davils/konfig/store/storage/StorageFailure;
+	public static final field TooLarge Lcom/davils/konfig/store/storage/StorageFailure;
+	public static final field TooMany Lcom/davils/konfig/store/storage/StorageFailure;
+	public static final field Unavailable Lcom/davils/konfig/store/storage/StorageFailure;
+	public static final field Unsupported Lcom/davils/konfig/store/storage/StorageFailure;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/store/storage/StorageFailure;
+	public static fun values ()[Lcom/davils/konfig/store/storage/StorageFailure;
+}
+

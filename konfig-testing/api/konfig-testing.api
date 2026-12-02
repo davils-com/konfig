@@ -1,0 +1,331 @@
+public final class com/davils/konfig/testing/ContractViolation : java/lang/AssertionError {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/davils/konfig/testing/TestingLimits {
+	public static final field INSTANCE Lcom/davils/konfig/testing/TestingLimits;
+	public static final field MAX_FAILURES I
+	public static final field MAX_FAKE_SECRETS I
+	public static final field MAX_FAULTS I
+	public static final field MAX_MEMORY_ENTRIES I
+	public static final field MAX_PROBE_LENGTH I
+	public static final field MAX_RECORDED_REQUESTS I
+	public static final field MAX_SAMPLES I
+	public static final field MAX_SAMPLE_NAME_LENGTH I
+	public static final field MAX_SEEDED_RESOURCES I
+	public static final field MAX_SHOWN_FAILURES I
+}
+
+public final class com/davils/konfig/testing/TestingViolationCodes {
+	public static final field INSTANCE Lcom/davils/konfig/testing/TestingViolationCodes;
+	public final fun getDUPLICATE_SAMPLE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getDUPLICATE_SECRET-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_FAULT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_PROBE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_SAMPLE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_SECRET-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_SEED-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTOO_MANY-J_S2PC0 ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/testing/migration/FrozenReport {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProblems ()Ljava/util/List;
+	public final fun getRefused ()Ljava/util/List;
+	public final fun getUnfrozen ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isLockRequired ()Z
+	public final fun isPassed ()Z
+	public final fun lines ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/testing/migration/FrozenVersionsKt {
+	public static final fun frozenVersions (Lcom/davils/konfig/catalog/ConfigCatalog;Lcom/davils/konfig/catalog/CatalogPrevious;Z)Lcom/davils/konfig/testing/migration/FrozenReport;
+	public static final fun frozenVersions (Lcom/davils/konfig/core/ConfigDefinition;Lcom/davils/konfig/catalog/CatalogPrevious;Z)Lcom/davils/konfig/testing/migration/FrozenReport;
+	public static synthetic fun frozenVersions$default (Lcom/davils/konfig/catalog/ConfigCatalog;Lcom/davils/konfig/catalog/CatalogPrevious;ZILjava/lang/Object;)Lcom/davils/konfig/testing/migration/FrozenReport;
+	public static synthetic fun frozenVersions$default (Lcom/davils/konfig/core/ConfigDefinition;Lcom/davils/konfig/catalog/CatalogPrevious;ZILjava/lang/Object;)Lcom/davils/konfig/testing/migration/FrozenReport;
+	public static final fun shouldHonourFrozenVersions (Lcom/davils/konfig/catalog/ConfigCatalog;Lcom/davils/konfig/catalog/CatalogPrevious;Z)Lcom/davils/konfig/testing/migration/FrozenReport;
+	public static final fun shouldHonourFrozenVersions (Lcom/davils/konfig/core/ConfigDefinition;Lcom/davils/konfig/catalog/CatalogPrevious;Z)Lcom/davils/konfig/testing/migration/FrozenReport;
+	public static synthetic fun shouldHonourFrozenVersions$default (Lcom/davils/konfig/catalog/ConfigCatalog;Lcom/davils/konfig/catalog/CatalogPrevious;ZILjava/lang/Object;)Lcom/davils/konfig/testing/migration/FrozenReport;
+	public static synthetic fun shouldHonourFrozenVersions$default (Lcom/davils/konfig/core/ConfigDefinition;Lcom/davils/konfig/catalog/CatalogPrevious;ZILjava/lang/Object;)Lcom/davils/konfig/testing/migration/FrozenReport;
+}
+
+public final class com/davils/konfig/testing/migration/MigrationCheck : java/lang/Enum {
+	public static final field Chain Lcom/davils/konfig/testing/migration/MigrationCheck;
+	public static final field Composition Lcom/davils/konfig/testing/migration/MigrationCheck;
+	public static final field Coverage Lcom/davils/konfig/testing/migration/MigrationCheck;
+	public static final field Decoding Lcom/davils/konfig/testing/migration/MigrationCheck;
+	public static final field Idempotence Lcom/davils/konfig/testing/migration/MigrationCheck;
+	public static final field Parsing Lcom/davils/konfig/testing/migration/MigrationCheck;
+	public static final field RoundTrip Lcom/davils/konfig/testing/migration/MigrationCheck;
+	public static final field UnknownKeys Lcom/davils/konfig/testing/migration/MigrationCheck;
+	public static final field Upgrade Lcom/davils/konfig/testing/migration/MigrationCheck;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/testing/migration/MigrationCheck;
+	public static fun values ()[Lcom/davils/konfig/testing/migration/MigrationCheck;
+}
+
+public final class com/davils/konfig/testing/migration/MigrationContract : com/davils/kore/core/validation/Validatable {
+	public final fun getDefinition ()Lcom/davils/konfig/core/ConfigDefinition;
+	public final fun getSamples ()Ljava/util/List;
+	public final fun getUnknownKey ()Ljava/lang/String;
+	public final fun isEveryVersionSampled ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+	public final fun verify (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/testing/migration/MigrationContractBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/konfig/testing/migration/MigrationContractBuilder$Companion;
+	public static final field DEFAULT_UNKNOWN_KEY Ljava/lang/String;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun current (Ljava/lang/String;Ljava/lang/Object;)V
+	public final fun getDefaults ()Ljava/lang/Object;
+	public final fun getSecretTimeout-UwyO8pc ()J
+	public final fun getUnknownKey ()Ljava/lang/String;
+	public final fun isEveryVersionSampled ()Z
+	public final fun secrets (Lcom/davils/konfig/core/secret/SecretResolver;)V
+	public final fun setDefaults (Ljava/lang/Object;)V
+	public final fun setEveryVersionSampled (Z)V
+	public final fun setSecretTimeout-LRDsOJo (J)V
+	public final fun setUnknownKey (Ljava/lang/String;)V
+	public final fun text (ILjava/lang/String;Ljava/lang/String;)V
+	public final fun value (ILjava/lang/String;Ljava/lang/Object;Lkotlinx/serialization/KSerializer;)V
+}
+
+public final class com/davils/konfig/testing/migration/MigrationContractBuilder$Companion {
+}
+
+public final class com/davils/konfig/testing/migration/MigrationContractsKt {
+	public static final fun migrationContract (Lcom/davils/konfig/core/ConfigDefinition;Lkotlin/jvm/functions/Function1;)Lcom/davils/konfig/testing/migration/MigrationContract;
+	public static final fun shouldHonourMigrationContract (Lcom/davils/konfig/core/ConfigDefinition;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/testing/migration/MigrationFailure {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCheck ()Lcom/davils/konfig/testing/migration/MigrationCheck;
+	public final fun getCode-6gtn-vY ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getPointer ()Lcom/davils/kaml/document/pointer/JsonPointer;
+	public final fun getSample ()Ljava/lang/String;
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/testing/migration/MigrationReport {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailures ()Ljava/util/List;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getOmitted ()I
+	public final fun getSamples ()I
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public final fun isPassed ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/testing/migration/MigrationSample {
+	public final fun getName ()Ljava/lang/String;
+	public final fun getVersion ()I
+	public final fun isTyped ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/testing/secret/FakeSecretResolver : com/davils/konfig/core/secret/SecretResolver, com/davils/kore/core/validation/Validatable {
+	public final fun getRequestCount ()I
+	public final fun getRequests ()Ljava/util/List;
+	public fun getScheme ()Ljava/lang/String;
+	public fun resolve (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/konfig/testing/secret/FakeSecretResolverBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun failing (Ljava/lang/String;)V
+	public final fun missing (Ljava/lang/String;)V
+	public final fun secret-moChb0s (Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Duration;)V
+	public static synthetic fun secret-moChb0s$default (Lcom/davils/konfig/testing/secret/FakeSecretResolverBuilder;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Duration;ILjava/lang/Object;)V
+	public final fun slow-8Mi8wO0 (Ljava/lang/String;JLjava/lang/String;)V
+	public static synthetic fun slow-8Mi8wO0$default (Lcom/davils/konfig/testing/secret/FakeSecretResolverBuilder;Ljava/lang/String;JLjava/lang/String;ILjava/lang/Object;)V
+	public final fun throwing (Ljava/lang/String;)V
+}
+
+public final class com/davils/konfig/testing/secret/FakeSecretResolversKt {
+	public static final fun fakeSecretResolver (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/davils/konfig/testing/secret/FakeSecretResolver;
+	public static synthetic fun fakeSecretResolver$default (Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/konfig/testing/secret/FakeSecretResolver;
+}
+
+public final class com/davils/konfig/testing/storage/FaultyStorage : com/davils/konfig/store/storage/ConfigStorage, com/davils/kore/core/validation/Validatable {
+	public final fun callsOf (Lcom/davils/konfig/testing/storage/StorageOperation;)I
+	public fun delete-rkFFN8E (Lcom/davils/konfig/store/storage/Resource;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getCrashAfter ()Ljava/lang/Integer;
+	public final fun getFaults ()Ljava/util/List;
+	public fun getKind ()Ljava/lang/String;
+	public final fun getMutations ()I
+	public final fun getStorage ()Lcom/davils/konfig/store/storage/ConfigStorage;
+	public final fun isCrashed ()Z
+	public fun isReadOnly ()Z
+	public fun list (Lcom/davils/konfig/store/storage/ResourceArea;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun lock-8Mi8wO0 (Lcom/davils/konfig/store/storage/Resource;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun read (Lcom/davils/konfig/store/storage/Resource;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+	public fun watch ()Lkotlinx/coroutines/flow/Flow;
+	public fun write-kuA9DAs (Lcom/davils/konfig/store/storage/Resource;Ljava/lang/String;Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/testing/storage/FaultyStorageBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun fail (Lcom/davils/konfig/testing/storage/StorageOperation;IILcom/davils/konfig/store/storage/StorageFailure;)V
+	public static synthetic fun fail$default (Lcom/davils/konfig/testing/storage/FaultyStorageBuilder;Lcom/davils/konfig/testing/storage/StorageOperation;IILcom/davils/konfig/store/storage/StorageFailure;ILjava/lang/Object;)V
+	public final fun getCrashAfter ()Ljava/lang/Integer;
+	public final fun setCrashAfter (Ljava/lang/Integer;)V
+}
+
+public final class com/davils/konfig/testing/storage/FaultyStoragesKt {
+	public static final fun faultyStorage (Lcom/davils/konfig/store/storage/ConfigStorage;Lkotlin/jvm/functions/Function1;)Lcom/davils/konfig/testing/storage/FaultyStorage;
+	public static synthetic fun faultyStorage$default (Lcom/davils/konfig/store/storage/ConfigStorage;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/konfig/testing/storage/FaultyStorage;
+}
+
+public final class com/davils/konfig/testing/storage/FileStorageFixture : com/davils/konfig/testing/storage/StorageFixture {
+	public static final field INSTANCE Lcom/davils/konfig/testing/storage/FileStorageFixture;
+	public final fun getROOT ()Lcom/davils/katalog/core/path/Path;
+	public final fun getSCHEME-r09MU4w ()Ljava/lang/String;
+	public final fun getSTATE ()Lcom/davils/katalog/core/path/Path;
+	public fun toString ()Ljava/lang/String;
+	public fun use (Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun useShared (Lkotlin/jvm/functions/Function3;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/testing/storage/KeyValueContract {
+	public fun <init> (Lcom/davils/konfig/testing/storage/KeyValueFixture;ZZ)V
+	public synthetic fun <init> (Lcom/davils/konfig/testing/storage/KeyValueFixture;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun checks ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/testing/storage/KeyValueFixture {
+	public abstract fun use (Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun useShared (Lkotlin/jvm/functions/Function3;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/testing/storage/KeyValueStorageFixture : com/davils/konfig/testing/storage/StorageFixture {
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/konfig/testing/storage/KeyValueFixture;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lcom/davils/konfig/testing/storage/KeyValueFixture;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun toString ()Ljava/lang/String;
+	public fun use (Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun useShared (Lkotlin/jvm/functions/Function3;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/testing/storage/MemoryKeyValueFixture : com/davils/konfig/testing/storage/KeyValueFixture {
+	public static final field INSTANCE Lcom/davils/konfig/testing/storage/MemoryKeyValueFixture;
+	public fun toString ()Ljava/lang/String;
+	public fun use (Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun useShared (Lkotlin/jvm/functions/Function3;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/testing/storage/MemoryKeyValueStore : com/davils/konfig/store/storage/KeyValueStore {
+	public static final field Companion Lcom/davils/konfig/testing/storage/MemoryKeyValueStore$Companion;
+	public static final field DEFAULT_MAX_KEY_LENGTH I
+	public fun <init> ()V
+	public fun <init> (III)V
+	public synthetic fun <init> (IIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun changes ()Lkotlinx/coroutines/flow/Flow;
+	public final fun emit (Lcom/davils/konfig/store/storage/KeyValueChange;)V
+	public fun get (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getKind ()Ljava/lang/String;
+	public final fun getMaxEntries ()I
+	public fun getMaxKeyLength ()I
+	public fun getMaxValueLength ()I
+	public final fun getSize ()I
+	public fun keys (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun lock-8Mi8wO0 (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun set (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun snapshot ()Ljava/util/Map;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/testing/storage/MemoryKeyValueStore$Companion {
+}
+
+public final class com/davils/konfig/testing/storage/MemoryStorageFixture : com/davils/konfig/testing/storage/StorageFixture {
+	public static final field INSTANCE Lcom/davils/konfig/testing/storage/MemoryStorageFixture;
+	public fun toString ()Ljava/lang/String;
+	public fun use (Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun useShared (Lkotlin/jvm/functions/Function3;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/testing/storage/StorageCheck {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGroup ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRun ()Lkotlin/jvm/functions/Function1;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/testing/storage/StorageContract {
+	public fun <init> (Lcom/davils/konfig/testing/storage/StorageFixture;ZZ)V
+	public synthetic fun <init> (Lcom/davils/konfig/testing/storage/StorageFixture;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun checks ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/testing/storage/StorageCrash : java/lang/IllegalStateException {
+	public fun <init> ()V
+}
+
+public final class com/davils/konfig/testing/storage/StorageFault {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAt ()I
+	public final fun getFailure ()Lcom/davils/konfig/store/storage/StorageFailure;
+	public final fun getOperation ()Lcom/davils/konfig/testing/storage/StorageOperation;
+	public final fun getTimes ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/testing/storage/StorageFixture {
+	public abstract fun use (Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun useShared (Lkotlin/jvm/functions/Function3;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/testing/storage/StorageOperation : java/lang/Enum {
+	public static final field Delete Lcom/davils/konfig/testing/storage/StorageOperation;
+	public static final field List Lcom/davils/konfig/testing/storage/StorageOperation;
+	public static final field Lock Lcom/davils/konfig/testing/storage/StorageOperation;
+	public static final field Read Lcom/davils/konfig/testing/storage/StorageOperation;
+	public static final field Write Lcom/davils/konfig/testing/storage/StorageOperation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/testing/storage/StorageOperation;
+	public static fun values ()[Lcom/davils/konfig/testing/storage/StorageOperation;
+}
+
+public final class com/davils/konfig/testing/storage/StorageSeed : com/davils/kore/core/validation/Validatable {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResources ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun textOf (Lcom/davils/konfig/store/storage/Resource;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/konfig/testing/storage/StorageSeedBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun config (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun state (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class com/davils/konfig/testing/storage/StorageSeedsKt {
+	public static final fun seed (Lcom/davils/konfig/store/storage/ConfigStorage;Lcom/davils/konfig/testing/storage/StorageSeed;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun seededMemoryStorage (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun storageSeed (Lkotlin/jvm/functions/Function1;)Lcom/davils/konfig/testing/storage/StorageSeed;
+	public static final fun textOf (Lcom/davils/konfig/store/storage/ConfigStorage;Lcom/davils/konfig/store/storage/Resource;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun textOf$default (Lcom/davils/konfig/store/storage/ConfigStorage;Lcom/davils/konfig/store/storage/Resource;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+

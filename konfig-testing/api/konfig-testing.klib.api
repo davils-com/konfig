@@ -1,0 +1,397 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.davils:konfig-testing>
+final enum class com.davils.konfig.testing.migration/MigrationCheck : kotlin/Enum<com.davils.konfig.testing.migration/MigrationCheck> { // com.davils.konfig.testing.migration/MigrationCheck|null[0]
+    enum entry Chain // com.davils.konfig.testing.migration/MigrationCheck.Chain|null[0]
+    enum entry Composition // com.davils.konfig.testing.migration/MigrationCheck.Composition|null[0]
+    enum entry Coverage // com.davils.konfig.testing.migration/MigrationCheck.Coverage|null[0]
+    enum entry Decoding // com.davils.konfig.testing.migration/MigrationCheck.Decoding|null[0]
+    enum entry Idempotence // com.davils.konfig.testing.migration/MigrationCheck.Idempotence|null[0]
+    enum entry Parsing // com.davils.konfig.testing.migration/MigrationCheck.Parsing|null[0]
+    enum entry RoundTrip // com.davils.konfig.testing.migration/MigrationCheck.RoundTrip|null[0]
+    enum entry UnknownKeys // com.davils.konfig.testing.migration/MigrationCheck.UnknownKeys|null[0]
+    enum entry Upgrade // com.davils.konfig.testing.migration/MigrationCheck.Upgrade|null[0]
+
+    final val entries // com.davils.konfig.testing.migration/MigrationCheck.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.konfig.testing.migration/MigrationCheck> // com.davils.konfig.testing.migration/MigrationCheck.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.konfig.testing.migration/MigrationCheck // com.davils.konfig.testing.migration/MigrationCheck.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.konfig.testing.migration/MigrationCheck> // com.davils.konfig.testing.migration/MigrationCheck.values|values#static(){}[0]
+}
+
+final enum class com.davils.konfig.testing.storage/StorageOperation : kotlin/Enum<com.davils.konfig.testing.storage/StorageOperation> { // com.davils.konfig.testing.storage/StorageOperation|null[0]
+    enum entry Delete // com.davils.konfig.testing.storage/StorageOperation.Delete|null[0]
+    enum entry List // com.davils.konfig.testing.storage/StorageOperation.List|null[0]
+    enum entry Lock // com.davils.konfig.testing.storage/StorageOperation.Lock|null[0]
+    enum entry Read // com.davils.konfig.testing.storage/StorageOperation.Read|null[0]
+    enum entry Write // com.davils.konfig.testing.storage/StorageOperation.Write|null[0]
+
+    final val entries // com.davils.konfig.testing.storage/StorageOperation.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.konfig.testing.storage/StorageOperation> // com.davils.konfig.testing.storage/StorageOperation.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.konfig.testing.storage/StorageOperation // com.davils.konfig.testing.storage/StorageOperation.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.konfig.testing.storage/StorageOperation> // com.davils.konfig.testing.storage/StorageOperation.values|values#static(){}[0]
+}
+
+abstract fun interface com.davils.konfig.testing.storage/KeyValueFixture { // com.davils.konfig.testing.storage/KeyValueFixture|null[0]
+    abstract suspend fun use(kotlin.coroutines/SuspendFunction1<com.davils.konfig.store.storage/KeyValueStore, kotlin/Unit>) // com.davils.konfig.testing.storage/KeyValueFixture.use|use(kotlin.coroutines.SuspendFunction1<com.davils.konfig.store.storage.KeyValueStore,kotlin.Unit>){}[0]
+    open suspend fun useShared(kotlin.coroutines/SuspendFunction2<com.davils.konfig.store.storage/KeyValueStore, com.davils.konfig.store.storage/KeyValueStore, kotlin/Unit>): kotlin/Boolean // com.davils.konfig.testing.storage/KeyValueFixture.useShared|useShared(kotlin.coroutines.SuspendFunction2<com.davils.konfig.store.storage.KeyValueStore,com.davils.konfig.store.storage.KeyValueStore,kotlin.Unit>){}[0]
+}
+
+abstract fun interface com.davils.konfig.testing.storage/StorageFixture { // com.davils.konfig.testing.storage/StorageFixture|null[0]
+    abstract suspend fun use(kotlin.coroutines/SuspendFunction1<com.davils.konfig.store.storage/ConfigStorage, kotlin/Unit>) // com.davils.konfig.testing.storage/StorageFixture.use|use(kotlin.coroutines.SuspendFunction1<com.davils.konfig.store.storage.ConfigStorage,kotlin.Unit>){}[0]
+    open suspend fun useShared(kotlin.coroutines/SuspendFunction2<com.davils.konfig.store.storage/ConfigStorage, com.davils.konfig.store.storage/ConfigStorage, kotlin/Unit>): kotlin/Boolean // com.davils.konfig.testing.storage/StorageFixture.useShared|useShared(kotlin.coroutines.SuspendFunction2<com.davils.konfig.store.storage.ConfigStorage,com.davils.konfig.store.storage.ConfigStorage,kotlin.Unit>){}[0]
+}
+
+final class <#A: kotlin/Any?> com.davils.konfig.testing.migration/MigrationContract : com.davils.kore.core.validation/Validatable { // com.davils.konfig.testing.migration/MigrationContract|null[0]
+    final val definition // com.davils.konfig.testing.migration/MigrationContract.definition|{}definition[0]
+        final fun <get-definition>(): com.davils.konfig.core/ConfigDefinition<#A> // com.davils.konfig.testing.migration/MigrationContract.definition.<get-definition>|<get-definition>(){}[0]
+    final val isEveryVersionSampled // com.davils.konfig.testing.migration/MigrationContract.isEveryVersionSampled|{}isEveryVersionSampled[0]
+        final fun <get-isEveryVersionSampled>(): kotlin/Boolean // com.davils.konfig.testing.migration/MigrationContract.isEveryVersionSampled.<get-isEveryVersionSampled>|<get-isEveryVersionSampled>(){}[0]
+    final val samples // com.davils.konfig.testing.migration/MigrationContract.samples|{}samples[0]
+        final fun <get-samples>(): kotlin.collections/List<com.davils.konfig.testing.migration/MigrationSample> // com.davils.konfig.testing.migration/MigrationContract.samples.<get-samples>|<get-samples>(){}[0]
+    final val unknownKey // com.davils.konfig.testing.migration/MigrationContract.unknownKey|{}unknownKey[0]
+        final fun <get-unknownKey>(): kotlin/String // com.davils.konfig.testing.migration/MigrationContract.unknownKey.<get-unknownKey>|<get-unknownKey>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.konfig.testing.migration/MigrationContract.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.migration/MigrationContract.toString|toString(){}[0]
+    final suspend fun verify(): com.davils.konfig.testing.migration/MigrationReport // com.davils.konfig.testing.migration/MigrationContract.verify|verify(){}[0]
+}
+
+final class <#A: kotlin/Any?> com.davils.konfig.testing.migration/MigrationContractBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.konfig.testing.migration/MigrationContract<#A>> { // com.davils.konfig.testing.migration/MigrationContractBuilder|null[0]
+    final var defaults // com.davils.konfig.testing.migration/MigrationContractBuilder.defaults|{}defaults[0]
+        final fun <get-defaults>(): #A? // com.davils.konfig.testing.migration/MigrationContractBuilder.defaults.<get-defaults>|<get-defaults>(){}[0]
+        final fun <set-defaults>(#A?) // com.davils.konfig.testing.migration/MigrationContractBuilder.defaults.<set-defaults>|<set-defaults>(1:0?){}[0]
+    final var isEveryVersionSampled // com.davils.konfig.testing.migration/MigrationContractBuilder.isEveryVersionSampled|{}isEveryVersionSampled[0]
+        final fun <get-isEveryVersionSampled>(): kotlin/Boolean // com.davils.konfig.testing.migration/MigrationContractBuilder.isEveryVersionSampled.<get-isEveryVersionSampled>|<get-isEveryVersionSampled>(){}[0]
+        final fun <set-isEveryVersionSampled>(kotlin/Boolean) // com.davils.konfig.testing.migration/MigrationContractBuilder.isEveryVersionSampled.<set-isEveryVersionSampled>|<set-isEveryVersionSampled>(kotlin.Boolean){}[0]
+    final var secretTimeout // com.davils.konfig.testing.migration/MigrationContractBuilder.secretTimeout|{}secretTimeout[0]
+        final fun <get-secretTimeout>(): kotlin.time/Duration // com.davils.konfig.testing.migration/MigrationContractBuilder.secretTimeout.<get-secretTimeout>|<get-secretTimeout>(){}[0]
+        final fun <set-secretTimeout>(kotlin.time/Duration) // com.davils.konfig.testing.migration/MigrationContractBuilder.secretTimeout.<set-secretTimeout>|<set-secretTimeout>(kotlin.time.Duration){}[0]
+    final var unknownKey // com.davils.konfig.testing.migration/MigrationContractBuilder.unknownKey|{}unknownKey[0]
+        final fun <get-unknownKey>(): kotlin/String // com.davils.konfig.testing.migration/MigrationContractBuilder.unknownKey.<get-unknownKey>|<get-unknownKey>(){}[0]
+        final fun <set-unknownKey>(kotlin/String) // com.davils.konfig.testing.migration/MigrationContractBuilder.unknownKey.<set-unknownKey>|<set-unknownKey>(kotlin.String){}[0]
+
+    final fun <#A1: kotlin/Any?> value(kotlin/Int, kotlin/String, #A1, kotlinx.serialization/KSerializer<#A1>) // com.davils.konfig.testing.migration/MigrationContractBuilder.value|value(kotlin.Int;kotlin.String;0:0;kotlinx.serialization.KSerializer<0:0>){0§<kotlin.Any?>}[0]
+    final fun current(kotlin/String, #A) // com.davils.konfig.testing.migration/MigrationContractBuilder.current|current(kotlin.String;1:0){}[0]
+    final fun secrets(com.davils.konfig.core.secret/SecretResolver) // com.davils.konfig.testing.migration/MigrationContractBuilder.secrets|secrets(com.davils.konfig.core.secret.SecretResolver){}[0]
+    final fun text(kotlin/Int, kotlin/String, kotlin/String) // com.davils.konfig.testing.migration/MigrationContractBuilder.text|text(kotlin.Int;kotlin.String;kotlin.String){}[0]
+    final inline fun <#A1: reified kotlin/Any?> value(kotlin/Int, kotlin/String, #A1) // com.davils.konfig.testing.migration/MigrationContractBuilder.value|value(kotlin.Int;kotlin.String;0:0){0§<kotlin.Any?>}[0]
+
+    final object Companion { // com.davils.konfig.testing.migration/MigrationContractBuilder.Companion|null[0]
+        final const val DEFAULT_UNKNOWN_KEY // com.davils.konfig.testing.migration/MigrationContractBuilder.Companion.DEFAULT_UNKNOWN_KEY|{}DEFAULT_UNKNOWN_KEY[0]
+            final fun <get-DEFAULT_UNKNOWN_KEY>(): kotlin/String // com.davils.konfig.testing.migration/MigrationContractBuilder.Companion.DEFAULT_UNKNOWN_KEY.<get-DEFAULT_UNKNOWN_KEY>|<get-DEFAULT_UNKNOWN_KEY>(){}[0]
+    }
+}
+
+final class com.davils.konfig.testing.migration/FrozenReport { // com.davils.konfig.testing.migration/FrozenReport|null[0]
+    final val isLockRequired // com.davils.konfig.testing.migration/FrozenReport.isLockRequired|{}isLockRequired[0]
+        final fun <get-isLockRequired>(): kotlin/Boolean // com.davils.konfig.testing.migration/FrozenReport.isLockRequired.<get-isLockRequired>|<get-isLockRequired>(){}[0]
+    final val isPassed // com.davils.konfig.testing.migration/FrozenReport.isPassed|{}isPassed[0]
+        final fun <get-isPassed>(): kotlin/Boolean // com.davils.konfig.testing.migration/FrozenReport.isPassed.<get-isPassed>|<get-isPassed>(){}[0]
+    final val problems // com.davils.konfig.testing.migration/FrozenReport.problems|{}problems[0]
+        final fun <get-problems>(): kotlin.collections/List<com.davils.konfig.catalog/LockProblem> // com.davils.konfig.testing.migration/FrozenReport.problems.<get-problems>|<get-problems>(){}[0]
+    final val refused // com.davils.konfig.testing.migration/FrozenReport.refused|{}refused[0]
+        final fun <get-refused>(): kotlin.collections/List<com.davils.konfig.catalog/CatalogDecision.Refused> // com.davils.konfig.testing.migration/FrozenReport.refused.<get-refused>|<get-refused>(){}[0]
+    final val unfrozen // com.davils.konfig.testing.migration/FrozenReport.unfrozen|{}unfrozen[0]
+        final fun <get-unfrozen>(): kotlin.collections/List<com.davils.konfig.catalog/CatalogDecision.Accepted> // com.davils.konfig.testing.migration/FrozenReport.unfrozen.<get-unfrozen>|<get-unfrozen>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.testing.migration/FrozenReport.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.testing.migration/FrozenReport.hashCode|hashCode(){}[0]
+    final fun lines(): kotlin.collections/List<kotlin/String> // com.davils.konfig.testing.migration/FrozenReport.lines|lines(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.migration/FrozenReport.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.testing.migration/MigrationFailure { // com.davils.konfig.testing.migration/MigrationFailure|null[0]
+    final val check // com.davils.konfig.testing.migration/MigrationFailure.check|{}check[0]
+        final fun <get-check>(): com.davils.konfig.testing.migration/MigrationCheck // com.davils.konfig.testing.migration/MigrationFailure.check.<get-check>|<get-check>(){}[0]
+    final val code // com.davils.konfig.testing.migration/MigrationFailure.code|{}code[0]
+        final fun <get-code>(): com.davils.kore.core.validation.violation/ViolationCode? // com.davils.konfig.testing.migration/MigrationFailure.code.<get-code>|<get-code>(){}[0]
+    final val message // com.davils.konfig.testing.migration/MigrationFailure.message|{}message[0]
+        final fun <get-message>(): kotlin/String // com.davils.konfig.testing.migration/MigrationFailure.message.<get-message>|<get-message>(){}[0]
+    final val pointer // com.davils.konfig.testing.migration/MigrationFailure.pointer|{}pointer[0]
+        final fun <get-pointer>(): com.davils.kaml.document.pointer/JsonPointer // com.davils.konfig.testing.migration/MigrationFailure.pointer.<get-pointer>|<get-pointer>(){}[0]
+    final val sample // com.davils.konfig.testing.migration/MigrationFailure.sample|{}sample[0]
+        final fun <get-sample>(): kotlin/String? // com.davils.konfig.testing.migration/MigrationFailure.sample.<get-sample>|<get-sample>(){}[0]
+    final val version // com.davils.konfig.testing.migration/MigrationFailure.version|{}version[0]
+        final fun <get-version>(): kotlin/Int // com.davils.konfig.testing.migration/MigrationFailure.version.<get-version>|<get-version>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.testing.migration/MigrationFailure.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.testing.migration/MigrationFailure.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.migration/MigrationFailure.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.testing.migration/MigrationReport { // com.davils.konfig.testing.migration/MigrationReport|null[0]
+    final val failures // com.davils.konfig.testing.migration/MigrationReport.failures|{}failures[0]
+        final fun <get-failures>(): kotlin.collections/List<com.davils.konfig.testing.migration/MigrationFailure> // com.davils.konfig.testing.migration/MigrationReport.failures.<get-failures>|<get-failures>(){}[0]
+    final val id // com.davils.konfig.testing.migration/MigrationReport.id|{}id[0]
+        final fun <get-id>(): kotlin/String // com.davils.konfig.testing.migration/MigrationReport.id.<get-id>|<get-id>(){}[0]
+    final val isPassed // com.davils.konfig.testing.migration/MigrationReport.isPassed|{}isPassed[0]
+        final fun <get-isPassed>(): kotlin/Boolean // com.davils.konfig.testing.migration/MigrationReport.isPassed.<get-isPassed>|<get-isPassed>(){}[0]
+    final val omitted // com.davils.konfig.testing.migration/MigrationReport.omitted|{}omitted[0]
+        final fun <get-omitted>(): kotlin/Int // com.davils.konfig.testing.migration/MigrationReport.omitted.<get-omitted>|<get-omitted>(){}[0]
+    final val samples // com.davils.konfig.testing.migration/MigrationReport.samples|{}samples[0]
+        final fun <get-samples>(): kotlin/Int // com.davils.konfig.testing.migration/MigrationReport.samples.<get-samples>|<get-samples>(){}[0]
+    final val version // com.davils.konfig.testing.migration/MigrationReport.version|{}version[0]
+        final fun <get-version>(): kotlin/Int // com.davils.konfig.testing.migration/MigrationReport.version.<get-version>|<get-version>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.testing.migration/MigrationReport.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.testing.migration/MigrationReport.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.migration/MigrationReport.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.testing.migration/MigrationSample { // com.davils.konfig.testing.migration/MigrationSample|null[0]
+    final val isTyped // com.davils.konfig.testing.migration/MigrationSample.isTyped|{}isTyped[0]
+        final fun <get-isTyped>(): kotlin/Boolean // com.davils.konfig.testing.migration/MigrationSample.isTyped.<get-isTyped>|<get-isTyped>(){}[0]
+    final val name // com.davils.konfig.testing.migration/MigrationSample.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.davils.konfig.testing.migration/MigrationSample.name.<get-name>|<get-name>(){}[0]
+    final val version // com.davils.konfig.testing.migration/MigrationSample.version|{}version[0]
+        final fun <get-version>(): kotlin/Int // com.davils.konfig.testing.migration/MigrationSample.version.<get-version>|<get-version>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.konfig.testing.migration/MigrationSample.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.testing.secret/FakeSecretResolver : com.davils.konfig.core.secret/SecretResolver, com.davils.kore.core.validation/Validatable { // com.davils.konfig.testing.secret/FakeSecretResolver|null[0]
+    final val requestCount // com.davils.konfig.testing.secret/FakeSecretResolver.requestCount|{}requestCount[0]
+        final fun <get-requestCount>(): kotlin/Int // com.davils.konfig.testing.secret/FakeSecretResolver.requestCount.<get-requestCount>|<get-requestCount>(){}[0]
+    final val requests // com.davils.konfig.testing.secret/FakeSecretResolver.requests|{}requests[0]
+        final fun <get-requests>(): kotlin.collections/List<kotlin/String> // com.davils.konfig.testing.secret/FakeSecretResolver.requests.<get-requests>|<get-requests>(){}[0]
+    final val scheme // com.davils.konfig.testing.secret/FakeSecretResolver.scheme|{}scheme[0]
+        final fun <get-scheme>(): kotlin/String // com.davils.konfig.testing.secret/FakeSecretResolver.scheme.<get-scheme>|<get-scheme>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.konfig.testing.secret/FakeSecretResolver.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.secret/FakeSecretResolver.toString|toString(){}[0]
+    final suspend fun resolve(kotlin/String): com.davils.konfig.core.secret/SecretResolution // com.davils.konfig.testing.secret/FakeSecretResolver.resolve|resolve(kotlin.String){}[0]
+}
+
+final class com.davils.konfig.testing.secret/FakeSecretResolverBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.konfig.testing.secret/FakeSecretResolver> { // com.davils.konfig.testing.secret/FakeSecretResolverBuilder|null[0]
+    final fun failing(kotlin/String) // com.davils.konfig.testing.secret/FakeSecretResolverBuilder.failing|failing(kotlin.String){}[0]
+    final fun missing(kotlin/String) // com.davils.konfig.testing.secret/FakeSecretResolverBuilder.missing|missing(kotlin.String){}[0]
+    final fun secret(kotlin/String, kotlin/String, kotlin.time/Duration? = ...) // com.davils.konfig.testing.secret/FakeSecretResolverBuilder.secret|secret(kotlin.String;kotlin.String;kotlin.time.Duration?){}[0]
+    final fun slow(kotlin/String, kotlin.time/Duration, kotlin/String? = ...) // com.davils.konfig.testing.secret/FakeSecretResolverBuilder.slow|slow(kotlin.String;kotlin.time.Duration;kotlin.String?){}[0]
+    final fun throwing(kotlin/String) // com.davils.konfig.testing.secret/FakeSecretResolverBuilder.throwing|throwing(kotlin.String){}[0]
+}
+
+final class com.davils.konfig.testing.storage/FaultyStorage : com.davils.konfig.store.storage/ConfigStorage, com.davils.kore.core.validation/Validatable { // com.davils.konfig.testing.storage/FaultyStorage|null[0]
+    final val crashAfter // com.davils.konfig.testing.storage/FaultyStorage.crashAfter|{}crashAfter[0]
+        final fun <get-crashAfter>(): kotlin/Int? // com.davils.konfig.testing.storage/FaultyStorage.crashAfter.<get-crashAfter>|<get-crashAfter>(){}[0]
+    final val faults // com.davils.konfig.testing.storage/FaultyStorage.faults|{}faults[0]
+        final fun <get-faults>(): kotlin.collections/List<com.davils.konfig.testing.storage/StorageFault> // com.davils.konfig.testing.storage/FaultyStorage.faults.<get-faults>|<get-faults>(){}[0]
+    final val isCrashed // com.davils.konfig.testing.storage/FaultyStorage.isCrashed|{}isCrashed[0]
+        final fun <get-isCrashed>(): kotlin/Boolean // com.davils.konfig.testing.storage/FaultyStorage.isCrashed.<get-isCrashed>|<get-isCrashed>(){}[0]
+    final val isReadOnly // com.davils.konfig.testing.storage/FaultyStorage.isReadOnly|{}isReadOnly[0]
+        final fun <get-isReadOnly>(): kotlin/Boolean // com.davils.konfig.testing.storage/FaultyStorage.isReadOnly.<get-isReadOnly>|<get-isReadOnly>(){}[0]
+    final val kind // com.davils.konfig.testing.storage/FaultyStorage.kind|{}kind[0]
+        final fun <get-kind>(): kotlin/String // com.davils.konfig.testing.storage/FaultyStorage.kind.<get-kind>|<get-kind>(){}[0]
+    final val mutations // com.davils.konfig.testing.storage/FaultyStorage.mutations|{}mutations[0]
+        final fun <get-mutations>(): kotlin/Int // com.davils.konfig.testing.storage/FaultyStorage.mutations.<get-mutations>|<get-mutations>(){}[0]
+    final val storage // com.davils.konfig.testing.storage/FaultyStorage.storage|{}storage[0]
+        final fun <get-storage>(): com.davils.konfig.store.storage/ConfigStorage // com.davils.konfig.testing.storage/FaultyStorage.storage.<get-storage>|<get-storage>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.konfig.testing.storage/FaultyStorage.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun callsOf(com.davils.konfig.testing.storage/StorageOperation): kotlin/Int // com.davils.konfig.testing.storage/FaultyStorage.callsOf|callsOf(com.davils.konfig.testing.storage.StorageOperation){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.storage/FaultyStorage.toString|toString(){}[0]
+    final fun watch(): kotlinx.coroutines.flow/Flow<com.davils.konfig.store.storage/ResourceChange> // com.davils.konfig.testing.storage/FaultyStorage.watch|watch(){}[0]
+    final suspend fun delete(com.davils.konfig.store.storage/Resource, com.davils.konfig.store.storage/ResourceStamp?): com.davils.konfig.store.storage/ResourceWrite // com.davils.konfig.testing.storage/FaultyStorage.delete|delete(com.davils.konfig.store.storage.Resource;com.davils.konfig.store.storage.ResourceStamp?){}[0]
+    final suspend fun list(com.davils.konfig.store.storage/ResourceArea, kotlin/String): com.davils.konfig.store.storage/ResourceListing // com.davils.konfig.testing.storage/FaultyStorage.list|list(com.davils.konfig.store.storage.ResourceArea;kotlin.String){}[0]
+    final suspend fun lock(com.davils.konfig.store.storage/Resource, kotlin.time/Duration): com.davils.konfig.store.storage/ResourceLocking // com.davils.konfig.testing.storage/FaultyStorage.lock|lock(com.davils.konfig.store.storage.Resource;kotlin.time.Duration){}[0]
+    final suspend fun read(com.davils.konfig.store.storage/Resource, kotlin/Long): com.davils.konfig.store.storage/ResourceRead // com.davils.konfig.testing.storage/FaultyStorage.read|read(com.davils.konfig.store.storage.Resource;kotlin.Long){}[0]
+    final suspend fun write(com.davils.konfig.store.storage/Resource, kotlin/String, com.davils.konfig.store.storage/ResourceStamp?, kotlin/Boolean): com.davils.konfig.store.storage/ResourceWrite // com.davils.konfig.testing.storage/FaultyStorage.write|write(com.davils.konfig.store.storage.Resource;kotlin.String;com.davils.konfig.store.storage.ResourceStamp?;kotlin.Boolean){}[0]
+}
+
+final class com.davils.konfig.testing.storage/FaultyStorageBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.konfig.testing.storage/FaultyStorage> { // com.davils.konfig.testing.storage/FaultyStorageBuilder|null[0]
+    final var crashAfter // com.davils.konfig.testing.storage/FaultyStorageBuilder.crashAfter|{}crashAfter[0]
+        final fun <get-crashAfter>(): kotlin/Int? // com.davils.konfig.testing.storage/FaultyStorageBuilder.crashAfter.<get-crashAfter>|<get-crashAfter>(){}[0]
+        final fun <set-crashAfter>(kotlin/Int?) // com.davils.konfig.testing.storage/FaultyStorageBuilder.crashAfter.<set-crashAfter>|<set-crashAfter>(kotlin.Int?){}[0]
+
+    final fun fail(com.davils.konfig.testing.storage/StorageOperation, kotlin/Int = ..., kotlin/Int = ..., com.davils.konfig.store.storage/StorageFailure = ...) // com.davils.konfig.testing.storage/FaultyStorageBuilder.fail|fail(com.davils.konfig.testing.storage.StorageOperation;kotlin.Int;kotlin.Int;com.davils.konfig.store.storage.StorageFailure){}[0]
+}
+
+final class com.davils.konfig.testing.storage/KeyValueContract { // com.davils.konfig.testing.storage/KeyValueContract|null[0]
+    constructor <init>(com.davils.konfig.testing.storage/KeyValueFixture, kotlin/Boolean = ..., kotlin/Boolean = ...) // com.davils.konfig.testing.storage/KeyValueContract.<init>|<init>(com.davils.konfig.testing.storage.KeyValueFixture;kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final fun checks(): kotlin.collections/List<com.davils.konfig.testing.storage/StorageCheck> // com.davils.konfig.testing.storage/KeyValueContract.checks|checks(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.storage/KeyValueContract.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.testing.storage/KeyValueStorageFixture : com.davils.konfig.testing.storage/StorageFixture { // com.davils.konfig.testing.storage/KeyValueStorageFixture|null[0]
+    constructor <init>(com.davils.konfig.testing.storage/KeyValueFixture = ..., kotlin/Function1<com.davils.konfig.store.storage/KeyValueStorageBuilder, kotlin/Unit> = ...) // com.davils.konfig.testing.storage/KeyValueStorageFixture.<init>|<init>(com.davils.konfig.testing.storage.KeyValueFixture;kotlin.Function1<com.davils.konfig.store.storage.KeyValueStorageBuilder,kotlin.Unit>){}[0]
+
+    final fun toString(): kotlin/String // com.davils.konfig.testing.storage/KeyValueStorageFixture.toString|toString(){}[0]
+    final suspend fun use(kotlin.coroutines/SuspendFunction1<com.davils.konfig.store.storage/ConfigStorage, kotlin/Unit>) // com.davils.konfig.testing.storage/KeyValueStorageFixture.use|use(kotlin.coroutines.SuspendFunction1<com.davils.konfig.store.storage.ConfigStorage,kotlin.Unit>){}[0]
+    final suspend fun useShared(kotlin.coroutines/SuspendFunction2<com.davils.konfig.store.storage/ConfigStorage, com.davils.konfig.store.storage/ConfigStorage, kotlin/Unit>): kotlin/Boolean // com.davils.konfig.testing.storage/KeyValueStorageFixture.useShared|useShared(kotlin.coroutines.SuspendFunction2<com.davils.konfig.store.storage.ConfigStorage,com.davils.konfig.store.storage.ConfigStorage,kotlin.Unit>){}[0]
+}
+
+final class com.davils.konfig.testing.storage/MemoryKeyValueStore : com.davils.konfig.store.storage/KeyValueStore { // com.davils.konfig.testing.storage/MemoryKeyValueStore|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...) // com.davils.konfig.testing.storage/MemoryKeyValueStore.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+
+    final val kind // com.davils.konfig.testing.storage/MemoryKeyValueStore.kind|{}kind[0]
+        final fun <get-kind>(): kotlin/String // com.davils.konfig.testing.storage/MemoryKeyValueStore.kind.<get-kind>|<get-kind>(){}[0]
+    final val maxEntries // com.davils.konfig.testing.storage/MemoryKeyValueStore.maxEntries|{}maxEntries[0]
+        final fun <get-maxEntries>(): kotlin/Int // com.davils.konfig.testing.storage/MemoryKeyValueStore.maxEntries.<get-maxEntries>|<get-maxEntries>(){}[0]
+    final val maxKeyLength // com.davils.konfig.testing.storage/MemoryKeyValueStore.maxKeyLength|{}maxKeyLength[0]
+        final fun <get-maxKeyLength>(): kotlin/Int // com.davils.konfig.testing.storage/MemoryKeyValueStore.maxKeyLength.<get-maxKeyLength>|<get-maxKeyLength>(){}[0]
+    final val maxValueLength // com.davils.konfig.testing.storage/MemoryKeyValueStore.maxValueLength|{}maxValueLength[0]
+        final fun <get-maxValueLength>(): kotlin/Int // com.davils.konfig.testing.storage/MemoryKeyValueStore.maxValueLength.<get-maxValueLength>|<get-maxValueLength>(){}[0]
+    final val size // com.davils.konfig.testing.storage/MemoryKeyValueStore.size|{}size[0]
+        final fun <get-size>(): kotlin/Int // com.davils.konfig.testing.storage/MemoryKeyValueStore.size.<get-size>|<get-size>(){}[0]
+
+    final fun changes(): kotlinx.coroutines.flow/Flow<com.davils.konfig.store.storage/KeyValueChange> // com.davils.konfig.testing.storage/MemoryKeyValueStore.changes|changes(){}[0]
+    final fun emit(com.davils.konfig.store.storage/KeyValueChange) // com.davils.konfig.testing.storage/MemoryKeyValueStore.emit|emit(com.davils.konfig.store.storage.KeyValueChange){}[0]
+    final fun snapshot(): kotlin.collections/Map<kotlin/String, kotlin/String> // com.davils.konfig.testing.storage/MemoryKeyValueStore.snapshot|snapshot(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.storage/MemoryKeyValueStore.toString|toString(){}[0]
+    final suspend fun get(kotlin/String): com.davils.konfig.store.storage/KeyValueRead // com.davils.konfig.testing.storage/MemoryKeyValueStore.get|get(kotlin.String){}[0]
+    final suspend fun keys(): com.davils.konfig.store.storage/KeyValueListing // com.davils.konfig.testing.storage/MemoryKeyValueStore.keys|keys(){}[0]
+    final suspend fun lock(kotlin/String, kotlin.time/Duration): com.davils.konfig.store.storage/ResourceLocking // com.davils.konfig.testing.storage/MemoryKeyValueStore.lock|lock(kotlin.String;kotlin.time.Duration){}[0]
+    final suspend fun remove(kotlin/String): com.davils.konfig.store.storage/StorageFailure? // com.davils.konfig.testing.storage/MemoryKeyValueStore.remove|remove(kotlin.String){}[0]
+    final suspend fun set(kotlin/String, kotlin/String): com.davils.konfig.store.storage/StorageFailure? // com.davils.konfig.testing.storage/MemoryKeyValueStore.set|set(kotlin.String;kotlin.String){}[0]
+
+    final object Companion { // com.davils.konfig.testing.storage/MemoryKeyValueStore.Companion|null[0]
+        final const val DEFAULT_MAX_KEY_LENGTH // com.davils.konfig.testing.storage/MemoryKeyValueStore.Companion.DEFAULT_MAX_KEY_LENGTH|{}DEFAULT_MAX_KEY_LENGTH[0]
+            final fun <get-DEFAULT_MAX_KEY_LENGTH>(): kotlin/Int // com.davils.konfig.testing.storage/MemoryKeyValueStore.Companion.DEFAULT_MAX_KEY_LENGTH.<get-DEFAULT_MAX_KEY_LENGTH>|<get-DEFAULT_MAX_KEY_LENGTH>(){}[0]
+    }
+}
+
+final class com.davils.konfig.testing.storage/StorageCheck { // com.davils.konfig.testing.storage/StorageCheck|null[0]
+    final val group // com.davils.konfig.testing.storage/StorageCheck.group|{}group[0]
+        final fun <get-group>(): kotlin/String // com.davils.konfig.testing.storage/StorageCheck.group.<get-group>|<get-group>(){}[0]
+    final val name // com.davils.konfig.testing.storage/StorageCheck.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.davils.konfig.testing.storage/StorageCheck.name.<get-name>|<get-name>(){}[0]
+    final val run // com.davils.konfig.testing.storage/StorageCheck.run|{}run[0]
+        final fun <get-run>(): kotlin.coroutines/SuspendFunction0<kotlin/Unit> // com.davils.konfig.testing.storage/StorageCheck.run.<get-run>|<get-run>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.testing.storage/StorageCheck.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.testing.storage/StorageCheck.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.storage/StorageCheck.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.testing.storage/StorageContract { // com.davils.konfig.testing.storage/StorageContract|null[0]
+    constructor <init>(com.davils.konfig.testing.storage/StorageFixture, kotlin/Boolean = ..., kotlin/Boolean = ...) // com.davils.konfig.testing.storage/StorageContract.<init>|<init>(com.davils.konfig.testing.storage.StorageFixture;kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final fun checks(): kotlin.collections/List<com.davils.konfig.testing.storage/StorageCheck> // com.davils.konfig.testing.storage/StorageContract.checks|checks(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.storage/StorageContract.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.testing.storage/StorageCrash : kotlin/IllegalStateException { // com.davils.konfig.testing.storage/StorageCrash|null[0]
+    constructor <init>() // com.davils.konfig.testing.storage/StorageCrash.<init>|<init>(){}[0]
+}
+
+final class com.davils.konfig.testing.storage/StorageFault { // com.davils.konfig.testing.storage/StorageFault|null[0]
+    final val at // com.davils.konfig.testing.storage/StorageFault.at|{}at[0]
+        final fun <get-at>(): kotlin/Int // com.davils.konfig.testing.storage/StorageFault.at.<get-at>|<get-at>(){}[0]
+    final val failure // com.davils.konfig.testing.storage/StorageFault.failure|{}failure[0]
+        final fun <get-failure>(): com.davils.konfig.store.storage/StorageFailure // com.davils.konfig.testing.storage/StorageFault.failure.<get-failure>|<get-failure>(){}[0]
+    final val operation // com.davils.konfig.testing.storage/StorageFault.operation|{}operation[0]
+        final fun <get-operation>(): com.davils.konfig.testing.storage/StorageOperation // com.davils.konfig.testing.storage/StorageFault.operation.<get-operation>|<get-operation>(){}[0]
+    final val times // com.davils.konfig.testing.storage/StorageFault.times|{}times[0]
+        final fun <get-times>(): kotlin/Int // com.davils.konfig.testing.storage/StorageFault.times.<get-times>|<get-times>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.testing.storage/StorageFault.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.testing.storage/StorageFault.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.storage/StorageFault.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.testing.storage/StorageSeed : com.davils.kore.core.validation/Validatable { // com.davils.konfig.testing.storage/StorageSeed|null[0]
+    final val resources // com.davils.konfig.testing.storage/StorageSeed.resources|{}resources[0]
+        final fun <get-resources>(): kotlin.collections/List<com.davils.konfig.store.storage/Resource> // com.davils.konfig.testing.storage/StorageSeed.resources.<get-resources>|<get-resources>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.konfig.testing.storage/StorageSeed.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.testing.storage/StorageSeed.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.testing.storage/StorageSeed.hashCode|hashCode(){}[0]
+    final fun textOf(com.davils.konfig.store.storage/Resource): kotlin/String? // com.davils.konfig.testing.storage/StorageSeed.textOf|textOf(com.davils.konfig.store.storage.Resource){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.storage/StorageSeed.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.testing.storage/StorageSeedBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.konfig.testing.storage/StorageSeed> { // com.davils.konfig.testing.storage/StorageSeedBuilder|null[0]
+    final fun config(kotlin/String, kotlin/String) // com.davils.konfig.testing.storage/StorageSeedBuilder.config|config(kotlin.String;kotlin.String){}[0]
+    final fun state(kotlin/String, kotlin/String) // com.davils.konfig.testing.storage/StorageSeedBuilder.state|state(kotlin.String;kotlin.String){}[0]
+}
+
+final class com.davils.konfig.testing/ContractViolation : kotlin/AssertionError { // com.davils.konfig.testing/ContractViolation|null[0]
+    constructor <init>(kotlin/String) // com.davils.konfig.testing/ContractViolation.<init>|<init>(kotlin.String){}[0]
+}
+
+final object com.davils.konfig.testing.storage/FileStorageFixture : com.davils.konfig.testing.storage/StorageFixture { // com.davils.konfig.testing.storage/FileStorageFixture|null[0]
+    final val ROOT // com.davils.konfig.testing.storage/FileStorageFixture.ROOT|{}ROOT[0]
+        final fun <get-ROOT>(): com.davils.katalog.core.path/Path // com.davils.konfig.testing.storage/FileStorageFixture.ROOT.<get-ROOT>|<get-ROOT>(){}[0]
+    final val SCHEME // com.davils.konfig.testing.storage/FileStorageFixture.SCHEME|{}SCHEME[0]
+        final fun <get-SCHEME>(): com.davils.katalog.core.path/Scheme // com.davils.konfig.testing.storage/FileStorageFixture.SCHEME.<get-SCHEME>|<get-SCHEME>(){}[0]
+    final val STATE // com.davils.konfig.testing.storage/FileStorageFixture.STATE|{}STATE[0]
+        final fun <get-STATE>(): com.davils.katalog.core.path/Path // com.davils.konfig.testing.storage/FileStorageFixture.STATE.<get-STATE>|<get-STATE>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.konfig.testing.storage/FileStorageFixture.toString|toString(){}[0]
+    final suspend fun use(kotlin.coroutines/SuspendFunction1<com.davils.konfig.store.storage/ConfigStorage, kotlin/Unit>) // com.davils.konfig.testing.storage/FileStorageFixture.use|use(kotlin.coroutines.SuspendFunction1<com.davils.konfig.store.storage.ConfigStorage,kotlin.Unit>){}[0]
+    final suspend fun useShared(kotlin.coroutines/SuspendFunction2<com.davils.konfig.store.storage/ConfigStorage, com.davils.konfig.store.storage/ConfigStorage, kotlin/Unit>): kotlin/Boolean // com.davils.konfig.testing.storage/FileStorageFixture.useShared|useShared(kotlin.coroutines.SuspendFunction2<com.davils.konfig.store.storage.ConfigStorage,com.davils.konfig.store.storage.ConfigStorage,kotlin.Unit>){}[0]
+}
+
+final object com.davils.konfig.testing.storage/MemoryKeyValueFixture : com.davils.konfig.testing.storage/KeyValueFixture { // com.davils.konfig.testing.storage/MemoryKeyValueFixture|null[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.storage/MemoryKeyValueFixture.toString|toString(){}[0]
+    final suspend fun use(kotlin.coroutines/SuspendFunction1<com.davils.konfig.store.storage/KeyValueStore, kotlin/Unit>) // com.davils.konfig.testing.storage/MemoryKeyValueFixture.use|use(kotlin.coroutines.SuspendFunction1<com.davils.konfig.store.storage.KeyValueStore,kotlin.Unit>){}[0]
+    final suspend fun useShared(kotlin.coroutines/SuspendFunction2<com.davils.konfig.store.storage/KeyValueStore, com.davils.konfig.store.storage/KeyValueStore, kotlin/Unit>): kotlin/Boolean // com.davils.konfig.testing.storage/MemoryKeyValueFixture.useShared|useShared(kotlin.coroutines.SuspendFunction2<com.davils.konfig.store.storage.KeyValueStore,com.davils.konfig.store.storage.KeyValueStore,kotlin.Unit>){}[0]
+}
+
+final object com.davils.konfig.testing.storage/MemoryStorageFixture : com.davils.konfig.testing.storage/StorageFixture { // com.davils.konfig.testing.storage/MemoryStorageFixture|null[0]
+    final fun toString(): kotlin/String // com.davils.konfig.testing.storage/MemoryStorageFixture.toString|toString(){}[0]
+    final suspend fun use(kotlin.coroutines/SuspendFunction1<com.davils.konfig.store.storage/ConfigStorage, kotlin/Unit>) // com.davils.konfig.testing.storage/MemoryStorageFixture.use|use(kotlin.coroutines.SuspendFunction1<com.davils.konfig.store.storage.ConfigStorage,kotlin.Unit>){}[0]
+    final suspend fun useShared(kotlin.coroutines/SuspendFunction2<com.davils.konfig.store.storage/ConfigStorage, com.davils.konfig.store.storage/ConfigStorage, kotlin/Unit>): kotlin/Boolean // com.davils.konfig.testing.storage/MemoryStorageFixture.useShared|useShared(kotlin.coroutines.SuspendFunction2<com.davils.konfig.store.storage.ConfigStorage,com.davils.konfig.store.storage.ConfigStorage,kotlin.Unit>){}[0]
+}
+
+final object com.davils.konfig.testing/TestingLimits { // com.davils.konfig.testing/TestingLimits|null[0]
+    final const val MAX_FAILURES // com.davils.konfig.testing/TestingLimits.MAX_FAILURES|{}MAX_FAILURES[0]
+        final fun <get-MAX_FAILURES>(): kotlin/Int // com.davils.konfig.testing/TestingLimits.MAX_FAILURES.<get-MAX_FAILURES>|<get-MAX_FAILURES>(){}[0]
+    final const val MAX_FAKE_SECRETS // com.davils.konfig.testing/TestingLimits.MAX_FAKE_SECRETS|{}MAX_FAKE_SECRETS[0]
+        final fun <get-MAX_FAKE_SECRETS>(): kotlin/Int // com.davils.konfig.testing/TestingLimits.MAX_FAKE_SECRETS.<get-MAX_FAKE_SECRETS>|<get-MAX_FAKE_SECRETS>(){}[0]
+    final const val MAX_FAULTS // com.davils.konfig.testing/TestingLimits.MAX_FAULTS|{}MAX_FAULTS[0]
+        final fun <get-MAX_FAULTS>(): kotlin/Int // com.davils.konfig.testing/TestingLimits.MAX_FAULTS.<get-MAX_FAULTS>|<get-MAX_FAULTS>(){}[0]
+    final const val MAX_MEMORY_ENTRIES // com.davils.konfig.testing/TestingLimits.MAX_MEMORY_ENTRIES|{}MAX_MEMORY_ENTRIES[0]
+        final fun <get-MAX_MEMORY_ENTRIES>(): kotlin/Int // com.davils.konfig.testing/TestingLimits.MAX_MEMORY_ENTRIES.<get-MAX_MEMORY_ENTRIES>|<get-MAX_MEMORY_ENTRIES>(){}[0]
+    final const val MAX_PROBE_LENGTH // com.davils.konfig.testing/TestingLimits.MAX_PROBE_LENGTH|{}MAX_PROBE_LENGTH[0]
+        final fun <get-MAX_PROBE_LENGTH>(): kotlin/Int // com.davils.konfig.testing/TestingLimits.MAX_PROBE_LENGTH.<get-MAX_PROBE_LENGTH>|<get-MAX_PROBE_LENGTH>(){}[0]
+    final const val MAX_RECORDED_REQUESTS // com.davils.konfig.testing/TestingLimits.MAX_RECORDED_REQUESTS|{}MAX_RECORDED_REQUESTS[0]
+        final fun <get-MAX_RECORDED_REQUESTS>(): kotlin/Int // com.davils.konfig.testing/TestingLimits.MAX_RECORDED_REQUESTS.<get-MAX_RECORDED_REQUESTS>|<get-MAX_RECORDED_REQUESTS>(){}[0]
+    final const val MAX_SAMPLES // com.davils.konfig.testing/TestingLimits.MAX_SAMPLES|{}MAX_SAMPLES[0]
+        final fun <get-MAX_SAMPLES>(): kotlin/Int // com.davils.konfig.testing/TestingLimits.MAX_SAMPLES.<get-MAX_SAMPLES>|<get-MAX_SAMPLES>(){}[0]
+    final const val MAX_SAMPLE_NAME_LENGTH // com.davils.konfig.testing/TestingLimits.MAX_SAMPLE_NAME_LENGTH|{}MAX_SAMPLE_NAME_LENGTH[0]
+        final fun <get-MAX_SAMPLE_NAME_LENGTH>(): kotlin/Int // com.davils.konfig.testing/TestingLimits.MAX_SAMPLE_NAME_LENGTH.<get-MAX_SAMPLE_NAME_LENGTH>|<get-MAX_SAMPLE_NAME_LENGTH>(){}[0]
+    final const val MAX_SEEDED_RESOURCES // com.davils.konfig.testing/TestingLimits.MAX_SEEDED_RESOURCES|{}MAX_SEEDED_RESOURCES[0]
+        final fun <get-MAX_SEEDED_RESOURCES>(): kotlin/Int // com.davils.konfig.testing/TestingLimits.MAX_SEEDED_RESOURCES.<get-MAX_SEEDED_RESOURCES>|<get-MAX_SEEDED_RESOURCES>(){}[0]
+    final const val MAX_SHOWN_FAILURES // com.davils.konfig.testing/TestingLimits.MAX_SHOWN_FAILURES|{}MAX_SHOWN_FAILURES[0]
+        final fun <get-MAX_SHOWN_FAILURES>(): kotlin/Int // com.davils.konfig.testing/TestingLimits.MAX_SHOWN_FAILURES.<get-MAX_SHOWN_FAILURES>|<get-MAX_SHOWN_FAILURES>(){}[0]
+}
+
+final object com.davils.konfig.testing/TestingViolationCodes { // com.davils.konfig.testing/TestingViolationCodes|null[0]
+    final val DUPLICATE_SAMPLE // com.davils.konfig.testing/TestingViolationCodes.DUPLICATE_SAMPLE|{}DUPLICATE_SAMPLE[0]
+        final fun <get-DUPLICATE_SAMPLE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.testing/TestingViolationCodes.DUPLICATE_SAMPLE.<get-DUPLICATE_SAMPLE>|<get-DUPLICATE_SAMPLE>(){}[0]
+    final val DUPLICATE_SECRET // com.davils.konfig.testing/TestingViolationCodes.DUPLICATE_SECRET|{}DUPLICATE_SECRET[0]
+        final fun <get-DUPLICATE_SECRET>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.testing/TestingViolationCodes.DUPLICATE_SECRET.<get-DUPLICATE_SECRET>|<get-DUPLICATE_SECRET>(){}[0]
+    final val INVALID_FAULT // com.davils.konfig.testing/TestingViolationCodes.INVALID_FAULT|{}INVALID_FAULT[0]
+        final fun <get-INVALID_FAULT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.testing/TestingViolationCodes.INVALID_FAULT.<get-INVALID_FAULT>|<get-INVALID_FAULT>(){}[0]
+    final val INVALID_PROBE // com.davils.konfig.testing/TestingViolationCodes.INVALID_PROBE|{}INVALID_PROBE[0]
+        final fun <get-INVALID_PROBE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.testing/TestingViolationCodes.INVALID_PROBE.<get-INVALID_PROBE>|<get-INVALID_PROBE>(){}[0]
+    final val INVALID_SAMPLE // com.davils.konfig.testing/TestingViolationCodes.INVALID_SAMPLE|{}INVALID_SAMPLE[0]
+        final fun <get-INVALID_SAMPLE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.testing/TestingViolationCodes.INVALID_SAMPLE.<get-INVALID_SAMPLE>|<get-INVALID_SAMPLE>(){}[0]
+    final val INVALID_SECRET // com.davils.konfig.testing/TestingViolationCodes.INVALID_SECRET|{}INVALID_SECRET[0]
+        final fun <get-INVALID_SECRET>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.testing/TestingViolationCodes.INVALID_SECRET.<get-INVALID_SECRET>|<get-INVALID_SECRET>(){}[0]
+    final val INVALID_SEED // com.davils.konfig.testing/TestingViolationCodes.INVALID_SEED|{}INVALID_SEED[0]
+        final fun <get-INVALID_SEED>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.testing/TestingViolationCodes.INVALID_SEED.<get-INVALID_SEED>|<get-INVALID_SEED>(){}[0]
+    final val TOO_MANY // com.davils.konfig.testing/TestingViolationCodes.TOO_MANY|{}TOO_MANY[0]
+        final fun <get-TOO_MANY>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.testing/TestingViolationCodes.TOO_MANY.<get-TOO_MANY>|<get-TOO_MANY>(){}[0]
+}
+
+final fun (com.davils.konfig.catalog/ConfigCatalog).com.davils.konfig.testing.migration/frozenVersions(com.davils.konfig.catalog/CatalogPrevious, kotlin/Boolean = ...): com.davils.konfig.testing.migration/FrozenReport // com.davils.konfig.testing.migration/frozenVersions|frozenVersions@com.davils.konfig.catalog.ConfigCatalog(com.davils.konfig.catalog.CatalogPrevious;kotlin.Boolean){}[0]
+final fun (com.davils.konfig.catalog/ConfigCatalog).com.davils.konfig.testing.migration/shouldHonourFrozenVersions(com.davils.konfig.catalog/CatalogPrevious, kotlin/Boolean = ...): com.davils.konfig.testing.migration/FrozenReport // com.davils.konfig.testing.migration/shouldHonourFrozenVersions|shouldHonourFrozenVersions@com.davils.konfig.catalog.ConfigCatalog(com.davils.konfig.catalog.CatalogPrevious;kotlin.Boolean){}[0]
+final fun <#A: kotlin/Any?> (com.davils.konfig.core/ConfigDefinition<#A>).com.davils.konfig.testing.migration/frozenVersions(com.davils.konfig.catalog/CatalogPrevious, kotlin/Boolean = ...): com.davils.konfig.testing.migration/FrozenReport // com.davils.konfig.testing.migration/frozenVersions|frozenVersions@com.davils.konfig.core.ConfigDefinition<0:0>(com.davils.konfig.catalog.CatalogPrevious;kotlin.Boolean){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (com.davils.konfig.core/ConfigDefinition<#A>).com.davils.konfig.testing.migration/migrationContract(kotlin/Function1<com.davils.konfig.testing.migration/MigrationContractBuilder<#A>, kotlin/Unit>): com.davils.konfig.testing.migration/MigrationContract<#A> // com.davils.konfig.testing.migration/migrationContract|migrationContract@com.davils.konfig.core.ConfigDefinition<0:0>(kotlin.Function1<com.davils.konfig.testing.migration.MigrationContractBuilder<0:0>,kotlin.Unit>){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (com.davils.konfig.core/ConfigDefinition<#A>).com.davils.konfig.testing.migration/shouldHonourFrozenVersions(com.davils.konfig.catalog/CatalogPrevious, kotlin/Boolean = ...): com.davils.konfig.testing.migration/FrozenReport // com.davils.konfig.testing.migration/shouldHonourFrozenVersions|shouldHonourFrozenVersions@com.davils.konfig.core.ConfigDefinition<0:0>(com.davils.konfig.catalog.CatalogPrevious;kotlin.Boolean){0§<kotlin.Any?>}[0]
+final fun com.davils.konfig.testing.secret/fakeSecretResolver(kotlin/String, kotlin/Function1<com.davils.konfig.testing.secret/FakeSecretResolverBuilder, kotlin/Unit> = ...): com.davils.konfig.testing.secret/FakeSecretResolver // com.davils.konfig.testing.secret/fakeSecretResolver|fakeSecretResolver(kotlin.String;kotlin.Function1<com.davils.konfig.testing.secret.FakeSecretResolverBuilder,kotlin.Unit>){}[0]
+final fun com.davils.konfig.testing.storage/faultyStorage(com.davils.konfig.store.storage/ConfigStorage, kotlin/Function1<com.davils.konfig.testing.storage/FaultyStorageBuilder, kotlin/Unit> = ...): com.davils.konfig.testing.storage/FaultyStorage // com.davils.konfig.testing.storage/faultyStorage|faultyStorage(com.davils.konfig.store.storage.ConfigStorage;kotlin.Function1<com.davils.konfig.testing.storage.FaultyStorageBuilder,kotlin.Unit>){}[0]
+final fun com.davils.konfig.testing.storage/storageSeed(kotlin/Function1<com.davils.konfig.testing.storage/StorageSeedBuilder, kotlin/Unit>): com.davils.konfig.testing.storage/StorageSeed // com.davils.konfig.testing.storage/storageSeed|storageSeed(kotlin.Function1<com.davils.konfig.testing.storage.StorageSeedBuilder,kotlin.Unit>){}[0]
+final suspend fun (com.davils.konfig.store.storage/ConfigStorage).com.davils.konfig.testing.storage/seed(com.davils.konfig.testing.storage/StorageSeed) // com.davils.konfig.testing.storage/seed|seed@com.davils.konfig.store.storage.ConfigStorage(com.davils.konfig.testing.storage.StorageSeed){}[0]
+final suspend fun (com.davils.konfig.store.storage/ConfigStorage).com.davils.konfig.testing.storage/textOf(com.davils.konfig.store.storage/Resource, kotlin/Long = ...): kotlin/String? // com.davils.konfig.testing.storage/textOf|textOf@com.davils.konfig.store.storage.ConfigStorage(com.davils.konfig.store.storage.Resource;kotlin.Long){}[0]
+final suspend fun <#A: kotlin/Any?> (com.davils.konfig.core/ConfigDefinition<#A>).com.davils.konfig.testing.migration/shouldHonourMigrationContract(kotlin/Function1<com.davils.konfig.testing.migration/MigrationContractBuilder<#A>, kotlin/Unit>): com.davils.konfig.testing.migration/MigrationReport // com.davils.konfig.testing.migration/shouldHonourMigrationContract|shouldHonourMigrationContract@com.davils.konfig.core.ConfigDefinition<0:0>(kotlin.Function1<com.davils.konfig.testing.migration.MigrationContractBuilder<0:0>,kotlin.Unit>){0§<kotlin.Any?>}[0]
+final suspend fun com.davils.konfig.testing.storage/seededMemoryStorage(kotlin/Function1<com.davils.konfig.testing.storage/StorageSeedBuilder, kotlin/Unit>): com.davils.konfig.store.storage/ConfigStorage // com.davils.konfig.testing.storage/seededMemoryStorage|seededMemoryStorage(kotlin.Function1<com.davils.konfig.testing.storage.StorageSeedBuilder,kotlin.Unit>){}[0]

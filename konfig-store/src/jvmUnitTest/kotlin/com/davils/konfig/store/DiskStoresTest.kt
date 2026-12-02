@@ -67,7 +67,6 @@ private suspend fun withTemporaryRoot(test: suspend (JavaPath) -> Unit) {
     }
 }
 
-@OptIn(ExperimentalPathApi::class)
 private fun filesBelow(root: JavaPath): List<JavaPath> {
     val all = root.walk()
     return all.filter { path -> path.isRegularFile() }.toList()

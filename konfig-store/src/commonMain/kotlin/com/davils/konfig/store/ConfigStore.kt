@@ -22,6 +22,7 @@ import com.davils.kollect.core.health.Health
 import com.davils.kollect.core.health.HealthIndicator
 import com.davils.kollect.core.health.ReasonCode
 import com.davils.konfig.core.ConfigDefinition
+import com.davils.konfig.store.internal.DeferredStorage
 import com.davils.konfig.store.internal.Engine
 import com.davils.konfig.store.internal.Outcomes
 import com.davils.konfig.store.internal.Prepared
@@ -129,7 +130,34 @@ public class ConfigStore internal constructor(public val configuration: ConfigSt
     }
 
     /**
-     * Closes every open configuration and collection; closing again does nothing.
+     * Opens the configuration of [definition] like [open] and returns it, or throws when it cannot be opened.
+     *
+     * ```kotlin
+     * val server = store.openOrThrow(serverDefinition)
+     * ```
+     *
+     * @param T the type of the configuration.
+     * @param definition the definition.
+     * @param defaults the defaults instead of those of the definition, or `null` for the definition's.
+     * @param block the options of the open.
+     * @return the open configuration.
+     * @throws ConfigOpenException if the configuration is invalid, corrupt, newer than the definition or its storage
+     * is unavailable; it holds the [Opening] that [open] returned.
+     * @since 1.0.0
+     */
+    public suspend fun <T> openOrThrow(
+        definition: ConfigDefinition<T>,
+        defaults: T? = null,
+        block: OpeningBuilder.() -> Unit = {},
+    ): Config<T> {
+        val opening = open(definition = definition, defaults = defaults, block = block)
+        if (opening is Opening.Opened) return opening.config
+        throw ConfigOpenException(id = definition.id, opening = opening)
+    }
+
+    /**
+     * Closes every open configuration and collection and the file system a store set up by `onDisk` opened; closing
+     * again does nothing.
      *
      * @since 1.0.0
      */
@@ -137,6 +165,8 @@ public class ConfigStore internal constructor(public val configuration: ConfigSt
         if (!closing.trySet()) return
         guard.locked { collections.toList() }.forEach { collection -> collection.close() }
         configs.forEach { config -> config.close() }
+        val owned = configuration.storage as? DeferredStorage
+        owned?.release()
     }
 
     /**

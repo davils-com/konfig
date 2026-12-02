@@ -648,6 +648,13 @@ final class com.davils.konfig.store/ConfigInspection { // com.davils.konfig.stor
     final fun toString(): kotlin/String // com.davils.konfig.store/ConfigInspection.toString|toString(){}[0]
 }
 
+final class com.davils.konfig.store/ConfigOpenException : kotlin/IllegalStateException { // com.davils.konfig.store/ConfigOpenException|null[0]
+    final val id // com.davils.konfig.store/ConfigOpenException.id|{}id[0]
+        final fun <get-id>(): kotlin/String // com.davils.konfig.store/ConfigOpenException.id.<get-id>|<get-id>(){}[0]
+    final val opening // com.davils.konfig.store/ConfigOpenException.opening|{}opening[0]
+        final fun <get-opening>(): com.davils.konfig.store/Opening<*> // com.davils.konfig.store/ConfigOpenException.opening.<get-opening>|<get-opening>(){}[0]
+}
+
 final class com.davils.konfig.store/ConfigStore : com.davils.kollect.core.health/HealthIndicator { // com.davils.konfig.store/ConfigStore|null[0]
     final val configs // com.davils.konfig.store/ConfigStore.configs|{}configs[0]
         final fun <get-configs>(): kotlin.collections/List<com.davils.konfig.store/Config<*>> // com.davils.konfig.store/ConfigStore.configs.<get-configs>|<get-configs>(){}[0]
@@ -659,6 +666,7 @@ final class com.davils.konfig.store/ConfigStore : com.davils.kollect.core.health
     final fun toString(): kotlin/String // com.davils.konfig.store/ConfigStore.toString|toString(){}[0]
     final suspend fun <#A1: kotlin/Any?> collection(com.davils.konfig.core/ConfigDefinition<#A1>, kotlin/String, #A1? = ..., kotlin/Function1<com.davils.konfig.store/OpeningBuilder, kotlin/Unit> = ...): com.davils.konfig.store/ConfigCollection<#A1> // com.davils.konfig.store/ConfigStore.collection|collection(com.davils.konfig.core.ConfigDefinition<0:0>;kotlin.String;0:0?;kotlin.Function1<com.davils.konfig.store.OpeningBuilder,kotlin.Unit>){0§<kotlin.Any?>}[0]
     final suspend fun <#A1: kotlin/Any?> open(com.davils.konfig.core/ConfigDefinition<#A1>, #A1? = ..., kotlin/Function1<com.davils.konfig.store/OpeningBuilder, kotlin/Unit> = ...): com.davils.konfig.store/Opening<#A1> // com.davils.konfig.store/ConfigStore.open|open(com.davils.konfig.core.ConfigDefinition<0:0>;0:0?;kotlin.Function1<com.davils.konfig.store.OpeningBuilder,kotlin.Unit>){0§<kotlin.Any?>}[0]
+    final suspend fun <#A1: kotlin/Any?> openOrThrow(com.davils.konfig.core/ConfigDefinition<#A1>, #A1? = ..., kotlin/Function1<com.davils.konfig.store/OpeningBuilder, kotlin/Unit> = ...): com.davils.konfig.store/Config<#A1> // com.davils.konfig.store/ConfigStore.openOrThrow|openOrThrow(com.davils.konfig.core.ConfigDefinition<0:0>;0:0?;kotlin.Function1<com.davils.konfig.store.OpeningBuilder,kotlin.Unit>){0§<kotlin.Any?>}[0]
     final suspend fun check(): com.davils.kollect.core.health/Health // com.davils.konfig.store/ConfigStore.check|check(){}[0]
     final suspend fun close() // com.davils.konfig.store/ConfigStore.close|close(){}[0]
 }
@@ -699,6 +707,8 @@ final class com.davils.konfig.store/ConfigStoreBuilder : com.davils.kore.core.ds
         final fun <set-watchDebounce>(kotlin.time/Duration) // com.davils.konfig.store/ConfigStoreBuilder.watchDebounce.<set-watchDebounce>|<set-watchDebounce>(kotlin.time.Duration){}[0]
 
     final fun history(kotlin/Function1<com.davils.konfig.store.history/HistoryBuilder, kotlin/Unit>) // com.davils.konfig.store/ConfigStoreBuilder.history|history(kotlin.Function1<com.davils.konfig.store.history.HistoryBuilder,kotlin.Unit>){}[0]
+    final fun inFiles(com.davils.katalog.core/FileSystem, com.davils.katalog.core.path/Path = ..., com.davils.katalog.core.path/Path = ...) // com.davils.konfig.store/ConfigStoreBuilder.inFiles|inFiles(com.davils.katalog.core.FileSystem;com.davils.katalog.core.path.Path;com.davils.katalog.core.path.Path){}[0]
+    final fun inLocalStorage(kotlin/String) // com.davils.konfig.store/ConfigStoreBuilder.inLocalStorage|inLocalStorage(kotlin.String){}[0]
     final fun secrets(kotlin/Function1<com.davils.konfig.store/SecretsBuilder, kotlin/Unit>) // com.davils.konfig.store/ConfigStoreBuilder.secrets|secrets(kotlin.Function1<com.davils.konfig.store.SecretsBuilder,kotlin.Unit>){}[0]
 }
 

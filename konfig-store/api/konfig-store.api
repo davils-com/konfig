@@ -142,6 +142,11 @@ public final class com/davils/konfig/store/ConfigInspection {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class com/davils/konfig/store/ConfigOpenException : java/lang/IllegalStateException {
+	public final fun getId ()Ljava/lang/String;
+	public final fun getOpening ()Lcom/davils/konfig/store/Opening;
+}
+
 public abstract interface class com/davils/konfig/store/ConfigResult {
 }
 
@@ -215,6 +220,8 @@ public final class com/davils/konfig/store/ConfigStore : com/davils/kollect/core
 	public final fun isClosed ()Z
 	public final fun open (Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun open$default (Lcom/davils/konfig/store/ConfigStore;Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun openOrThrow (Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun openOrThrow$default (Lcom/davils/konfig/store/ConfigStore;Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -231,6 +238,9 @@ public final class com/davils/konfig/store/ConfigStoreBuilder : com/davils/kore/
 	public final fun getStorage ()Lcom/davils/konfig/store/storage/ConfigStorage;
 	public final fun getWatchDebounce-UwyO8pc ()J
 	public final fun history (Lkotlin/jvm/functions/Function1;)V
+	public final fun inFiles (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;Lcom/davils/katalog/core/path/Path;)V
+	public static synthetic fun inFiles$default (Lcom/davils/konfig/store/ConfigStoreBuilder;Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;Lcom/davils/katalog/core/path/Path;ILjava/lang/Object;)V
+	public final fun inLocalStorage (Ljava/lang/String;)V
 	public final fun isWatching ()Z
 	public final fun secrets (Lkotlin/jvm/functions/Function1;)V
 	public final fun setChangeBuffer (I)V
@@ -285,6 +295,11 @@ public final class com/davils/konfig/store/ConfigUpdate$Changed : com/davils/kon
 public final class com/davils/konfig/store/ConfigUpdate$Resynchronized : com/davils/konfig/store/ConfigUpdate {
 	public static final field INSTANCE Lcom/davils/konfig/store/ConfigUpdate$Resynchronized;
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/store/DiskStoresKt {
+	public static final fun onDisk (Lcom/davils/konfig/store/ConfigStoreBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun onDisk$default (Lcom/davils/konfig/store/ConfigStoreBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 }
 
 public final class com/davils/konfig/store/FileSecretsKt {

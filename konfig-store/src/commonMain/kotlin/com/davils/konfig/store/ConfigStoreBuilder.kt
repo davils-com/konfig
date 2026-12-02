@@ -16,12 +16,21 @@
 
 package com.davils.konfig.store
 
+import com.davils.katalog.core.FileSystem
+import com.davils.katalog.core.path.Path
+import com.davils.katalog.web.WebStorageArea
+import com.davils.katalog.web.webStorage
 import com.davils.knot.environment.Environment
 import com.davils.kollect.core.MeterRegistry
 import com.davils.konfetti.core.EventBus
 import com.davils.konfig.store.history.HistoryBuilder
 import com.davils.konfig.store.history.HistoryPolicy
+import com.davils.konfig.store.internal.DEFAULT_CONFIG_ROOT
+import com.davils.konfig.store.internal.DEFAULT_STATE_ROOT
 import com.davils.konfig.store.storage.ConfigStorage
+import com.davils.konfig.store.storage.fileStorage
+import com.davils.konfig.store.storage.keyValueStorage
+import com.davils.konfig.store.storage.webStorageValues
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
 import kotlinx.coroutines.CoroutineScope
@@ -48,7 +57,8 @@ public class ConfigStoreBuilder internal constructor(public val scope: Coroutine
     private var history: HistoryPolicy? = null
 
     /**
-     * Where the store keeps its texts and its state, such as `fileStorage(fileSystem, root, state)`; required.
+     * Where the store keeps its texts and its state; required. [inFiles], [inLocalStorage] and, on the JVM, `onDisk`
+     * set it for the common places, and any [ConfigStorage] can be set directly.
      *
      * @since 1.0.0
      */
@@ -127,6 +137,40 @@ public class ConfigStoreBuilder internal constructor(public val scope: Coroutine
     internal var maxManifestLength: Int = StoreLimits.MAX_MANIFEST_LENGTH
 
     override val subject: String get() = "configuration store"
+
+    /**
+     * Keeps the configurations on [fileSystem], a file system of Katalog the application created and closes itself:
+     * the texts below [root], such as `config://server.yaml`, and the journals, histories and locks of the store below
+     * [state]. The defaults fit a file system that mounts the storage directories of the operating system, as
+     * `storage(directories)` of katalog-local does.
+     *
+     * @param fileSystem the file system.
+     * @param root where the texts lie; `config://` by default.
+     * @param state where the store keeps its own records; `state://konfig/` by default.
+     * @since 1.0.0
+     */
+    public fun inFiles(fileSystem: FileSystem, root: Path = DEFAULT_CONFIG_ROOT, state: Path = DEFAULT_STATE_ROOT) {
+        storage = fileStorage(fileSystem = fileSystem, root = root, state = state)
+    }
+
+    /**
+     * Keeps the configurations in the local storage of the browser, one key per value below [prefix], such as
+     * `inventory:config:server:…`, written atomically under a Web Lock and followed in other tabs.
+     *
+     * Web Storage exists only in a browser and in its workers; elsewhere, on the JVM and under Node.js, every open of
+     * a configuration fails with [com.davils.konfig.store.storage.StorageFailure.Unavailable]. Every script of the
+     * origin reads the local storage, so a configuration with secrets does not belong there.
+     *
+     * @param prefix the prefix of every key, such as `inventory:`, as the prefix of a Web Storage area of Katalog
+     * accepts it.
+     * @throws com.davils.kore.core.validation.report.ValidationException if [prefix] is not a valid prefix of a Web
+     * Storage area.
+     * @since 1.0.0
+     */
+    public fun inLocalStorage(prefix: String) {
+        val area = webStorage(WebStorageArea.Local) { this.prefix = prefix }
+        storage = keyValueStorage(webStorageValues(area))
+    }
 
     /**
      * Declares the resolvers of secret references.

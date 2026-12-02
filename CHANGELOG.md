@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.0.1 - 2026-12-02
+
+### Changed
+
+- Konfig is built on Katalog 1.1.0. `katalog-local` brings its native libraries of macOS and Windows to the runtime
+  by itself and declares the module `com.davils.katalog.local`, so `konfig-store` no longer names the four
+  `katalog-local-<platform>` artifacts and its `module-info` no longer suppresses `requires-automatic`. The store on the
+  disk works on macOS and Windows as before.
+
 ## 1.0.0 - 2026-12-02
 
 The first version of Konfig: the configuration of Knot 1.4.0, moved out of Knot into a library of its own, for the JVM

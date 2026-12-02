@@ -41,7 +41,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:konfig-bom:1.0.0"))
+    implementation(platform("com.davils:konfig-bom:1.0.1"))
     implementation("com.davils:konfig-store")
     implementation("com.davils:konfig-catalog")
     testImplementation("com.davils:konfig-testing")

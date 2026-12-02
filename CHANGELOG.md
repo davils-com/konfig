@@ -26,7 +26,7 @@ and WebAssembly, built on Katalog 1.0.0, Knot 2.0.0, kaml 1.1.1 and Kore 2.5.2 w
 
 - **Everything that was named after Knot is named after Konfig.** Compared with `knot-configuration-*` 1.4.0 of Knot,
   the artifacts are `konfig-*`, the packages and Java modules `com.davils.konfig.*`, the event topic and the prefix of
-  the meters and violation codes `konfig`, the prefix of stored keys and locks `konfig:` instead of `knot:`, the schema
-  keywords `x-konfig-secret`, `x-konfig-requires-restart` and
+  the meters and violation codes `konfig`, the prefix of the Web Locks of key-value storage `konfig:` instead of `knot:`,
+  the schema keywords `x-konfig-secret`, `x-konfig-requires-restart` and
   `x-konfig-merge` instead of `x-knot-*`, and the file system is Katalog instead of `knot-filesystem`. An application
   that moves from Knot renames its imports and re-exports its catalog, whose schemas carry the new keywords.

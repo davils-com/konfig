@@ -35,6 +35,7 @@ knot-shutdown = { module = "com.davils:knot-shutdown", version.ref = "knot" }
 # katalog
 katalog-core = { module = "com.davils:katalog-core", version.ref = "katalog" }
 katalog-web = { module = "com.davils:katalog-web", version.ref = "katalog" }
+katalog-local = { module = "com.davils:katalog-local", version.ref = "katalog" }
 
 # kaml
 kaml-core = { module = "com.davils:kaml-core", version.ref = "kaml" }

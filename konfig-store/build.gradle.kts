@@ -29,6 +29,7 @@ dependencies {
     commonMainApi(project(":konfig-core"))
     commonMainApi(libs.katalog.core)
     commonMainApi(libs.katalog.web)
+    jvmMainImplementation(libs.katalog.local)
     commonMainApi(libs.knot.shutdown)
     commonMainApi(libs.konfetti.core)
     commonMainApi(libs.kollect.core)

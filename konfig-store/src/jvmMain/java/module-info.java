@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+@SuppressWarnings("requires-automatic")
 module com.davils.konfig.store {
     requires transitive kotlin.stdlib;
     requires transitive kotlinx.coroutines.core;
@@ -24,6 +25,7 @@ module com.davils.konfig.store {
     requires transitive com.davils.knot.shutdown;
     requires transitive com.davils.katalog.core;
     requires transitive com.davils.katalog.web;
+    requires com.davils.katalog.local;
     requires transitive com.davils.konfig.core;
 
     exports com.davils.konfig.store;

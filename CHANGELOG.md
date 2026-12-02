@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 1.0.0 - 2026-12-02
+
+The first version of Konfig: the configuration of Knot 1.4.0, moved out of Knot into a library of its own, for the JVM
+and WebAssembly, built on Katalog 1.0.0, Knot 2.0.0, kaml 1.1.1 and Kore 2.5.2 with Kreate 5.6.3.
+
+### Added
+
+- `konfig-core`: definitions of `@Serializable` models with versions and migrations, policies, layers, environment
+  overrides, secret references and their resolvers, the schema of kaml-schema, validation, compatibility of two
+  schemas, restart holding and the planner that writes texts with their comments, without any I/O.
+- `konfig-store`: live `Config`s on files of Katalog, on key-value storage such as Web Storage and in memory, with
+  crash-safe journaled writes, history, backup, rollback and downgrade, collections, watching, telemetry and shutdown.
+- `konfig-catalog`: exported defaults, schemas and documentation, `index.json` and the `versions.lock` that freezes
+  every released version, and the typed decision whether a new version may ship.
+- `konfig-testing`: the migration, frozen-version and storage contracts, fakes of secret resolvers and key-value
+  storage and fault-injecting storage.
+
+### Changed
+
+- **Everything that was named after Knot is named after Konfig.** Compared with `knot-configuration-*` 1.4.0 of Knot,
+  the artifacts are `konfig-*`, the packages and Java modules `com.davils.konfig.*`, the event topic and the prefix of
+  the meters and violation codes `konfig`, the prefix of stored keys and locks `konfig:` instead of `knot:`, the schema
+  keywords `x-konfig-secret`, `x-konfig-requires-restart` and
+  `x-konfig-merge` instead of `x-knot-*`, and the file system is Katalog instead of `knot-filesystem`. An application
+  that moves from Knot renames its imports and re-exports its catalog, whose schemas carry the new keywords.

@@ -23,7 +23,8 @@ with security first.
 
 `konfig-core` builds on `kore-core`, `knot-environment`, `kotlinx-coroutines-core`, `kotlinx-serialization-core`,
 `kaml-core`, `kaml-serialization`, `kaml-document` and `kaml-schema`; it does no I/O. `konfig-store` builds on `-core`,
-`katalog-core`, `katalog-web`, `knot-shutdown`, `konfetti-core` and `kollect-core`, `konfig-catalog` on `-core`,
+`katalog-core`, `katalog-web`, `knot-shutdown`, `konfetti-core` and `kollect-core` and, on the JVM, `katalog-local`
+for `onDisk`, `konfig-catalog` on `-core`,
 `katalog-core` and, internally, `kotlinx-serialization-json`, and `konfig-testing` on `-core`, `-store`, `-catalog` and
 `kore-testing`. Configuration is usable without a file system: the store takes any `ConfigStorage`, such as memory or
 key-value storage.
@@ -31,7 +32,8 @@ key-value storage.
 The root package of a module is `com.davils.konfig.<module without konfig->`, such as `com.davils.konfig.store`. Its
 Java module has the same name. Every library module declares it in `src/jvmMain/java/module-info.java` and exports only
 packages with public API, never an `internal` package. `konfig-testing` has no `module-info.java`, because
-`kore-testing` is an automatic module.
+`kore-testing` is an automatic module. `katalog-local` is an automatic module as well, so `konfig-store` requires it
+under `@SuppressWarnings("requires-automatic")` until it declares a module of its own.
 
 Konfig uses Kore, Knot, Katalog and kaml wherever they have the building block: `ValidatingBuilder` and `@DavilsDsl`,
 validation and violation codes, `Limits`, `SafeText`, `immutableList()`, `contained` and `attempted` and `guard` of

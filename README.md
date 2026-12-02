@@ -77,20 +77,21 @@ val server = configuration<Server>("server") {
 }
 
 val store = configStore(applicationScope) {
-    storage = fileStorage(files, root = Path.parse("config://"), state = Path.parse("state://configuration/"))
-    secrets { resolver(environmentSecrets()); resolver(fileSecrets(files, Path.parse("secrets://"))) }
+    onDisk(application = "inventory")                     // JVM: the storage directories of the operating system
+    secrets { resolver(environmentSecrets()) }
 }
 
-when (val opening = store.open(server) { environmentPrefix = "SERVER"; onCorrupt = OnCorrupt.Quarantine }) {
-    is Opening.Opened -> {
-        val config = opening.config
-        config.value.collect { value -> }                  // a StateFlow of the merged, validated value
-        config.update { value -> Server(port = 9090, host = value.host, password = value.password) }
-        config.rollback()
-    }
-    is Opening.Invalid, is Opening.Corrupt, is Opening.TooNew, is Opening.Unavailable -> { }
-}
+val config = store.openOrThrow(server) { environmentPrefix = "SERVER"; onCorrupt = OnCorrupt.Quarantine }
+config.value.collect { value -> }                          // a StateFlow of the merged, validated value
+config.update { value -> Server(port = 9090, host = value.host, password = value.password) }
+config.rollback()
+store.close()                                              // also closes the file system onDisk opened
 ```
+
+A store is set up for one place: `onDisk(application)` on the JVM, `inLocalStorage(prefix = "inventory:")` in the
+browser, `inFiles(fileSystem)` on a file system of Katalog the application already has, with `config://` for the
+texts and `state://konfig/` for the records of the store, or any `ConfigStorage` assigned to `storage`. `openOrThrow`
+throws a `ConfigOpenException` that holds the result; `open` returns it, so that every case can be handled.
 
 - **Definitions and migrations** (`konfig-core`): a definition has a version and a gap-less chain of migrations on typed JSON pointers, or typed ones from an old to a new model; a downgrade follows only reversible
   steps. The schema is derived from the model with kaml-schema and checked before decoding, with the exact line and

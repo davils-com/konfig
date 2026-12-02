@@ -17,6 +17,11 @@ and WebAssembly, built on Katalog 1.0.0, Knot 2.0.0, kaml 1.1.1 and Kore 2.5.2 w
   schemas, restart holding and the planner that writes texts with their comments, without any I/O.
 - `konfig-store`: live `Config`s on files of Katalog, on key-value storage such as Web Storage and in memory, with
   crash-safe journaled writes, history, backup, rollback and downgrade, collections, watching, telemetry and shutdown.
+  A store is set up in one line: `onDisk(application)` on the JVM keeps the configurations in the storage directories
+  of the operating system and opens and closes the file system of Katalog itself, `inLocalStorage(prefix)` keeps them
+  in the local storage of the browser and `inFiles(fileSystem)` on a file system of the application, with `config://`
+  and `state://konfig/` as defaults. `openOrThrow` returns an open configuration or throws a `ConfigOpenException`
+  that holds the result of the open.
 - `konfig-catalog`: exported defaults, schemas and documentation, `index.json` and the `versions.lock` that freezes
   every released version, and the typed decision whether a new version may ship.
 - `konfig-testing`: the migration, frozen-version and storage contracts, fakes of secret resolvers and key-value

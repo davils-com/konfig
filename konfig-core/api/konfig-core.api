@@ -1,0 +1,746 @@
+public final class com/davils/konfig/core/ConfigDefinition : com/davils/kore/core/validation/Validatable {
+	public final fun getEnvironmentCollisions ()Ljava/util/List;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLimits ()Lcom/davils/konfig/core/policy/ConfigLimits;
+	public final fun getMigrations ()Lcom/davils/konfig/core/migration/MigrationChain;
+	public final fun getPolicies ()Lcom/davils/konfig/core/policy/ConfigPolicies;
+	public final fun getRequired ()Ljava/util/List;
+	public final fun getSchema ()Lcom/davils/kaml/schema/model/JsonSchemaObject;
+	public final fun getSerializer ()Lkotlinx/serialization/KSerializer;
+	public final fun getUnversioned ()I
+	public final fun getVersion ()I
+	public final fun schemaFor (Ljava/lang/Object;)Lcom/davils/kaml/schema/model/JsonSchemaObject;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/konfig/core/ConfigDefinitionBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getUnversioned ()Ljava/lang/Integer;
+	public final fun getVersion ()I
+	public final fun limits (Lkotlin/jvm/functions/Function1;)V
+	public final fun migrate (ILkotlinx/serialization/KSerializer;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun migrate$default (Lcom/davils/konfig/core/ConfigDefinitionBuilder;ILkotlinx/serialization/KSerializer;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public final fun migration (ILkotlin/jvm/functions/Function1;)V
+	public final fun policies (Lkotlin/jvm/functions/Function1;)V
+	public final fun setUnversioned (Ljava/lang/Integer;)V
+	public final fun setVersion (I)V
+	public final fun validation (Lkotlin/jvm/functions/Function2;)V
+}
+
+public final class com/davils/konfig/core/ConfigSchemaKeywords {
+	public static final field INSTANCE Lcom/davils/konfig/core/ConfigSchemaKeywords;
+	public static final field MERGE Ljava/lang/String;
+	public static final field MERGE_APPEND Ljava/lang/String;
+	public static final field MERGE_BY_KEY Ljava/lang/String;
+	public static final field REQUIRES_RESTART Ljava/lang/String;
+	public static final field SECRET Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/ConfigurationLimits {
+	public static final field HARD_DEPTH I
+	public static final field HARD_ENVIRONMENT_OVERRIDES I
+	public static final field HARD_FILES I
+	public static final field HARD_INCLUDES I
+	public static final field HARD_INCLUDE_DEPTH I
+	public static final field HARD_NODES J
+	public static final field HARD_SCHEMA_STEPS J
+	public static final field HARD_TEXT_LENGTH I
+	public static final field INSTANCE Lcom/davils/konfig/core/ConfigurationLimits;
+	public static final field MAX_DEPTH I
+	public static final field MAX_DIAGNOSTICS I
+	public static final field MAX_ENVIRONMENT_OVERRIDES I
+	public static final field MAX_FILES I
+	public static final field MAX_ID_LENGTH I
+	public static final field MAX_INCLUDES I
+	public static final field MAX_INCLUDE_DEPTH I
+	public static final field MAX_LAYERS I
+	public static final field MAX_MIGRATION_STEPS I
+	public static final field MAX_NAME_LENGTH I
+	public static final field MAX_NODES J
+	public static final field MAX_OVERRIDES I
+	public static final field MAX_OVERRIDE_INDEX I
+	public static final field MAX_POINTER_LENGTH I
+	public static final field MAX_PREFIX_LENGTH I
+	public static final field MAX_REFERENCE_LENGTH I
+	public static final field MAX_SCHEMA_CHANGES I
+	public static final field MAX_SCHEMA_DEPTH I
+	public static final field MAX_SCHEMA_STEPS J
+	public static final field MAX_SECRET_REFERENCES I
+	public static final field MAX_SECRET_RESOLVERS I
+	public static final field MAX_SUGGESTIONS I
+	public static final field MAX_TEXT_LENGTH I
+	public static final field MAX_VERSION I
+	public final fun getDEFAULT_SECRET_TIMEOUT-UwyO8pc ()J
+	public final fun getMAX_SECRET_TIMEOUT-UwyO8pc ()J
+}
+
+public final class com/davils/konfig/core/ConfigurationViolationCodes {
+	public static final field INSTANCE Lcom/davils/konfig/core/ConfigurationViolationCodes;
+	public final fun getENVIRONMENT_COLLISION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINCLUDE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_COMMENT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_ID-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_LIMIT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_MIGRATION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_RESOLVER-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_ROOT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_SCHEMA-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_VERSION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getIRREVERSIBLE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getMIGRATION_CROSSES_FRAGMENT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getMIGRATION_FAILED-J_S2PC0 ()Ljava/lang/String;
+	public final fun getMISSING-J_S2PC0 ()Ljava/lang/String;
+	public final fun getNOT_A_MAPPING-J_S2PC0 ()Ljava/lang/String;
+	public final fun getNO_TARGET-J_S2PC0 ()Ljava/lang/String;
+	public final fun getPLAINTEXT_SECRET-J_S2PC0 ()Ljava/lang/String;
+	public final fun getSYNTAX-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTOO_LARGE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTOO_MANY-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTYPE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getUNDECIDED-J_S2PC0 ()Ljava/lang/String;
+	public final fun getUNKNOWN-J_S2PC0 ()Ljava/lang/String;
+	public final fun getUNREACHABLE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getUNRESOLVED_REFERENCE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getUNTRUSTED_REFERENCE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getUNWRITABLE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getVERSION-J_S2PC0 ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/ConfigurationsKt {
+	public static final fun configuration (Ljava/lang/String;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function1;)Lcom/davils/konfig/core/ConfigDefinition;
+	public static synthetic fun configuration$default (Ljava/lang/String;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/konfig/core/ConfigDefinition;
+	public static final fun validated (Lcom/davils/konfig/core/ConfigDefinitionBuilder;)V
+}
+
+public abstract interface annotation class com/davils/konfig/core/annotation/MergeAppend : java/lang/annotation/Annotation {
+}
+
+public final synthetic class com/davils/konfig/core/annotation/MergeAppend$Impl : com/davils/konfig/core/annotation/MergeAppend {
+	public fun <init> ()V
+}
+
+public abstract interface annotation class com/davils/konfig/core/annotation/MergeByKey : java/lang/annotation/Annotation {
+	public abstract fun key ()Ljava/lang/String;
+}
+
+public final synthetic class com/davils/konfig/core/annotation/MergeByKey$Impl : com/davils/konfig/core/annotation/MergeByKey {
+	public fun <init> (Ljava/lang/String;)V
+	public final synthetic fun key ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/change/ConfigChange {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCause ()Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public final fun getOrigin ()Lcom/davils/konfig/core/origin/ConfigOrigin;
+	public final fun getPointer ()Lcom/davils/kaml/document/pointer/JsonPointer;
+	public fun hashCode ()I
+	public final fun isRestartRequired ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/change/ConfigChangeCause : java/lang/Enum {
+	public static final field Created Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public static final field Downgraded Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public static final field Migrated Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public static final field Reloaded Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public static final field Renewed Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public static final field Repaired Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public static final field Reset Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public static final field Restored Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public static final field Updated Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public static fun values ()[Lcom/davils/konfig/core/change/ConfigChangeCause;
+}
+
+public final class com/davils/konfig/core/change/ConfigChanges {
+	public static final field INSTANCE Lcom/davils/konfig/core/change/ConfigChanges;
+	public final fun between (Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/Object;Ljava/lang/Object;Lcom/davils/konfig/core/layer/ConfigOrigins;Lcom/davils/konfig/core/change/ConfigChangeCause;)Ljava/util/List;
+}
+
+public final class com/davils/konfig/core/compatibility/Compatibility : java/lang/Enum {
+	public static final field Breaking Lcom/davils/konfig/core/compatibility/Compatibility;
+	public static final field Compatible Lcom/davils/konfig/core/compatibility/Compatibility;
+	public static final field RequiresMigration Lcom/davils/konfig/core/compatibility/Compatibility;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/core/compatibility/Compatibility;
+	public static fun values ()[Lcom/davils/konfig/core/compatibility/Compatibility;
+}
+
+public final class com/davils/konfig/core/compatibility/SchemaChange {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKeyword ()Ljava/lang/String;
+	public final fun getKind ()Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public final fun getPointer ()Lcom/davils/kaml/document/pointer/JsonPointer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/compatibility/SchemaChangeKind : java/lang/Enum {
+	public static final field BecameSecret Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field ConstraintLoosened Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field ConstraintTightened Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field DefaultChanged Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field EnumValueAdded Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field EnumValueRemoved Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field MapKeyChanged Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field MergeChanged Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field NoLongerSecret Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field PropertyAdded Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field PropertyRemoved Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field RequiredAdded Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field RequiredRemoved Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field RestartAdded Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field RestartRemoved Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field SubtypeAdded Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field SubtypeRemoved Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field TypeChanged Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static final field TypeWidened Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public final fun getCompatibility ()Lcom/davils/konfig/core/compatibility/Compatibility;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+	public static fun values ()[Lcom/davils/konfig/core/compatibility/SchemaChangeKind;
+}
+
+public final class com/davils/konfig/core/compatibility/SchemaComparison {
+	public final fun getChanges ()Ljava/util/List;
+	public final fun getCompatibility ()Lcom/davils/konfig/core/compatibility/Compatibility;
+	public final fun getHasMigration ()Z
+	public final fun isTruncated ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/compatibility/SchemaCompatibility {
+	public static final field INSTANCE Lcom/davils/konfig/core/compatibility/SchemaCompatibility;
+	public final fun compare (Lcom/davils/kaml/schema/model/JsonSchemaObject;Lcom/davils/kaml/schema/model/JsonSchemaObject;Z)Lcom/davils/konfig/core/compatibility/SchemaComparison;
+	public static synthetic fun compare$default (Lcom/davils/konfig/core/compatibility/SchemaCompatibility;Lcom/davils/kaml/schema/model/JsonSchemaObject;Lcom/davils/kaml/schema/model/JsonSchemaObject;ZILjava/lang/Object;)Lcom/davils/konfig/core/compatibility/SchemaComparison;
+}
+
+public final class com/davils/konfig/core/diagnostic/ConfigDiagnostic {
+	public synthetic fun <init> (Lcom/davils/kaml/document/pointer/JsonPointer;Ljava/lang/String;Lcom/davils/kore/core/validation/violation/Severity;Ljava/lang/String;Lcom/davils/konfig/core/diagnostic/ConfigLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lcom/davils/kaml/document/pointer/JsonPointer;Ljava/lang/String;Lcom/davils/kore/core/validation/violation/Severity;Ljava/lang/String;Lcom/davils/konfig/core/diagnostic/ConfigLocation;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLocation ()Lcom/davils/konfig/core/diagnostic/ConfigLocation;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getPointer ()Lcom/davils/kaml/document/pointer/JsonPointer;
+	public final fun getSeverity ()Lcom/davils/kore/core/validation/violation/Severity;
+	public fun hashCode ()I
+	public final fun isError ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/diagnostic/ConfigLocation {
+	public fun <init> (Ljava/lang/String;II)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColumn ()I
+	public final fun getLine ()I
+	public final fun getSource ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/document/ConfigDocument {
+	public final fun getContent ()Lcom/davils/kaml/core/node/YamlNode;
+	public final fun getIncludes ()Ljava/util/List;
+	public final fun getNode ()Lcom/davils/kaml/core/node/YamlNode;
+	public final fun getOrigin ()Lcom/davils/konfig/core/origin/ConfigOrigin$Document;
+	public final fun getStoredVersion ()I
+	public final fun getText ()Ljava/lang/String;
+	public final fun getTree ()Lcom/davils/kaml/core/syntax/YamlSyntaxTree;
+	public final fun getVersion ()Ljava/lang/Integer;
+	public final fun isNewer ()Z
+	public final fun locationOf (Lcom/davils/kaml/document/pointer/JsonPointer;)Lcom/davils/konfig/core/diagnostic/ConfigLocation;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/document/ConfigDocuments {
+	public static final field INCLUDE_KEY Ljava/lang/String;
+	public static final field INSTANCE Lcom/davils/konfig/core/document/ConfigDocuments;
+	public static final field VERSION_KEY Ljava/lang/String;
+	public final fun parse (Lcom/davils/konfig/core/ConfigDefinition;Lcom/davils/konfig/core/origin/ConfigOrigin$Document;Ljava/lang/String;)Lcom/davils/konfig/core/document/DocumentParsing;
+}
+
+public final class com/davils/konfig/core/document/ConfigInclude {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAt ()Lcom/davils/kaml/document/pointer/JsonPointer;
+	public final fun getLocation ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isOptional ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/document/ConfigTemplates {
+	public static final field INSTANCE Lcom/davils/konfig/core/document/ConfigTemplates;
+	public final fun rendering (Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/Object;)Lcom/davils/konfig/core/document/TextRendering;
+	public static synthetic fun rendering$default (Lcom/davils/konfig/core/document/ConfigTemplates;Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/Object;ILjava/lang/Object;)Lcom/davils/konfig/core/document/TextRendering;
+}
+
+public final class com/davils/konfig/core/document/ConfigTexts {
+	public static final field INSTANCE Lcom/davils/konfig/core/document/ConfigTexts;
+	public final fun rendering (Lcom/davils/konfig/core/ConfigDefinition;Lcom/davils/konfig/core/document/ConfigDocument;Lcom/davils/kaml/core/node/YamlNode;I)Lcom/davils/konfig/core/document/TextRendering;
+	public static synthetic fun rendering$default (Lcom/davils/konfig/core/document/ConfigTexts;Lcom/davils/konfig/core/ConfigDefinition;Lcom/davils/konfig/core/document/ConfigDocument;Lcom/davils/kaml/core/node/YamlNode;IILjava/lang/Object;)Lcom/davils/konfig/core/document/TextRendering;
+}
+
+public abstract interface class com/davils/konfig/core/document/DocumentParsing {
+}
+
+public final class com/davils/konfig/core/document/DocumentParsing$Failed : com/davils/konfig/core/document/DocumentParsing {
+	public final fun getDiagnostics ()Ljava/util/List;
+	public final fun isTooLarge ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/document/DocumentParsing$Parsed : com/davils/konfig/core/document/DocumentParsing {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDocument ()Lcom/davils/konfig/core/document/ConfigDocument;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/core/document/TextRendering {
+	public abstract fun getText ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/document/TextRendering$Refused : com/davils/konfig/core/document/TextRendering {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiagnostic ()Lcom/davils/konfig/core/diagnostic/ConfigDiagnostic;
+	public fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/document/TextRendering$Rendered : com/davils/konfig/core/document/TextRendering {
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/layer/ConfigLayer {
+	public fun <init> (Lcom/davils/konfig/core/origin/ConfigOrigin;Lcom/davils/konfig/core/layer/LayerRole;Lcom/davils/kaml/core/node/YamlNode;Lcom/davils/kaml/document/pointer/JsonPointer;Lcom/davils/konfig/core/document/ConfigDocument;)V
+	public synthetic fun <init> (Lcom/davils/konfig/core/origin/ConfigOrigin;Lcom/davils/konfig/core/layer/LayerRole;Lcom/davils/kaml/core/node/YamlNode;Lcom/davils/kaml/document/pointer/JsonPointer;Lcom/davils/konfig/core/document/ConfigDocument;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAt ()Lcom/davils/kaml/document/pointer/JsonPointer;
+	public final fun getContent ()Lcom/davils/kaml/core/node/YamlNode;
+	public final fun getDocument ()Lcom/davils/konfig/core/document/ConfigDocument;
+	public final fun getOrigin ()Lcom/davils/konfig/core/origin/ConfigOrigin;
+	public final fun getRole ()Lcom/davils/konfig/core/layer/LayerRole;
+	public fun toString ()Ljava/lang/String;
+	public final fun withContent (Lcom/davils/kaml/core/node/YamlNode;)Lcom/davils/konfig/core/layer/ConfigLayer;
+}
+
+public final class com/davils/konfig/core/layer/ConfigLayers {
+	public static final field INSTANCE Lcom/davils/konfig/core/layer/ConfigLayers;
+	public final fun environment (Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/String;Lcom/davils/knot/environment/Environment;)Lcom/davils/konfig/core/layer/LayerReading;
+	public final fun isValidPrefix (Ljava/lang/String;)Z
+	public final fun overrides (Lcom/davils/konfig/core/ConfigDefinition;Ljava/util/Map;)Lcom/davils/konfig/core/layer/LayerReading;
+	public final fun variableOf (Ljava/lang/String;Lcom/davils/kaml/document/pointer/JsonPointer;)Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/layer/ConfigOrigins {
+	public final fun getLayers ()Ljava/util/List;
+	public final fun getNode ()Lcom/davils/kaml/core/node/YamlNode;
+	public final fun layerOf (Lcom/davils/kaml/document/pointer/JsonPointer;)Ljava/lang/Integer;
+	public final fun locationOf (Lcom/davils/kaml/document/pointer/JsonPointer;)Lcom/davils/konfig/core/diagnostic/ConfigLocation;
+	public final fun originOf (Lcom/davils/kaml/document/pointer/JsonPointer;)Lcom/davils/konfig/core/origin/ConfigOrigin;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/layer/LayerReading {
+	public final fun getDiagnostics ()Ljava/util/List;
+	public final fun getLayers ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/layer/LayerRole : java/lang/Enum {
+	public static final field Defaults Lcom/davils/konfig/core/layer/LayerRole;
+	public static final field Environment Lcom/davils/konfig/core/layer/LayerRole;
+	public static final field Include Lcom/davils/konfig/core/layer/LayerRole;
+	public static final field Override Lcom/davils/konfig/core/layer/LayerRole;
+	public static final field Profile Lcom/davils/konfig/core/layer/LayerRole;
+	public static final field Root Lcom/davils/konfig/core/layer/LayerRole;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/core/layer/LayerRole;
+	public static fun values ()[Lcom/davils/konfig/core/layer/LayerRole;
+}
+
+public final class com/davils/konfig/core/migration/Migration : com/davils/kore/core/validation/Validatable {
+	public final fun getFrom ()I
+	public final fun getTo ()I
+	public final fun isReversible ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/konfig/core/migration/MigrationBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun down (Lkotlin/jvm/functions/Function1;)V
+	public final fun up (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/davils/konfig/core/migration/MigrationChain {
+	public final fun canReach (II)Z
+	public final fun getMigrations ()Ljava/util/List;
+	public final fun getOldest ()I
+	public final fun getVersion ()I
+	public final fun isReversible ()Z
+	public final fun migrate (Lcom/davils/kaml/core/node/YamlNode;IILcom/davils/kaml/document/pointer/JsonPointer;)Lcom/davils/konfig/core/migration/MigrationOutcome;
+	public static synthetic fun migrate$default (Lcom/davils/konfig/core/migration/MigrationChain;Lcom/davils/kaml/core/node/YamlNode;IILcom/davils/kaml/document/pointer/JsonPointer;ILjava/lang/Object;)Lcom/davils/konfig/core/migration/MigrationOutcome;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/core/migration/MigrationOutcome {
+}
+
+public final class com/davils/konfig/core/migration/MigrationOutcome$Failed : com/davils/konfig/core/migration/MigrationOutcome {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiagnostic ()Lcom/davils/konfig/core/diagnostic/ConfigDiagnostic;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/migration/MigrationOutcome$Migrated : com/davils/konfig/core/migration/MigrationOutcome {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Lcom/davils/kaml/core/node/YamlNode;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/migration/NodeEditor {
+	public final fun convert (Lcom/davils/kaml/document/pointer/JsonPointer;Lkotlinx/serialization/KSerializer;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function1;)V
+	public final fun each (Lcom/davils/kaml/document/pointer/JsonPointer;Lkotlin/jvm/functions/Function1;)V
+	public final fun get (Lcom/davils/kaml/document/pointer/JsonPointer;)Lcom/davils/kaml/core/node/YamlNode;
+	public final fun getNode ()Lcom/davils/kaml/core/node/YamlNode;
+	public final fun has (Lcom/davils/kaml/document/pointer/JsonPointer;)Z
+	public final fun move (Lcom/davils/kaml/document/pointer/JsonPointer;Lcom/davils/kaml/document/pointer/JsonPointer;)V
+	public final fun remove (Lcom/davils/kaml/document/pointer/JsonPointer;)V
+	public final fun rename (Lcom/davils/kaml/document/pointer/JsonPointer;Ljava/lang/String;)V
+	public final fun set (Lcom/davils/kaml/document/pointer/JsonPointer;Lcom/davils/kaml/core/node/YamlNode;)V
+	public final fun setIfAbsent (Lcom/davils/kaml/document/pointer/JsonPointer;Lcom/davils/kaml/core/node/YamlNode;)V
+	public fun toString ()Ljava/lang/String;
+	public final fun transform (Lcom/davils/kaml/document/pointer/JsonPointer;Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract interface class com/davils/konfig/core/origin/ConfigOrigin {
+}
+
+public final class com/davils/konfig/core/origin/ConfigOrigin$Default : com/davils/konfig/core/origin/ConfigOrigin {
+	public static final field INSTANCE Lcom/davils/konfig/core/origin/ConfigOrigin$Default;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/origin/ConfigOrigin$Document : com/davils/konfig/core/origin/ConfigOrigin {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getProfile ()Ljava/lang/String;
+	public final fun getScope-4ne-Qm0 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/origin/ConfigOrigin$Environment : com/davils/konfig/core/origin/ConfigOrigin {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getVariable ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/origin/ConfigOrigin$Override : com/davils/konfig/core/origin/ConfigOrigin {
+	public static final field INSTANCE Lcom/davils/konfig/core/origin/ConfigOrigin$Override;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/origin/ConfigScope {
+	public static final field Companion Lcom/davils/konfig/core/origin/ConfigScope$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/konfig/core/origin/ConfigScope;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/origin/ConfigScope$Companion {
+	public final fun getSystem-4ne-Qm0 ()Ljava/lang/String;
+	public final fun getUser-4ne-Qm0 ()Ljava/lang/String;
+	public final fun getWorkspace-4ne-Qm0 ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/plan/ConfigPlan {
+	public final fun getChanged ()Ljava/util/List;
+	public final fun getDiagnostics ()Ljava/util/List;
+	public final fun getShadowed ()Ljava/util/List;
+	public final fun getWrites ()Ljava/util/List;
+	public final fun isEmpty ()Z
+	public final fun isRejected ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/plan/ConfigPlanner {
+	public final fun drop (Lcom/davils/konfig/core/layer/ConfigOrigins;Ljava/util/List;)Lcom/davils/konfig/core/plan/ConfigPlan;
+	public final fun isDefaultElided ()Z
+	public final fun reset-3PaMqxc (Lcom/davils/konfig/core/layer/ConfigOrigins;Ljava/lang/String;Lcom/davils/kaml/document/pointer/JsonPointer;)Lcom/davils/konfig/core/plan/ConfigPlan;
+	public fun toString ()Ljava/lang/String;
+	public final fun update-3PaMqxc (Lcom/davils/konfig/core/resolve/Resolution$Resolved;Ljava/lang/String;Ljava/lang/Object;)Lcom/davils/konfig/core/plan/ConfigPlan;
+}
+
+public final class com/davils/konfig/core/plan/ConfigPlannerKt {
+	public static final fun planner (Lcom/davils/konfig/core/ConfigDefinition;Z)Lcom/davils/konfig/core/plan/ConfigPlanner;
+	public static synthetic fun planner$default (Lcom/davils/konfig/core/ConfigDefinition;ZILjava/lang/Object;)Lcom/davils/konfig/core/plan/ConfigPlanner;
+}
+
+public final class com/davils/konfig/core/plan/LayerWrite {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Lcom/davils/kaml/core/node/YamlNode;
+	public final fun getIndex ()I
+	public final fun getLayer ()Lcom/davils/konfig/core/layer/ConfigLayer;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/policy/ConfigLimits : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/konfig/core/policy/ConfigLimits$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxDepth ()I
+	public final fun getMaxEnvironmentOverrides ()I
+	public final fun getMaxFiles ()I
+	public final fun getMaxIncludeDepth ()I
+	public final fun getMaxIncludes ()I
+	public final fun getMaxNodes ()J
+	public final fun getMaxSchemaSteps ()J
+	public final fun getMaxTextLength ()I
+	public final fun getSchema ()Lcom/davils/kaml/schema/JsonSchemaLimits;
+	public final fun getYaml ()Lcom/davils/kaml/core/limit/YamlLimits;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/konfig/core/policy/ConfigLimits$Companion {
+	public final fun getDefault ()Lcom/davils/konfig/core/policy/ConfigLimits;
+}
+
+public final class com/davils/konfig/core/policy/ConfigLimitsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getMaxDepth ()I
+	public final fun getMaxEnvironmentOverrides ()I
+	public final fun getMaxFiles ()I
+	public final fun getMaxIncludeDepth ()I
+	public final fun getMaxIncludes ()I
+	public final fun getMaxNodes ()J
+	public final fun getMaxSchemaSteps ()J
+	public final fun getMaxTextLength ()I
+	public final fun setMaxDepth (I)V
+	public final fun setMaxEnvironmentOverrides (I)V
+	public final fun setMaxFiles (I)V
+	public final fun setMaxIncludeDepth (I)V
+	public final fun setMaxIncludes (I)V
+	public final fun setMaxNodes (J)V
+	public final fun setMaxSchemaSteps (J)V
+	public final fun setMaxTextLength (I)V
+}
+
+public final class com/davils/konfig/core/policy/ConfigPolicies : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/konfig/core/policy/ConfigPolicies$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOnInvalid ()Lcom/davils/konfig/core/policy/OnInvalid;
+	public final fun getOnPlaintextSecret ()Lcom/davils/konfig/core/policy/OnPlaintextSecret;
+	public final fun getOnUnknown ()Lcom/davils/konfig/core/policy/OnUnknown;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/konfig/core/policy/ConfigPolicies$Companion {
+	public final fun getDefault ()Lcom/davils/konfig/core/policy/ConfigPolicies;
+}
+
+public final class com/davils/konfig/core/policy/ConfigPoliciesBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getOnInvalid ()Lcom/davils/konfig/core/policy/OnInvalid;
+	public final fun getOnPlaintextSecret ()Lcom/davils/konfig/core/policy/OnPlaintextSecret;
+	public final fun getOnUnknown ()Lcom/davils/konfig/core/policy/OnUnknown;
+	public final fun setOnInvalid (Lcom/davils/konfig/core/policy/OnInvalid;)V
+	public final fun setOnPlaintextSecret (Lcom/davils/konfig/core/policy/OnPlaintextSecret;)V
+	public final fun setOnUnknown (Lcom/davils/konfig/core/policy/OnUnknown;)V
+}
+
+public final class com/davils/konfig/core/policy/OnInvalid : java/lang/Enum {
+	public static final field Fail Lcom/davils/konfig/core/policy/OnInvalid;
+	public static final field Repair Lcom/davils/konfig/core/policy/OnInvalid;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/core/policy/OnInvalid;
+	public static fun values ()[Lcom/davils/konfig/core/policy/OnInvalid;
+}
+
+public final class com/davils/konfig/core/policy/OnPlaintextSecret : java/lang/Enum {
+	public static final field Allow Lcom/davils/konfig/core/policy/OnPlaintextSecret;
+	public static final field Refuse Lcom/davils/konfig/core/policy/OnPlaintextSecret;
+	public static final field Warn Lcom/davils/konfig/core/policy/OnPlaintextSecret;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/core/policy/OnPlaintextSecret;
+	public static fun values ()[Lcom/davils/konfig/core/policy/OnPlaintextSecret;
+}
+
+public final class com/davils/konfig/core/policy/OnUnknown : java/lang/Enum {
+	public static final field Drop Lcom/davils/konfig/core/policy/OnUnknown;
+	public static final field Fail Lcom/davils/konfig/core/policy/OnUnknown;
+	public static final field Keep Lcom/davils/konfig/core/policy/OnUnknown;
+	public static final field Warn Lcom/davils/konfig/core/policy/OnUnknown;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/core/policy/OnUnknown;
+	public static fun values ()[Lcom/davils/konfig/core/policy/OnUnknown;
+}
+
+public final class com/davils/konfig/core/resolve/ConfigResolver : com/davils/kore/core/validation/Validatable {
+	public final fun getDefinition ()Lcom/davils/konfig/core/ConfigDefinition;
+	public final fun getResolvers ()Ljava/util/List;
+	public final fun getTimeout-UwyO8pc ()J
+	public final fun resolve (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public abstract interface class com/davils/konfig/core/resolve/Resolution {
+	public abstract fun getDiagnostics ()Ljava/util/List;
+	public abstract fun getOrigins ()Lcom/davils/konfig/core/layer/ConfigOrigins;
+}
+
+public final class com/davils/konfig/core/resolve/Resolution$Rejected : com/davils/konfig/core/resolve/Resolution {
+	public fun getDiagnostics ()Ljava/util/List;
+	public fun getOrigins ()Lcom/davils/konfig/core/layer/ConfigOrigins;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/resolve/Resolution$Resolved : com/davils/konfig/core/resolve/Resolution {
+	public fun getDiagnostics ()Ljava/util/List;
+	public final fun getLeases ()Ljava/util/Map;
+	public final fun getNode ()Lcom/davils/kaml/core/node/YamlNode;
+	public fun getOrigins ()Lcom/davils/konfig/core/layer/ConfigOrigins;
+	public final fun getPlaintext ()Ljava/util/Set;
+	public final fun getUnknown ()Ljava/util/List;
+	public final fun getValue ()Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/resolve/ResolverBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getDefaults ()Ljava/lang/Object;
+	public final fun getSecretTimeout-UwyO8pc ()J
+	public final fun secrets (Lcom/davils/konfig/core/secret/SecretResolver;)V
+	public final fun setDefaults (Ljava/lang/Object;)V
+	public final fun setSecretTimeout-LRDsOJo (J)V
+}
+
+public final class com/davils/konfig/core/resolve/ResolverBuilderKt {
+	public static final fun resolver (Lcom/davils/konfig/core/ConfigDefinition;Lkotlin/jvm/functions/Function1;)Lcom/davils/konfig/core/resolve/ConfigResolver;
+	public static synthetic fun resolver$default (Lcom/davils/konfig/core/ConfigDefinition;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/konfig/core/resolve/ConfigResolver;
+}
+
+public abstract interface annotation class com/davils/konfig/core/restart/RequiresRestart : java/lang/annotation/Annotation {
+}
+
+public final synthetic class com/davils/konfig/core/restart/RequiresRestart$Impl : com/davils/konfig/core/restart/RequiresRestart {
+	public fun <init> ()V
+}
+
+public final class com/davils/konfig/core/restart/RestartHold {
+	public final fun getPending ()Ljava/util/List;
+	public final fun getValue ()Ljava/lang/Object;
+	public final fun isPending ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/restart/RestartHolding {
+	public final fun acceptRestart (Ljava/lang/Object;)Lcom/davils/konfig/core/restart/RestartHolding;
+	public final fun getBoot ()Ljava/lang/Object;
+	public final fun hold (Ljava/lang/Object;)Lcom/davils/konfig/core/restart/RestartHold;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/restart/RestartHoldingKt {
+	public static final fun restartHolding (Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/Object;)Lcom/davils/konfig/core/restart/RestartHolding;
+}
+
+public final class com/davils/konfig/core/secret/Secret {
+	public static final field Companion Lcom/davils/konfig/core/secret/Secret$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun reveal ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/secret/Secret$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/konfig/core/secret/SecretReference {
+	public static final field Companion Lcom/davils/konfig/core/secret/SecretReference$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLocator ()Ljava/lang/String;
+	public final fun getScheme ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/secret/SecretReference$Companion {
+	public final fun parseOrNull (Ljava/lang/String;)Lcom/davils/konfig/core/secret/SecretReference;
+}
+
+public abstract interface class com/davils/konfig/core/secret/SecretResolution {
+}
+
+public final class com/davils/konfig/core/secret/SecretResolution$Failed : com/davils/konfig/core/secret/SecretResolution {
+	public static final field INSTANCE Lcom/davils/konfig/core/secret/SecretResolution$Failed;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/secret/SecretResolution$Missing : com/davils/konfig/core/secret/SecretResolution {
+	public static final field INSTANCE Lcom/davils/konfig/core/secret/SecretResolution$Missing;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/secret/SecretResolution$Resolved : com/davils/konfig/core/secret/SecretResolution {
+	public synthetic fun <init> (Lcom/davils/konfig/core/secret/Secret;Lkotlin/time/Duration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lcom/davils/konfig/core/secret/Secret;Lkotlin/time/Duration;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLease-FghU774 ()Lkotlin/time/Duration;
+	public final fun getSecret ()Lcom/davils/konfig/core/secret/Secret;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/core/secret/SecretResolver {
+	public abstract fun getScheme ()Ljava/lang/String;
+	public abstract fun resolve (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/core/secret/SecretResolversKt {
+	public static final field ENVIRONMENT_SCHEME Ljava/lang/String;
+	public static final fun environmentSecrets (Lcom/davils/knot/environment/Environment;)Lcom/davils/konfig/core/secret/SecretResolver;
+	public static synthetic fun environmentSecrets$default (Lcom/davils/knot/environment/Environment;ILjava/lang/Object;)Lcom/davils/konfig/core/secret/SecretResolver;
+}
+
+public final class com/davils/konfig/core/secret/SecretSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lcom/davils/konfig/core/secret/SecretSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/konfig/core/secret/Secret;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/konfig/core/secret/Secret;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+

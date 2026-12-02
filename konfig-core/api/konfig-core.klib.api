@@ -1,0 +1,970 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.davils:konfig-core>
+open annotation class com.davils.konfig.core.annotation/MergeAppend : kotlin/Annotation { // com.davils.konfig.core.annotation/MergeAppend|null[0]
+    constructor <init>() // com.davils.konfig.core.annotation/MergeAppend.<init>|<init>(){}[0]
+}
+
+open annotation class com.davils.konfig.core.annotation/MergeByKey : kotlin/Annotation { // com.davils.konfig.core.annotation/MergeByKey|null[0]
+    constructor <init>(kotlin/String) // com.davils.konfig.core.annotation/MergeByKey.<init>|<init>(kotlin.String){}[0]
+
+    final val key // com.davils.konfig.core.annotation/MergeByKey.key|{}key[0]
+        final fun <get-key>(): kotlin/String // com.davils.konfig.core.annotation/MergeByKey.key.<get-key>|<get-key>(){}[0]
+}
+
+open annotation class com.davils.konfig.core.restart/RequiresRestart : kotlin/Annotation { // com.davils.konfig.core.restart/RequiresRestart|null[0]
+    constructor <init>() // com.davils.konfig.core.restart/RequiresRestart.<init>|<init>(){}[0]
+}
+
+final enum class com.davils.konfig.core.change/ConfigChangeCause : kotlin/Enum<com.davils.konfig.core.change/ConfigChangeCause> { // com.davils.konfig.core.change/ConfigChangeCause|null[0]
+    enum entry Created // com.davils.konfig.core.change/ConfigChangeCause.Created|null[0]
+    enum entry Downgraded // com.davils.konfig.core.change/ConfigChangeCause.Downgraded|null[0]
+    enum entry Migrated // com.davils.konfig.core.change/ConfigChangeCause.Migrated|null[0]
+    enum entry Reloaded // com.davils.konfig.core.change/ConfigChangeCause.Reloaded|null[0]
+    enum entry Renewed // com.davils.konfig.core.change/ConfigChangeCause.Renewed|null[0]
+    enum entry Repaired // com.davils.konfig.core.change/ConfigChangeCause.Repaired|null[0]
+    enum entry Reset // com.davils.konfig.core.change/ConfigChangeCause.Reset|null[0]
+    enum entry Restored // com.davils.konfig.core.change/ConfigChangeCause.Restored|null[0]
+    enum entry Updated // com.davils.konfig.core.change/ConfigChangeCause.Updated|null[0]
+
+    final val entries // com.davils.konfig.core.change/ConfigChangeCause.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.konfig.core.change/ConfigChangeCause> // com.davils.konfig.core.change/ConfigChangeCause.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.konfig.core.change/ConfigChangeCause // com.davils.konfig.core.change/ConfigChangeCause.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.konfig.core.change/ConfigChangeCause> // com.davils.konfig.core.change/ConfigChangeCause.values|values#static(){}[0]
+}
+
+final enum class com.davils.konfig.core.compatibility/Compatibility : kotlin/Enum<com.davils.konfig.core.compatibility/Compatibility> { // com.davils.konfig.core.compatibility/Compatibility|null[0]
+    enum entry Breaking // com.davils.konfig.core.compatibility/Compatibility.Breaking|null[0]
+    enum entry Compatible // com.davils.konfig.core.compatibility/Compatibility.Compatible|null[0]
+    enum entry RequiresMigration // com.davils.konfig.core.compatibility/Compatibility.RequiresMigration|null[0]
+
+    final val entries // com.davils.konfig.core.compatibility/Compatibility.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.konfig.core.compatibility/Compatibility> // com.davils.konfig.core.compatibility/Compatibility.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.konfig.core.compatibility/Compatibility // com.davils.konfig.core.compatibility/Compatibility.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.konfig.core.compatibility/Compatibility> // com.davils.konfig.core.compatibility/Compatibility.values|values#static(){}[0]
+}
+
+final enum class com.davils.konfig.core.compatibility/SchemaChangeKind : kotlin/Enum<com.davils.konfig.core.compatibility/SchemaChangeKind> { // com.davils.konfig.core.compatibility/SchemaChangeKind|null[0]
+    enum entry BecameSecret // com.davils.konfig.core.compatibility/SchemaChangeKind.BecameSecret|null[0]
+    enum entry ConstraintLoosened // com.davils.konfig.core.compatibility/SchemaChangeKind.ConstraintLoosened|null[0]
+    enum entry ConstraintTightened // com.davils.konfig.core.compatibility/SchemaChangeKind.ConstraintTightened|null[0]
+    enum entry DefaultChanged // com.davils.konfig.core.compatibility/SchemaChangeKind.DefaultChanged|null[0]
+    enum entry EnumValueAdded // com.davils.konfig.core.compatibility/SchemaChangeKind.EnumValueAdded|null[0]
+    enum entry EnumValueRemoved // com.davils.konfig.core.compatibility/SchemaChangeKind.EnumValueRemoved|null[0]
+    enum entry MapKeyChanged // com.davils.konfig.core.compatibility/SchemaChangeKind.MapKeyChanged|null[0]
+    enum entry MergeChanged // com.davils.konfig.core.compatibility/SchemaChangeKind.MergeChanged|null[0]
+    enum entry NoLongerSecret // com.davils.konfig.core.compatibility/SchemaChangeKind.NoLongerSecret|null[0]
+    enum entry PropertyAdded // com.davils.konfig.core.compatibility/SchemaChangeKind.PropertyAdded|null[0]
+    enum entry PropertyRemoved // com.davils.konfig.core.compatibility/SchemaChangeKind.PropertyRemoved|null[0]
+    enum entry RequiredAdded // com.davils.konfig.core.compatibility/SchemaChangeKind.RequiredAdded|null[0]
+    enum entry RequiredRemoved // com.davils.konfig.core.compatibility/SchemaChangeKind.RequiredRemoved|null[0]
+    enum entry RestartAdded // com.davils.konfig.core.compatibility/SchemaChangeKind.RestartAdded|null[0]
+    enum entry RestartRemoved // com.davils.konfig.core.compatibility/SchemaChangeKind.RestartRemoved|null[0]
+    enum entry SubtypeAdded // com.davils.konfig.core.compatibility/SchemaChangeKind.SubtypeAdded|null[0]
+    enum entry SubtypeRemoved // com.davils.konfig.core.compatibility/SchemaChangeKind.SubtypeRemoved|null[0]
+    enum entry TypeChanged // com.davils.konfig.core.compatibility/SchemaChangeKind.TypeChanged|null[0]
+    enum entry TypeWidened // com.davils.konfig.core.compatibility/SchemaChangeKind.TypeWidened|null[0]
+
+    final val compatibility // com.davils.konfig.core.compatibility/SchemaChangeKind.compatibility|{}compatibility[0]
+        final fun <get-compatibility>(): com.davils.konfig.core.compatibility/Compatibility // com.davils.konfig.core.compatibility/SchemaChangeKind.compatibility.<get-compatibility>|<get-compatibility>(){}[0]
+    final val entries // com.davils.konfig.core.compatibility/SchemaChangeKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.konfig.core.compatibility/SchemaChangeKind> // com.davils.konfig.core.compatibility/SchemaChangeKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.konfig.core.compatibility/SchemaChangeKind // com.davils.konfig.core.compatibility/SchemaChangeKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.konfig.core.compatibility/SchemaChangeKind> // com.davils.konfig.core.compatibility/SchemaChangeKind.values|values#static(){}[0]
+}
+
+final enum class com.davils.konfig.core.layer/LayerRole : kotlin/Enum<com.davils.konfig.core.layer/LayerRole> { // com.davils.konfig.core.layer/LayerRole|null[0]
+    enum entry Defaults // com.davils.konfig.core.layer/LayerRole.Defaults|null[0]
+    enum entry Environment // com.davils.konfig.core.layer/LayerRole.Environment|null[0]
+    enum entry Include // com.davils.konfig.core.layer/LayerRole.Include|null[0]
+    enum entry Override // com.davils.konfig.core.layer/LayerRole.Override|null[0]
+    enum entry Profile // com.davils.konfig.core.layer/LayerRole.Profile|null[0]
+    enum entry Root // com.davils.konfig.core.layer/LayerRole.Root|null[0]
+
+    final val entries // com.davils.konfig.core.layer/LayerRole.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.konfig.core.layer/LayerRole> // com.davils.konfig.core.layer/LayerRole.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.konfig.core.layer/LayerRole // com.davils.konfig.core.layer/LayerRole.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.konfig.core.layer/LayerRole> // com.davils.konfig.core.layer/LayerRole.values|values#static(){}[0]
+}
+
+final enum class com.davils.konfig.core.policy/OnInvalid : kotlin/Enum<com.davils.konfig.core.policy/OnInvalid> { // com.davils.konfig.core.policy/OnInvalid|null[0]
+    enum entry Fail // com.davils.konfig.core.policy/OnInvalid.Fail|null[0]
+    enum entry Repair // com.davils.konfig.core.policy/OnInvalid.Repair|null[0]
+
+    final val entries // com.davils.konfig.core.policy/OnInvalid.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.konfig.core.policy/OnInvalid> // com.davils.konfig.core.policy/OnInvalid.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.konfig.core.policy/OnInvalid // com.davils.konfig.core.policy/OnInvalid.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.konfig.core.policy/OnInvalid> // com.davils.konfig.core.policy/OnInvalid.values|values#static(){}[0]
+}
+
+final enum class com.davils.konfig.core.policy/OnPlaintextSecret : kotlin/Enum<com.davils.konfig.core.policy/OnPlaintextSecret> { // com.davils.konfig.core.policy/OnPlaintextSecret|null[0]
+    enum entry Allow // com.davils.konfig.core.policy/OnPlaintextSecret.Allow|null[0]
+    enum entry Refuse // com.davils.konfig.core.policy/OnPlaintextSecret.Refuse|null[0]
+    enum entry Warn // com.davils.konfig.core.policy/OnPlaintextSecret.Warn|null[0]
+
+    final val entries // com.davils.konfig.core.policy/OnPlaintextSecret.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.konfig.core.policy/OnPlaintextSecret> // com.davils.konfig.core.policy/OnPlaintextSecret.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.konfig.core.policy/OnPlaintextSecret // com.davils.konfig.core.policy/OnPlaintextSecret.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.konfig.core.policy/OnPlaintextSecret> // com.davils.konfig.core.policy/OnPlaintextSecret.values|values#static(){}[0]
+}
+
+final enum class com.davils.konfig.core.policy/OnUnknown : kotlin/Enum<com.davils.konfig.core.policy/OnUnknown> { // com.davils.konfig.core.policy/OnUnknown|null[0]
+    enum entry Drop // com.davils.konfig.core.policy/OnUnknown.Drop|null[0]
+    enum entry Fail // com.davils.konfig.core.policy/OnUnknown.Fail|null[0]
+    enum entry Keep // com.davils.konfig.core.policy/OnUnknown.Keep|null[0]
+    enum entry Warn // com.davils.konfig.core.policy/OnUnknown.Warn|null[0]
+
+    final val entries // com.davils.konfig.core.policy/OnUnknown.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.konfig.core.policy/OnUnknown> // com.davils.konfig.core.policy/OnUnknown.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.konfig.core.policy/OnUnknown // com.davils.konfig.core.policy/OnUnknown.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.konfig.core.policy/OnUnknown> // com.davils.konfig.core.policy/OnUnknown.values|values#static(){}[0]
+}
+
+abstract interface com.davils.konfig.core.secret/SecretResolver { // com.davils.konfig.core.secret/SecretResolver|null[0]
+    abstract val scheme // com.davils.konfig.core.secret/SecretResolver.scheme|{}scheme[0]
+        abstract fun <get-scheme>(): kotlin/String // com.davils.konfig.core.secret/SecretResolver.scheme.<get-scheme>|<get-scheme>(){}[0]
+
+    abstract suspend fun resolve(kotlin/String): com.davils.konfig.core.secret/SecretResolution // com.davils.konfig.core.secret/SecretResolver.resolve|resolve(kotlin.String){}[0]
+}
+
+sealed interface <#A: out kotlin/Any?> com.davils.konfig.core.resolve/Resolution { // com.davils.konfig.core.resolve/Resolution|null[0]
+    abstract val diagnostics // com.davils.konfig.core.resolve/Resolution.diagnostics|{}diagnostics[0]
+        abstract fun <get-diagnostics>(): kotlin.collections/List<com.davils.konfig.core.diagnostic/ConfigDiagnostic> // com.davils.konfig.core.resolve/Resolution.diagnostics.<get-diagnostics>|<get-diagnostics>(){}[0]
+    abstract val origins // com.davils.konfig.core.resolve/Resolution.origins|{}origins[0]
+        abstract fun <get-origins>(): com.davils.konfig.core.layer/ConfigOrigins // com.davils.konfig.core.resolve/Resolution.origins.<get-origins>|<get-origins>(){}[0]
+
+    final class <#A1: out kotlin/Any?> Resolved : com.davils.konfig.core.resolve/Resolution<#A1> { // com.davils.konfig.core.resolve/Resolution.Resolved|null[0]
+        final val diagnostics // com.davils.konfig.core.resolve/Resolution.Resolved.diagnostics|{}diagnostics[0]
+            final fun <get-diagnostics>(): kotlin.collections/List<com.davils.konfig.core.diagnostic/ConfigDiagnostic> // com.davils.konfig.core.resolve/Resolution.Resolved.diagnostics.<get-diagnostics>|<get-diagnostics>(){}[0]
+        final val leases // com.davils.konfig.core.resolve/Resolution.Resolved.leases|{}leases[0]
+            final fun <get-leases>(): kotlin.collections/Map<com.davils.kaml.document.pointer/JsonPointer, kotlin.time/Duration> // com.davils.konfig.core.resolve/Resolution.Resolved.leases.<get-leases>|<get-leases>(){}[0]
+        final val node // com.davils.konfig.core.resolve/Resolution.Resolved.node|{}node[0]
+            final fun <get-node>(): com.davils.kaml.core.node/YamlNode // com.davils.konfig.core.resolve/Resolution.Resolved.node.<get-node>|<get-node>(){}[0]
+        final val origins // com.davils.konfig.core.resolve/Resolution.Resolved.origins|{}origins[0]
+            final fun <get-origins>(): com.davils.konfig.core.layer/ConfigOrigins // com.davils.konfig.core.resolve/Resolution.Resolved.origins.<get-origins>|<get-origins>(){}[0]
+        final val plaintext // com.davils.konfig.core.resolve/Resolution.Resolved.plaintext|{}plaintext[0]
+            final fun <get-plaintext>(): kotlin.collections/Set<com.davils.konfig.core.origin/ConfigOrigin.Document> // com.davils.konfig.core.resolve/Resolution.Resolved.plaintext.<get-plaintext>|<get-plaintext>(){}[0]
+        final val unknown // com.davils.konfig.core.resolve/Resolution.Resolved.unknown|{}unknown[0]
+            final fun <get-unknown>(): kotlin.collections/List<com.davils.kaml.document.pointer/JsonPointer> // com.davils.konfig.core.resolve/Resolution.Resolved.unknown.<get-unknown>|<get-unknown>(){}[0]
+        final val value // com.davils.konfig.core.resolve/Resolution.Resolved.value|{}value[0]
+            final fun <get-value>(): #A1 // com.davils.konfig.core.resolve/Resolution.Resolved.value.<get-value>|<get-value>(){}[0]
+
+        final fun toString(): kotlin/String // com.davils.konfig.core.resolve/Resolution.Resolved.toString|toString(){}[0]
+    }
+
+    final class Rejected : com.davils.konfig.core.resolve/Resolution<kotlin/Nothing> { // com.davils.konfig.core.resolve/Resolution.Rejected|null[0]
+        final val diagnostics // com.davils.konfig.core.resolve/Resolution.Rejected.diagnostics|{}diagnostics[0]
+            final fun <get-diagnostics>(): kotlin.collections/List<com.davils.konfig.core.diagnostic/ConfigDiagnostic> // com.davils.konfig.core.resolve/Resolution.Rejected.diagnostics.<get-diagnostics>|<get-diagnostics>(){}[0]
+        final val origins // com.davils.konfig.core.resolve/Resolution.Rejected.origins|{}origins[0]
+            final fun <get-origins>(): com.davils.konfig.core.layer/ConfigOrigins // com.davils.konfig.core.resolve/Resolution.Rejected.origins.<get-origins>|<get-origins>(){}[0]
+
+        final fun toString(): kotlin/String // com.davils.konfig.core.resolve/Resolution.Rejected.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.davils.konfig.core.document/DocumentParsing { // com.davils.konfig.core.document/DocumentParsing|null[0]
+    final class Failed : com.davils.konfig.core.document/DocumentParsing { // com.davils.konfig.core.document/DocumentParsing.Failed|null[0]
+        final val diagnostics // com.davils.konfig.core.document/DocumentParsing.Failed.diagnostics|{}diagnostics[0]
+            final fun <get-diagnostics>(): kotlin.collections/List<com.davils.konfig.core.diagnostic/ConfigDiagnostic> // com.davils.konfig.core.document/DocumentParsing.Failed.diagnostics.<get-diagnostics>|<get-diagnostics>(){}[0]
+        final val isTooLarge // com.davils.konfig.core.document/DocumentParsing.Failed.isTooLarge|{}isTooLarge[0]
+            final fun <get-isTooLarge>(): kotlin/Boolean // com.davils.konfig.core.document/DocumentParsing.Failed.isTooLarge.<get-isTooLarge>|<get-isTooLarge>(){}[0]
+
+        final fun toString(): kotlin/String // com.davils.konfig.core.document/DocumentParsing.Failed.toString|toString(){}[0]
+    }
+
+    final class Parsed : com.davils.konfig.core.document/DocumentParsing { // com.davils.konfig.core.document/DocumentParsing.Parsed|null[0]
+        final val document // com.davils.konfig.core.document/DocumentParsing.Parsed.document|{}document[0]
+            final fun <get-document>(): com.davils.konfig.core.document/ConfigDocument // com.davils.konfig.core.document/DocumentParsing.Parsed.document.<get-document>|<get-document>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.document/DocumentParsing.Parsed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.konfig.core.document/DocumentParsing.Parsed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.document/DocumentParsing.Parsed.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.davils.konfig.core.document/TextRendering { // com.davils.konfig.core.document/TextRendering|null[0]
+    abstract val text // com.davils.konfig.core.document/TextRendering.text|{}text[0]
+        abstract fun <get-text>(): kotlin/String? // com.davils.konfig.core.document/TextRendering.text.<get-text>|<get-text>(){}[0]
+
+    final class Refused : com.davils.konfig.core.document/TextRendering { // com.davils.konfig.core.document/TextRendering.Refused|null[0]
+        final val diagnostic // com.davils.konfig.core.document/TextRendering.Refused.diagnostic|{}diagnostic[0]
+            final fun <get-diagnostic>(): com.davils.konfig.core.diagnostic/ConfigDiagnostic // com.davils.konfig.core.document/TextRendering.Refused.diagnostic.<get-diagnostic>|<get-diagnostic>(){}[0]
+        final val text // com.davils.konfig.core.document/TextRendering.Refused.text|{}text[0]
+            final fun <get-text>(): kotlin/String? // com.davils.konfig.core.document/TextRendering.Refused.text.<get-text>|<get-text>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.document/TextRendering.Refused.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.konfig.core.document/TextRendering.Refused.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.document/TextRendering.Refused.toString|toString(){}[0]
+    }
+
+    final class Rendered : com.davils.konfig.core.document/TextRendering { // com.davils.konfig.core.document/TextRendering.Rendered|null[0]
+        final val text // com.davils.konfig.core.document/TextRendering.Rendered.text|{}text[0]
+            final fun <get-text>(): kotlin/String // com.davils.konfig.core.document/TextRendering.Rendered.text.<get-text>|<get-text>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.document/TextRendering.Rendered.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.konfig.core.document/TextRendering.Rendered.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.document/TextRendering.Rendered.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.davils.konfig.core.migration/MigrationOutcome { // com.davils.konfig.core.migration/MigrationOutcome|null[0]
+    final class Failed : com.davils.konfig.core.migration/MigrationOutcome { // com.davils.konfig.core.migration/MigrationOutcome.Failed|null[0]
+        final val diagnostic // com.davils.konfig.core.migration/MigrationOutcome.Failed.diagnostic|{}diagnostic[0]
+            final fun <get-diagnostic>(): com.davils.konfig.core.diagnostic/ConfigDiagnostic // com.davils.konfig.core.migration/MigrationOutcome.Failed.diagnostic.<get-diagnostic>|<get-diagnostic>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.migration/MigrationOutcome.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.konfig.core.migration/MigrationOutcome.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.migration/MigrationOutcome.Failed.toString|toString(){}[0]
+    }
+
+    final class Migrated : com.davils.konfig.core.migration/MigrationOutcome { // com.davils.konfig.core.migration/MigrationOutcome.Migrated|null[0]
+        final val content // com.davils.konfig.core.migration/MigrationOutcome.Migrated.content|{}content[0]
+            final fun <get-content>(): com.davils.kaml.core.node/YamlNode // com.davils.konfig.core.migration/MigrationOutcome.Migrated.content.<get-content>|<get-content>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.migration/MigrationOutcome.Migrated.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.konfig.core.migration/MigrationOutcome.Migrated.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.migration/MigrationOutcome.Migrated.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.davils.konfig.core.origin/ConfigOrigin { // com.davils.konfig.core.origin/ConfigOrigin|null[0]
+    final class Document : com.davils.konfig.core.origin/ConfigOrigin { // com.davils.konfig.core.origin/ConfigOrigin.Document|null[0]
+        constructor <init>(kotlin/String, com.davils.konfig.core.origin/ConfigScope, kotlin/String? = ...) // com.davils.konfig.core.origin/ConfigOrigin.Document.<init>|<init>(kotlin.String;com.davils.konfig.core.origin.ConfigScope;kotlin.String?){}[0]
+
+        final val name // com.davils.konfig.core.origin/ConfigOrigin.Document.name|{}name[0]
+            final fun <get-name>(): kotlin/String // com.davils.konfig.core.origin/ConfigOrigin.Document.name.<get-name>|<get-name>(){}[0]
+        final val profile // com.davils.konfig.core.origin/ConfigOrigin.Document.profile|{}profile[0]
+            final fun <get-profile>(): kotlin/String? // com.davils.konfig.core.origin/ConfigOrigin.Document.profile.<get-profile>|<get-profile>(){}[0]
+        final val scope // com.davils.konfig.core.origin/ConfigOrigin.Document.scope|{}scope[0]
+            final fun <get-scope>(): com.davils.konfig.core.origin/ConfigScope // com.davils.konfig.core.origin/ConfigOrigin.Document.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.origin/ConfigOrigin.Document.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.konfig.core.origin/ConfigOrigin.Document.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.origin/ConfigOrigin.Document.toString|toString(){}[0]
+    }
+
+    final class Environment : com.davils.konfig.core.origin/ConfigOrigin { // com.davils.konfig.core.origin/ConfigOrigin.Environment|null[0]
+        constructor <init>(kotlin/String) // com.davils.konfig.core.origin/ConfigOrigin.Environment.<init>|<init>(kotlin.String){}[0]
+
+        final val variable // com.davils.konfig.core.origin/ConfigOrigin.Environment.variable|{}variable[0]
+            final fun <get-variable>(): kotlin/String // com.davils.konfig.core.origin/ConfigOrigin.Environment.variable.<get-variable>|<get-variable>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.origin/ConfigOrigin.Environment.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.konfig.core.origin/ConfigOrigin.Environment.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.origin/ConfigOrigin.Environment.toString|toString(){}[0]
+    }
+
+    final object Default : com.davils.konfig.core.origin/ConfigOrigin { // com.davils.konfig.core.origin/ConfigOrigin.Default|null[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.origin/ConfigOrigin.Default.toString|toString(){}[0]
+    }
+
+    final object Override : com.davils.konfig.core.origin/ConfigOrigin { // com.davils.konfig.core.origin/ConfigOrigin.Override|null[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.origin/ConfigOrigin.Override.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.davils.konfig.core.secret/SecretResolution { // com.davils.konfig.core.secret/SecretResolution|null[0]
+    final class Resolved : com.davils.konfig.core.secret/SecretResolution { // com.davils.konfig.core.secret/SecretResolution.Resolved|null[0]
+        constructor <init>(com.davils.konfig.core.secret/Secret, kotlin.time/Duration? = ...) // com.davils.konfig.core.secret/SecretResolution.Resolved.<init>|<init>(com.davils.konfig.core.secret.Secret;kotlin.time.Duration?){}[0]
+
+        final val lease // com.davils.konfig.core.secret/SecretResolution.Resolved.lease|{}lease[0]
+            final fun <get-lease>(): kotlin.time/Duration? // com.davils.konfig.core.secret/SecretResolution.Resolved.lease.<get-lease>|<get-lease>(){}[0]
+        final val secret // com.davils.konfig.core.secret/SecretResolution.Resolved.secret|{}secret[0]
+            final fun <get-secret>(): com.davils.konfig.core.secret/Secret // com.davils.konfig.core.secret/SecretResolution.Resolved.secret.<get-secret>|<get-secret>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.secret/SecretResolution.Resolved.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.konfig.core.secret/SecretResolution.Resolved.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.secret/SecretResolution.Resolved.toString|toString(){}[0]
+    }
+
+    final object Failed : com.davils.konfig.core.secret/SecretResolution { // com.davils.konfig.core.secret/SecretResolution.Failed|null[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.secret/SecretResolution.Failed.toString|toString(){}[0]
+    }
+
+    final object Missing : com.davils.konfig.core.secret/SecretResolution { // com.davils.konfig.core.secret/SecretResolution.Missing|null[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.secret/SecretResolution.Missing.toString|toString(){}[0]
+    }
+}
+
+final class <#A: kotlin/Any?> com.davils.konfig.core.plan/ConfigPlanner { // com.davils.konfig.core.plan/ConfigPlanner|null[0]
+    final val isDefaultElided // com.davils.konfig.core.plan/ConfigPlanner.isDefaultElided|{}isDefaultElided[0]
+        final fun <get-isDefaultElided>(): kotlin/Boolean // com.davils.konfig.core.plan/ConfigPlanner.isDefaultElided.<get-isDefaultElided>|<get-isDefaultElided>(){}[0]
+
+    final fun drop(com.davils.konfig.core.layer/ConfigOrigins, kotlin.collections/List<com.davils.kaml.document.pointer/JsonPointer>): com.davils.konfig.core.plan/ConfigPlan // com.davils.konfig.core.plan/ConfigPlanner.drop|drop(com.davils.konfig.core.layer.ConfigOrigins;kotlin.collections.List<com.davils.kaml.document.pointer.JsonPointer>){}[0]
+    final fun reset(com.davils.konfig.core.layer/ConfigOrigins, com.davils.konfig.core.origin/ConfigScope, com.davils.kaml.document.pointer/JsonPointer): com.davils.konfig.core.plan/ConfigPlan // com.davils.konfig.core.plan/ConfigPlanner.reset|reset(com.davils.konfig.core.layer.ConfigOrigins;com.davils.konfig.core.origin.ConfigScope;com.davils.kaml.document.pointer.JsonPointer){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.plan/ConfigPlanner.toString|toString(){}[0]
+    final fun update(com.davils.konfig.core.resolve/Resolution.Resolved<#A>, com.davils.konfig.core.origin/ConfigScope, #A): com.davils.konfig.core.plan/ConfigPlan // com.davils.konfig.core.plan/ConfigPlanner.update|update(com.davils.konfig.core.resolve.Resolution.Resolved<1:0>;com.davils.konfig.core.origin.ConfigScope;1:0){}[0]
+}
+
+final class <#A: kotlin/Any?> com.davils.konfig.core.resolve/ConfigResolver : com.davils.kore.core.validation/Validatable { // com.davils.konfig.core.resolve/ConfigResolver|null[0]
+    final val definition // com.davils.konfig.core.resolve/ConfigResolver.definition|{}definition[0]
+        final fun <get-definition>(): com.davils.konfig.core/ConfigDefinition<#A> // com.davils.konfig.core.resolve/ConfigResolver.definition.<get-definition>|<get-definition>(){}[0]
+    final val resolvers // com.davils.konfig.core.resolve/ConfigResolver.resolvers|{}resolvers[0]
+        final fun <get-resolvers>(): kotlin.collections/List<com.davils.konfig.core.secret/SecretResolver> // com.davils.konfig.core.resolve/ConfigResolver.resolvers.<get-resolvers>|<get-resolvers>(){}[0]
+    final val timeout // com.davils.konfig.core.resolve/ConfigResolver.timeout|{}timeout[0]
+        final fun <get-timeout>(): kotlin.time/Duration // com.davils.konfig.core.resolve/ConfigResolver.timeout.<get-timeout>|<get-timeout>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.konfig.core.resolve/ConfigResolver.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.resolve/ConfigResolver.toString|toString(){}[0]
+    final suspend fun resolve(kotlin.collections/List<com.davils.konfig.core.layer/ConfigLayer>): com.davils.konfig.core.resolve/Resolution<#A> // com.davils.konfig.core.resolve/ConfigResolver.resolve|resolve(kotlin.collections.List<com.davils.konfig.core.layer.ConfigLayer>){}[0]
+}
+
+final class <#A: kotlin/Any?> com.davils.konfig.core.resolve/ResolverBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.konfig.core.resolve/ConfigResolver<#A>> { // com.davils.konfig.core.resolve/ResolverBuilder|null[0]
+    final var defaults // com.davils.konfig.core.resolve/ResolverBuilder.defaults|{}defaults[0]
+        final fun <get-defaults>(): #A? // com.davils.konfig.core.resolve/ResolverBuilder.defaults.<get-defaults>|<get-defaults>(){}[0]
+        final fun <set-defaults>(#A?) // com.davils.konfig.core.resolve/ResolverBuilder.defaults.<set-defaults>|<set-defaults>(1:0?){}[0]
+    final var secretTimeout // com.davils.konfig.core.resolve/ResolverBuilder.secretTimeout|{}secretTimeout[0]
+        final fun <get-secretTimeout>(): kotlin.time/Duration // com.davils.konfig.core.resolve/ResolverBuilder.secretTimeout.<get-secretTimeout>|<get-secretTimeout>(){}[0]
+        final fun <set-secretTimeout>(kotlin.time/Duration) // com.davils.konfig.core.resolve/ResolverBuilder.secretTimeout.<set-secretTimeout>|<set-secretTimeout>(kotlin.time.Duration){}[0]
+
+    final fun secrets(com.davils.konfig.core.secret/SecretResolver) // com.davils.konfig.core.resolve/ResolverBuilder.secrets|secrets(com.davils.konfig.core.secret.SecretResolver){}[0]
+}
+
+final class <#A: kotlin/Any?> com.davils.konfig.core.restart/RestartHolding { // com.davils.konfig.core.restart/RestartHolding|null[0]
+    final val boot // com.davils.konfig.core.restart/RestartHolding.boot|{}boot[0]
+        final fun <get-boot>(): #A // com.davils.konfig.core.restart/RestartHolding.boot.<get-boot>|<get-boot>(){}[0]
+
+    final fun acceptRestart(#A): com.davils.konfig.core.restart/RestartHolding<#A> // com.davils.konfig.core.restart/RestartHolding.acceptRestart|acceptRestart(1:0){}[0]
+    final fun hold(#A): com.davils.konfig.core.restart/RestartHold<#A> // com.davils.konfig.core.restart/RestartHolding.hold|hold(1:0){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.restart/RestartHolding.toString|toString(){}[0]
+}
+
+final class <#A: kotlin/Any?> com.davils.konfig.core/ConfigDefinition : com.davils.kore.core.validation/Validatable { // com.davils.konfig.core/ConfigDefinition|null[0]
+    final val environmentCollisions // com.davils.konfig.core/ConfigDefinition.environmentCollisions|{}environmentCollisions[0]
+        final fun <get-environmentCollisions>(): kotlin.collections/List<com.davils.kaml.document.pointer/JsonPointer> // com.davils.konfig.core/ConfigDefinition.environmentCollisions.<get-environmentCollisions>|<get-environmentCollisions>(){}[0]
+    final val id // com.davils.konfig.core/ConfigDefinition.id|{}id[0]
+        final fun <get-id>(): kotlin/String // com.davils.konfig.core/ConfigDefinition.id.<get-id>|<get-id>(){}[0]
+    final val limits // com.davils.konfig.core/ConfigDefinition.limits|{}limits[0]
+        final fun <get-limits>(): com.davils.konfig.core.policy/ConfigLimits // com.davils.konfig.core/ConfigDefinition.limits.<get-limits>|<get-limits>(){}[0]
+    final val migrations // com.davils.konfig.core/ConfigDefinition.migrations|{}migrations[0]
+        final fun <get-migrations>(): com.davils.konfig.core.migration/MigrationChain // com.davils.konfig.core/ConfigDefinition.migrations.<get-migrations>|<get-migrations>(){}[0]
+    final val policies // com.davils.konfig.core/ConfigDefinition.policies|{}policies[0]
+        final fun <get-policies>(): com.davils.konfig.core.policy/ConfigPolicies // com.davils.konfig.core/ConfigDefinition.policies.<get-policies>|<get-policies>(){}[0]
+    final val required // com.davils.konfig.core/ConfigDefinition.required|{}required[0]
+        final fun <get-required>(): kotlin.collections/List<com.davils.kaml.document.pointer/JsonPointer> // com.davils.konfig.core/ConfigDefinition.required.<get-required>|<get-required>(){}[0]
+    final val schema // com.davils.konfig.core/ConfigDefinition.schema|{}schema[0]
+        final fun <get-schema>(): com.davils.kaml.schema.model/JsonSchemaObject // com.davils.konfig.core/ConfigDefinition.schema.<get-schema>|<get-schema>(){}[0]
+    final val serializer // com.davils.konfig.core/ConfigDefinition.serializer|{}serializer[0]
+        final fun <get-serializer>(): kotlinx.serialization/KSerializer<#A> // com.davils.konfig.core/ConfigDefinition.serializer.<get-serializer>|<get-serializer>(){}[0]
+    final val unversioned // com.davils.konfig.core/ConfigDefinition.unversioned|{}unversioned[0]
+        final fun <get-unversioned>(): kotlin/Int // com.davils.konfig.core/ConfigDefinition.unversioned.<get-unversioned>|<get-unversioned>(){}[0]
+    final val version // com.davils.konfig.core/ConfigDefinition.version|{}version[0]
+        final fun <get-version>(): kotlin/Int // com.davils.konfig.core/ConfigDefinition.version.<get-version>|<get-version>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.konfig.core/ConfigDefinition.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun schemaFor(#A): com.davils.kaml.schema.model/JsonSchemaObject // com.davils.konfig.core/ConfigDefinition.schemaFor|schemaFor(1:0){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core/ConfigDefinition.toString|toString(){}[0]
+}
+
+final class <#A: kotlin/Any?> com.davils.konfig.core/ConfigDefinitionBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.konfig.core/ConfigDefinition<#A>> { // com.davils.konfig.core/ConfigDefinitionBuilder|null[0]
+    final var unversioned // com.davils.konfig.core/ConfigDefinitionBuilder.unversioned|{}unversioned[0]
+        final fun <get-unversioned>(): kotlin/Int? // com.davils.konfig.core/ConfigDefinitionBuilder.unversioned.<get-unversioned>|<get-unversioned>(){}[0]
+        final fun <set-unversioned>(kotlin/Int?) // com.davils.konfig.core/ConfigDefinitionBuilder.unversioned.<set-unversioned>|<set-unversioned>(kotlin.Int?){}[0]
+    final var version // com.davils.konfig.core/ConfigDefinitionBuilder.version|{}version[0]
+        final fun <get-version>(): kotlin/Int // com.davils.konfig.core/ConfigDefinitionBuilder.version.<get-version>|<get-version>(){}[0]
+        final fun <set-version>(kotlin/Int) // com.davils.konfig.core/ConfigDefinitionBuilder.version.<set-version>|<set-version>(kotlin.Int){}[0]
+
+    final fun <#A1: kotlin/Any?, #B1: kotlin/Any?> migrate(kotlin/Int, kotlinx.serialization/KSerializer<#A1>, kotlinx.serialization/KSerializer<#B1>, kotlin/Function1<#B1, #A1>? = ..., kotlin/Function1<#A1, #B1>) // com.davils.konfig.core/ConfigDefinitionBuilder.migrate|migrate(kotlin.Int;kotlinx.serialization.KSerializer<0:0>;kotlinx.serialization.KSerializer<0:1>;kotlin.Function1<0:1,0:0>?;kotlin.Function1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+    final fun limits(kotlin/Function1<com.davils.konfig.core.policy/ConfigLimitsBuilder, kotlin/Unit>) // com.davils.konfig.core/ConfigDefinitionBuilder.limits|limits(kotlin.Function1<com.davils.konfig.core.policy.ConfigLimitsBuilder,kotlin.Unit>){}[0]
+    final fun migration(kotlin/Int, kotlin/Function1<com.davils.konfig.core.migration/MigrationBuilder, kotlin/Unit>) // com.davils.konfig.core/ConfigDefinitionBuilder.migration|migration(kotlin.Int;kotlin.Function1<com.davils.konfig.core.migration.MigrationBuilder,kotlin.Unit>){}[0]
+    final fun policies(kotlin/Function1<com.davils.konfig.core.policy/ConfigPoliciesBuilder, kotlin/Unit>) // com.davils.konfig.core/ConfigDefinitionBuilder.policies|policies(kotlin.Function1<com.davils.konfig.core.policy.ConfigPoliciesBuilder,kotlin.Unit>){}[0]
+    final fun validation(kotlin/Function2<com.davils.kore.core.validation/ValidationScope, #A, kotlin/Unit>) // com.davils.konfig.core/ConfigDefinitionBuilder.validation|validation(kotlin.Function2<com.davils.kore.core.validation.ValidationScope,1:0,kotlin.Unit>){}[0]
+    final inline fun <#A1: reified kotlin/Any?, #B1: reified kotlin/Any?> migrate(kotlin/Int, noinline kotlin/Function1<#B1, #A1>? = ..., noinline kotlin/Function1<#A1, #B1>) // com.davils.konfig.core/ConfigDefinitionBuilder.migrate|migrate(kotlin.Int;kotlin.Function1<0:1,0:0>?;kotlin.Function1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+}
+
+final class <#A: out kotlin/Any?> com.davils.konfig.core.restart/RestartHold { // com.davils.konfig.core.restart/RestartHold|null[0]
+    final val isPending // com.davils.konfig.core.restart/RestartHold.isPending|{}isPending[0]
+        final fun <get-isPending>(): kotlin/Boolean // com.davils.konfig.core.restart/RestartHold.isPending.<get-isPending>|<get-isPending>(){}[0]
+    final val pending // com.davils.konfig.core.restart/RestartHold.pending|{}pending[0]
+        final fun <get-pending>(): kotlin.collections/List<com.davils.kaml.document.pointer/JsonPointer> // com.davils.konfig.core.restart/RestartHold.pending.<get-pending>|<get-pending>(){}[0]
+    final val value // com.davils.konfig.core.restart/RestartHold.value|{}value[0]
+        final fun <get-value>(): #A // com.davils.konfig.core.restart/RestartHold.value.<get-value>|<get-value>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.konfig.core.restart/RestartHold.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.change/ConfigChange { // com.davils.konfig.core.change/ConfigChange|null[0]
+    final val cause // com.davils.konfig.core.change/ConfigChange.cause|{}cause[0]
+        final fun <get-cause>(): com.davils.konfig.core.change/ConfigChangeCause // com.davils.konfig.core.change/ConfigChange.cause.<get-cause>|<get-cause>(){}[0]
+    final val isRestartRequired // com.davils.konfig.core.change/ConfigChange.isRestartRequired|{}isRestartRequired[0]
+        final fun <get-isRestartRequired>(): kotlin/Boolean // com.davils.konfig.core.change/ConfigChange.isRestartRequired.<get-isRestartRequired>|<get-isRestartRequired>(){}[0]
+    final val origin // com.davils.konfig.core.change/ConfigChange.origin|{}origin[0]
+        final fun <get-origin>(): com.davils.konfig.core.origin/ConfigOrigin // com.davils.konfig.core.change/ConfigChange.origin.<get-origin>|<get-origin>(){}[0]
+    final val pointer // com.davils.konfig.core.change/ConfigChange.pointer|{}pointer[0]
+        final fun <get-pointer>(): com.davils.kaml.document.pointer/JsonPointer // com.davils.konfig.core.change/ConfigChange.pointer.<get-pointer>|<get-pointer>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.change/ConfigChange.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.core.change/ConfigChange.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.change/ConfigChange.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.compatibility/SchemaChange { // com.davils.konfig.core.compatibility/SchemaChange|null[0]
+    final val keyword // com.davils.konfig.core.compatibility/SchemaChange.keyword|{}keyword[0]
+        final fun <get-keyword>(): kotlin/String // com.davils.konfig.core.compatibility/SchemaChange.keyword.<get-keyword>|<get-keyword>(){}[0]
+    final val kind // com.davils.konfig.core.compatibility/SchemaChange.kind|{}kind[0]
+        final fun <get-kind>(): com.davils.konfig.core.compatibility/SchemaChangeKind // com.davils.konfig.core.compatibility/SchemaChange.kind.<get-kind>|<get-kind>(){}[0]
+    final val pointer // com.davils.konfig.core.compatibility/SchemaChange.pointer|{}pointer[0]
+        final fun <get-pointer>(): com.davils.kaml.document.pointer/JsonPointer // com.davils.konfig.core.compatibility/SchemaChange.pointer.<get-pointer>|<get-pointer>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.compatibility/SchemaChange.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.core.compatibility/SchemaChange.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.compatibility/SchemaChange.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.compatibility/SchemaComparison { // com.davils.konfig.core.compatibility/SchemaComparison|null[0]
+    final val changes // com.davils.konfig.core.compatibility/SchemaComparison.changes|{}changes[0]
+        final fun <get-changes>(): kotlin.collections/List<com.davils.konfig.core.compatibility/SchemaChange> // com.davils.konfig.core.compatibility/SchemaComparison.changes.<get-changes>|<get-changes>(){}[0]
+    final val compatibility // com.davils.konfig.core.compatibility/SchemaComparison.compatibility|{}compatibility[0]
+        final fun <get-compatibility>(): com.davils.konfig.core.compatibility/Compatibility // com.davils.konfig.core.compatibility/SchemaComparison.compatibility.<get-compatibility>|<get-compatibility>(){}[0]
+    final val hasMigration // com.davils.konfig.core.compatibility/SchemaComparison.hasMigration|{}hasMigration[0]
+        final fun <get-hasMigration>(): kotlin/Boolean // com.davils.konfig.core.compatibility/SchemaComparison.hasMigration.<get-hasMigration>|<get-hasMigration>(){}[0]
+    final val isTruncated // com.davils.konfig.core.compatibility/SchemaComparison.isTruncated|{}isTruncated[0]
+        final fun <get-isTruncated>(): kotlin/Boolean // com.davils.konfig.core.compatibility/SchemaComparison.isTruncated.<get-isTruncated>|<get-isTruncated>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.konfig.core.compatibility/SchemaComparison.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.diagnostic/ConfigDiagnostic { // com.davils.konfig.core.diagnostic/ConfigDiagnostic|null[0]
+    constructor <init>(com.davils.kaml.document.pointer/JsonPointer, com.davils.kore.core.validation.violation/ViolationCode, com.davils.kore.core.validation.violation/Severity, kotlin/String, com.davils.konfig.core.diagnostic/ConfigLocation? = ...) // com.davils.konfig.core.diagnostic/ConfigDiagnostic.<init>|<init>(com.davils.kaml.document.pointer.JsonPointer;com.davils.kore.core.validation.violation.ViolationCode;com.davils.kore.core.validation.violation.Severity;kotlin.String;com.davils.konfig.core.diagnostic.ConfigLocation?){}[0]
+
+    final val code // com.davils.konfig.core.diagnostic/ConfigDiagnostic.code|{}code[0]
+        final fun <get-code>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core.diagnostic/ConfigDiagnostic.code.<get-code>|<get-code>(){}[0]
+    final val isError // com.davils.konfig.core.diagnostic/ConfigDiagnostic.isError|{}isError[0]
+        final fun <get-isError>(): kotlin/Boolean // com.davils.konfig.core.diagnostic/ConfigDiagnostic.isError.<get-isError>|<get-isError>(){}[0]
+    final val location // com.davils.konfig.core.diagnostic/ConfigDiagnostic.location|{}location[0]
+        final fun <get-location>(): com.davils.konfig.core.diagnostic/ConfigLocation? // com.davils.konfig.core.diagnostic/ConfigDiagnostic.location.<get-location>|<get-location>(){}[0]
+    final val message // com.davils.konfig.core.diagnostic/ConfigDiagnostic.message|{}message[0]
+        final fun <get-message>(): kotlin/String // com.davils.konfig.core.diagnostic/ConfigDiagnostic.message.<get-message>|<get-message>(){}[0]
+    final val pointer // com.davils.konfig.core.diagnostic/ConfigDiagnostic.pointer|{}pointer[0]
+        final fun <get-pointer>(): com.davils.kaml.document.pointer/JsonPointer // com.davils.konfig.core.diagnostic/ConfigDiagnostic.pointer.<get-pointer>|<get-pointer>(){}[0]
+    final val severity // com.davils.konfig.core.diagnostic/ConfigDiagnostic.severity|{}severity[0]
+        final fun <get-severity>(): com.davils.kore.core.validation.violation/Severity // com.davils.konfig.core.diagnostic/ConfigDiagnostic.severity.<get-severity>|<get-severity>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.diagnostic/ConfigDiagnostic.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.core.diagnostic/ConfigDiagnostic.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.diagnostic/ConfigDiagnostic.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.diagnostic/ConfigLocation { // com.davils.konfig.core.diagnostic/ConfigLocation|null[0]
+    constructor <init>(kotlin/String, kotlin/Int, kotlin/Int) // com.davils.konfig.core.diagnostic/ConfigLocation.<init>|<init>(kotlin.String;kotlin.Int;kotlin.Int){}[0]
+
+    final val column // com.davils.konfig.core.diagnostic/ConfigLocation.column|{}column[0]
+        final fun <get-column>(): kotlin/Int // com.davils.konfig.core.diagnostic/ConfigLocation.column.<get-column>|<get-column>(){}[0]
+    final val line // com.davils.konfig.core.diagnostic/ConfigLocation.line|{}line[0]
+        final fun <get-line>(): kotlin/Int // com.davils.konfig.core.diagnostic/ConfigLocation.line.<get-line>|<get-line>(){}[0]
+    final val source // com.davils.konfig.core.diagnostic/ConfigLocation.source|{}source[0]
+        final fun <get-source>(): kotlin/String // com.davils.konfig.core.diagnostic/ConfigLocation.source.<get-source>|<get-source>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.diagnostic/ConfigLocation.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.core.diagnostic/ConfigLocation.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.diagnostic/ConfigLocation.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.document/ConfigDocument { // com.davils.konfig.core.document/ConfigDocument|null[0]
+    final val content // com.davils.konfig.core.document/ConfigDocument.content|{}content[0]
+        final fun <get-content>(): com.davils.kaml.core.node/YamlNode // com.davils.konfig.core.document/ConfigDocument.content.<get-content>|<get-content>(){}[0]
+    final val includes // com.davils.konfig.core.document/ConfigDocument.includes|{}includes[0]
+        final fun <get-includes>(): kotlin.collections/List<com.davils.konfig.core.document/ConfigInclude> // com.davils.konfig.core.document/ConfigDocument.includes.<get-includes>|<get-includes>(){}[0]
+    final val isNewer // com.davils.konfig.core.document/ConfigDocument.isNewer|{}isNewer[0]
+        final fun <get-isNewer>(): kotlin/Boolean // com.davils.konfig.core.document/ConfigDocument.isNewer.<get-isNewer>|<get-isNewer>(){}[0]
+    final val node // com.davils.konfig.core.document/ConfigDocument.node|{}node[0]
+        final fun <get-node>(): com.davils.kaml.core.node/YamlNode // com.davils.konfig.core.document/ConfigDocument.node.<get-node>|<get-node>(){}[0]
+    final val origin // com.davils.konfig.core.document/ConfigDocument.origin|{}origin[0]
+        final fun <get-origin>(): com.davils.konfig.core.origin/ConfigOrigin.Document // com.davils.konfig.core.document/ConfigDocument.origin.<get-origin>|<get-origin>(){}[0]
+    final val storedVersion // com.davils.konfig.core.document/ConfigDocument.storedVersion|{}storedVersion[0]
+        final fun <get-storedVersion>(): kotlin/Int // com.davils.konfig.core.document/ConfigDocument.storedVersion.<get-storedVersion>|<get-storedVersion>(){}[0]
+    final val text // com.davils.konfig.core.document/ConfigDocument.text|{}text[0]
+        final fun <get-text>(): kotlin/String // com.davils.konfig.core.document/ConfigDocument.text.<get-text>|<get-text>(){}[0]
+    final val tree // com.davils.konfig.core.document/ConfigDocument.tree|{}tree[0]
+        final fun <get-tree>(): com.davils.kaml.core.syntax/YamlSyntaxTree // com.davils.konfig.core.document/ConfigDocument.tree.<get-tree>|<get-tree>(){}[0]
+    final val version // com.davils.konfig.core.document/ConfigDocument.version|{}version[0]
+        final fun <get-version>(): kotlin/Int? // com.davils.konfig.core.document/ConfigDocument.version.<get-version>|<get-version>(){}[0]
+
+    final fun locationOf(com.davils.kaml.document.pointer/JsonPointer): com.davils.konfig.core.diagnostic/ConfigLocation // com.davils.konfig.core.document/ConfigDocument.locationOf|locationOf(com.davils.kaml.document.pointer.JsonPointer){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.document/ConfigDocument.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.document/ConfigInclude { // com.davils.konfig.core.document/ConfigInclude|null[0]
+    final val at // com.davils.konfig.core.document/ConfigInclude.at|{}at[0]
+        final fun <get-at>(): com.davils.kaml.document.pointer/JsonPointer // com.davils.konfig.core.document/ConfigInclude.at.<get-at>|<get-at>(){}[0]
+    final val isOptional // com.davils.konfig.core.document/ConfigInclude.isOptional|{}isOptional[0]
+        final fun <get-isOptional>(): kotlin/Boolean // com.davils.konfig.core.document/ConfigInclude.isOptional.<get-isOptional>|<get-isOptional>(){}[0]
+    final val location // com.davils.konfig.core.document/ConfigInclude.location|{}location[0]
+        final fun <get-location>(): kotlin/String // com.davils.konfig.core.document/ConfigInclude.location.<get-location>|<get-location>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.document/ConfigInclude.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.core.document/ConfigInclude.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.document/ConfigInclude.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.layer/ConfigLayer { // com.davils.konfig.core.layer/ConfigLayer|null[0]
+    constructor <init>(com.davils.konfig.core.origin/ConfigOrigin, com.davils.konfig.core.layer/LayerRole, com.davils.kaml.core.node/YamlNode, com.davils.kaml.document.pointer/JsonPointer = ..., com.davils.konfig.core.document/ConfigDocument? = ...) // com.davils.konfig.core.layer/ConfigLayer.<init>|<init>(com.davils.konfig.core.origin.ConfigOrigin;com.davils.konfig.core.layer.LayerRole;com.davils.kaml.core.node.YamlNode;com.davils.kaml.document.pointer.JsonPointer;com.davils.konfig.core.document.ConfigDocument?){}[0]
+
+    final val at // com.davils.konfig.core.layer/ConfigLayer.at|{}at[0]
+        final fun <get-at>(): com.davils.kaml.document.pointer/JsonPointer // com.davils.konfig.core.layer/ConfigLayer.at.<get-at>|<get-at>(){}[0]
+    final val content // com.davils.konfig.core.layer/ConfigLayer.content|{}content[0]
+        final fun <get-content>(): com.davils.kaml.core.node/YamlNode // com.davils.konfig.core.layer/ConfigLayer.content.<get-content>|<get-content>(){}[0]
+    final val document // com.davils.konfig.core.layer/ConfigLayer.document|{}document[0]
+        final fun <get-document>(): com.davils.konfig.core.document/ConfigDocument? // com.davils.konfig.core.layer/ConfigLayer.document.<get-document>|<get-document>(){}[0]
+    final val origin // com.davils.konfig.core.layer/ConfigLayer.origin|{}origin[0]
+        final fun <get-origin>(): com.davils.konfig.core.origin/ConfigOrigin // com.davils.konfig.core.layer/ConfigLayer.origin.<get-origin>|<get-origin>(){}[0]
+    final val role // com.davils.konfig.core.layer/ConfigLayer.role|{}role[0]
+        final fun <get-role>(): com.davils.konfig.core.layer/LayerRole // com.davils.konfig.core.layer/ConfigLayer.role.<get-role>|<get-role>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.konfig.core.layer/ConfigLayer.toString|toString(){}[0]
+    final fun withContent(com.davils.kaml.core.node/YamlNode): com.davils.konfig.core.layer/ConfigLayer // com.davils.konfig.core.layer/ConfigLayer.withContent|withContent(com.davils.kaml.core.node.YamlNode){}[0]
+}
+
+final class com.davils.konfig.core.layer/ConfigOrigins { // com.davils.konfig.core.layer/ConfigOrigins|null[0]
+    final val layers // com.davils.konfig.core.layer/ConfigOrigins.layers|{}layers[0]
+        final fun <get-layers>(): kotlin.collections/List<com.davils.konfig.core.layer/ConfigLayer> // com.davils.konfig.core.layer/ConfigOrigins.layers.<get-layers>|<get-layers>(){}[0]
+    final val node // com.davils.konfig.core.layer/ConfigOrigins.node|{}node[0]
+        final fun <get-node>(): com.davils.kaml.core.node/YamlNode // com.davils.konfig.core.layer/ConfigOrigins.node.<get-node>|<get-node>(){}[0]
+
+    final fun layerOf(com.davils.kaml.document.pointer/JsonPointer): kotlin/Int? // com.davils.konfig.core.layer/ConfigOrigins.layerOf|layerOf(com.davils.kaml.document.pointer.JsonPointer){}[0]
+    final fun locationOf(com.davils.kaml.document.pointer/JsonPointer): com.davils.konfig.core.diagnostic/ConfigLocation? // com.davils.konfig.core.layer/ConfigOrigins.locationOf|locationOf(com.davils.kaml.document.pointer.JsonPointer){}[0]
+    final fun originOf(com.davils.kaml.document.pointer/JsonPointer): com.davils.konfig.core.origin/ConfigOrigin // com.davils.konfig.core.layer/ConfigOrigins.originOf|originOf(com.davils.kaml.document.pointer.JsonPointer){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.layer/ConfigOrigins.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.layer/LayerReading { // com.davils.konfig.core.layer/LayerReading|null[0]
+    final val diagnostics // com.davils.konfig.core.layer/LayerReading.diagnostics|{}diagnostics[0]
+        final fun <get-diagnostics>(): kotlin.collections/List<com.davils.konfig.core.diagnostic/ConfigDiagnostic> // com.davils.konfig.core.layer/LayerReading.diagnostics.<get-diagnostics>|<get-diagnostics>(){}[0]
+    final val layers // com.davils.konfig.core.layer/LayerReading.layers|{}layers[0]
+        final fun <get-layers>(): kotlin.collections/List<com.davils.konfig.core.layer/ConfigLayer> // com.davils.konfig.core.layer/LayerReading.layers.<get-layers>|<get-layers>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.konfig.core.layer/LayerReading.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.migration/Migration : com.davils.kore.core.validation/Validatable { // com.davils.konfig.core.migration/Migration|null[0]
+    final val from // com.davils.konfig.core.migration/Migration.from|{}from[0]
+        final fun <get-from>(): kotlin/Int // com.davils.konfig.core.migration/Migration.from.<get-from>|<get-from>(){}[0]
+    final val isReversible // com.davils.konfig.core.migration/Migration.isReversible|{}isReversible[0]
+        final fun <get-isReversible>(): kotlin/Boolean // com.davils.konfig.core.migration/Migration.isReversible.<get-isReversible>|<get-isReversible>(){}[0]
+    final val to // com.davils.konfig.core.migration/Migration.to|{}to[0]
+        final fun <get-to>(): kotlin/Int // com.davils.konfig.core.migration/Migration.to.<get-to>|<get-to>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.konfig.core.migration/Migration.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.migration/Migration.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.migration/MigrationBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.konfig.core.migration/Migration> { // com.davils.konfig.core.migration/MigrationBuilder|null[0]
+    final fun down(kotlin/Function1<com.davils.konfig.core.migration/NodeEditor, kotlin/Unit>) // com.davils.konfig.core.migration/MigrationBuilder.down|down(kotlin.Function1<com.davils.konfig.core.migration.NodeEditor,kotlin.Unit>){}[0]
+    final fun up(kotlin/Function1<com.davils.konfig.core.migration/NodeEditor, kotlin/Unit>) // com.davils.konfig.core.migration/MigrationBuilder.up|up(kotlin.Function1<com.davils.konfig.core.migration.NodeEditor,kotlin.Unit>){}[0]
+}
+
+final class com.davils.konfig.core.migration/MigrationChain { // com.davils.konfig.core.migration/MigrationChain|null[0]
+    final val isReversible // com.davils.konfig.core.migration/MigrationChain.isReversible|{}isReversible[0]
+        final fun <get-isReversible>(): kotlin/Boolean // com.davils.konfig.core.migration/MigrationChain.isReversible.<get-isReversible>|<get-isReversible>(){}[0]
+    final val migrations // com.davils.konfig.core.migration/MigrationChain.migrations|{}migrations[0]
+        final fun <get-migrations>(): kotlin.collections/List<com.davils.konfig.core.migration/Migration> // com.davils.konfig.core.migration/MigrationChain.migrations.<get-migrations>|<get-migrations>(){}[0]
+    final val oldest // com.davils.konfig.core.migration/MigrationChain.oldest|{}oldest[0]
+        final fun <get-oldest>(): kotlin/Int // com.davils.konfig.core.migration/MigrationChain.oldest.<get-oldest>|<get-oldest>(){}[0]
+    final val version // com.davils.konfig.core.migration/MigrationChain.version|{}version[0]
+        final fun <get-version>(): kotlin/Int // com.davils.konfig.core.migration/MigrationChain.version.<get-version>|<get-version>(){}[0]
+
+    final fun canReach(kotlin/Int, kotlin/Int): kotlin/Boolean // com.davils.konfig.core.migration/MigrationChain.canReach|canReach(kotlin.Int;kotlin.Int){}[0]
+    final fun migrate(com.davils.kaml.core.node/YamlNode, kotlin/Int, kotlin/Int, com.davils.kaml.document.pointer/JsonPointer = ...): com.davils.konfig.core.migration/MigrationOutcome // com.davils.konfig.core.migration/MigrationChain.migrate|migrate(com.davils.kaml.core.node.YamlNode;kotlin.Int;kotlin.Int;com.davils.kaml.document.pointer.JsonPointer){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.migration/MigrationChain.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.migration/NodeEditor { // com.davils.konfig.core.migration/NodeEditor|null[0]
+    final var node // com.davils.konfig.core.migration/NodeEditor.node|{}node[0]
+        final fun <get-node>(): com.davils.kaml.core.node/YamlNode // com.davils.konfig.core.migration/NodeEditor.node.<get-node>|<get-node>(){}[0]
+
+    final fun <#A1: kotlin/Any?, #B1: kotlin/Any?> convert(com.davils.kaml.document.pointer/JsonPointer, kotlinx.serialization/KSerializer<#A1>, kotlinx.serialization/KSerializer<#B1>, kotlin/Function1<#A1, #B1>) // com.davils.konfig.core.migration/NodeEditor.convert|convert(com.davils.kaml.document.pointer.JsonPointer;kotlinx.serialization.KSerializer<0:0>;kotlinx.serialization.KSerializer<0:1>;kotlin.Function1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+    final fun each(com.davils.kaml.document.pointer/JsonPointer, kotlin/Function1<com.davils.konfig.core.migration/NodeEditor, kotlin/Unit>) // com.davils.konfig.core.migration/NodeEditor.each|each(com.davils.kaml.document.pointer.JsonPointer;kotlin.Function1<com.davils.konfig.core.migration.NodeEditor,kotlin.Unit>){}[0]
+    final fun get(com.davils.kaml.document.pointer/JsonPointer): com.davils.kaml.core.node/YamlNode? // com.davils.konfig.core.migration/NodeEditor.get|get(com.davils.kaml.document.pointer.JsonPointer){}[0]
+    final fun has(com.davils.kaml.document.pointer/JsonPointer): kotlin/Boolean // com.davils.konfig.core.migration/NodeEditor.has|has(com.davils.kaml.document.pointer.JsonPointer){}[0]
+    final fun move(com.davils.kaml.document.pointer/JsonPointer, com.davils.kaml.document.pointer/JsonPointer) // com.davils.konfig.core.migration/NodeEditor.move|move(com.davils.kaml.document.pointer.JsonPointer;com.davils.kaml.document.pointer.JsonPointer){}[0]
+    final fun remove(com.davils.kaml.document.pointer/JsonPointer) // com.davils.konfig.core.migration/NodeEditor.remove|remove(com.davils.kaml.document.pointer.JsonPointer){}[0]
+    final fun rename(com.davils.kaml.document.pointer/JsonPointer, kotlin/String) // com.davils.konfig.core.migration/NodeEditor.rename|rename(com.davils.kaml.document.pointer.JsonPointer;kotlin.String){}[0]
+    final fun set(com.davils.kaml.document.pointer/JsonPointer, com.davils.kaml.core.node/YamlNode) // com.davils.konfig.core.migration/NodeEditor.set|set(com.davils.kaml.document.pointer.JsonPointer;com.davils.kaml.core.node.YamlNode){}[0]
+    final fun setIfAbsent(com.davils.kaml.document.pointer/JsonPointer, com.davils.kaml.core.node/YamlNode) // com.davils.konfig.core.migration/NodeEditor.setIfAbsent|setIfAbsent(com.davils.kaml.document.pointer.JsonPointer;com.davils.kaml.core.node.YamlNode){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.migration/NodeEditor.toString|toString(){}[0]
+    final fun transform(com.davils.kaml.document.pointer/JsonPointer, kotlin/Function1<com.davils.kaml.core.node/YamlNode, com.davils.kaml.core.node/YamlNode>) // com.davils.konfig.core.migration/NodeEditor.transform|transform(com.davils.kaml.document.pointer.JsonPointer;kotlin.Function1<com.davils.kaml.core.node.YamlNode,com.davils.kaml.core.node.YamlNode>){}[0]
+}
+
+final class com.davils.konfig.core.plan/ConfigPlan { // com.davils.konfig.core.plan/ConfigPlan|null[0]
+    final val changed // com.davils.konfig.core.plan/ConfigPlan.changed|{}changed[0]
+        final fun <get-changed>(): kotlin.collections/List<com.davils.kaml.document.pointer/JsonPointer> // com.davils.konfig.core.plan/ConfigPlan.changed.<get-changed>|<get-changed>(){}[0]
+    final val diagnostics // com.davils.konfig.core.plan/ConfigPlan.diagnostics|{}diagnostics[0]
+        final fun <get-diagnostics>(): kotlin.collections/List<com.davils.konfig.core.diagnostic/ConfigDiagnostic> // com.davils.konfig.core.plan/ConfigPlan.diagnostics.<get-diagnostics>|<get-diagnostics>(){}[0]
+    final val isEmpty // com.davils.konfig.core.plan/ConfigPlan.isEmpty|{}isEmpty[0]
+        final fun <get-isEmpty>(): kotlin/Boolean // com.davils.konfig.core.plan/ConfigPlan.isEmpty.<get-isEmpty>|<get-isEmpty>(){}[0]
+    final val isRejected // com.davils.konfig.core.plan/ConfigPlan.isRejected|{}isRejected[0]
+        final fun <get-isRejected>(): kotlin/Boolean // com.davils.konfig.core.plan/ConfigPlan.isRejected.<get-isRejected>|<get-isRejected>(){}[0]
+    final val shadowed // com.davils.konfig.core.plan/ConfigPlan.shadowed|{}shadowed[0]
+        final fun <get-shadowed>(): kotlin.collections/List<com.davils.kaml.document.pointer/JsonPointer> // com.davils.konfig.core.plan/ConfigPlan.shadowed.<get-shadowed>|<get-shadowed>(){}[0]
+    final val writes // com.davils.konfig.core.plan/ConfigPlan.writes|{}writes[0]
+        final fun <get-writes>(): kotlin.collections/List<com.davils.konfig.core.plan/LayerWrite> // com.davils.konfig.core.plan/ConfigPlan.writes.<get-writes>|<get-writes>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.konfig.core.plan/ConfigPlan.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.plan/LayerWrite { // com.davils.konfig.core.plan/LayerWrite|null[0]
+    final val content // com.davils.konfig.core.plan/LayerWrite.content|{}content[0]
+        final fun <get-content>(): com.davils.kaml.core.node/YamlNode // com.davils.konfig.core.plan/LayerWrite.content.<get-content>|<get-content>(){}[0]
+    final val index // com.davils.konfig.core.plan/LayerWrite.index|{}index[0]
+        final fun <get-index>(): kotlin/Int // com.davils.konfig.core.plan/LayerWrite.index.<get-index>|<get-index>(){}[0]
+    final val layer // com.davils.konfig.core.plan/LayerWrite.layer|{}layer[0]
+        final fun <get-layer>(): com.davils.konfig.core.layer/ConfigLayer // com.davils.konfig.core.plan/LayerWrite.layer.<get-layer>|<get-layer>(){}[0]
+    final val text // com.davils.konfig.core.plan/LayerWrite.text|{}text[0]
+        final fun <get-text>(): kotlin/String // com.davils.konfig.core.plan/LayerWrite.text.<get-text>|<get-text>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.plan/LayerWrite.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.core.plan/LayerWrite.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.plan/LayerWrite.toString|toString(){}[0]
+}
+
+final class com.davils.konfig.core.policy/ConfigLimits : com.davils.kore.core.validation/Validatable { // com.davils.konfig.core.policy/ConfigLimits|null[0]
+    final val maxDepth // com.davils.konfig.core.policy/ConfigLimits.maxDepth|{}maxDepth[0]
+        final fun <get-maxDepth>(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimits.maxDepth.<get-maxDepth>|<get-maxDepth>(){}[0]
+    final val maxEnvironmentOverrides // com.davils.konfig.core.policy/ConfigLimits.maxEnvironmentOverrides|{}maxEnvironmentOverrides[0]
+        final fun <get-maxEnvironmentOverrides>(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimits.maxEnvironmentOverrides.<get-maxEnvironmentOverrides>|<get-maxEnvironmentOverrides>(){}[0]
+    final val maxFiles // com.davils.konfig.core.policy/ConfigLimits.maxFiles|{}maxFiles[0]
+        final fun <get-maxFiles>(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimits.maxFiles.<get-maxFiles>|<get-maxFiles>(){}[0]
+    final val maxIncludeDepth // com.davils.konfig.core.policy/ConfigLimits.maxIncludeDepth|{}maxIncludeDepth[0]
+        final fun <get-maxIncludeDepth>(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimits.maxIncludeDepth.<get-maxIncludeDepth>|<get-maxIncludeDepth>(){}[0]
+    final val maxIncludes // com.davils.konfig.core.policy/ConfigLimits.maxIncludes|{}maxIncludes[0]
+        final fun <get-maxIncludes>(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimits.maxIncludes.<get-maxIncludes>|<get-maxIncludes>(){}[0]
+    final val maxNodes // com.davils.konfig.core.policy/ConfigLimits.maxNodes|{}maxNodes[0]
+        final fun <get-maxNodes>(): kotlin/Long // com.davils.konfig.core.policy/ConfigLimits.maxNodes.<get-maxNodes>|<get-maxNodes>(){}[0]
+    final val maxSchemaSteps // com.davils.konfig.core.policy/ConfigLimits.maxSchemaSteps|{}maxSchemaSteps[0]
+        final fun <get-maxSchemaSteps>(): kotlin/Long // com.davils.konfig.core.policy/ConfigLimits.maxSchemaSteps.<get-maxSchemaSteps>|<get-maxSchemaSteps>(){}[0]
+    final val maxTextLength // com.davils.konfig.core.policy/ConfigLimits.maxTextLength|{}maxTextLength[0]
+        final fun <get-maxTextLength>(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimits.maxTextLength.<get-maxTextLength>|<get-maxTextLength>(){}[0]
+    final val schema // com.davils.konfig.core.policy/ConfigLimits.schema|{}schema[0]
+        final fun <get-schema>(): com.davils.kaml.schema/JsonSchemaLimits // com.davils.konfig.core.policy/ConfigLimits.schema.<get-schema>|<get-schema>(){}[0]
+    final val yaml // com.davils.konfig.core.policy/ConfigLimits.yaml|{}yaml[0]
+        final fun <get-yaml>(): com.davils.kaml.core.limit/YamlLimits // com.davils.konfig.core.policy/ConfigLimits.yaml.<get-yaml>|<get-yaml>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.konfig.core.policy/ConfigLimits.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.policy/ConfigLimits.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimits.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.policy/ConfigLimits.toString|toString(){}[0]
+
+    final object Companion { // com.davils.konfig.core.policy/ConfigLimits.Companion|null[0]
+        final val Default // com.davils.konfig.core.policy/ConfigLimits.Companion.Default|{}Default[0]
+            final fun <get-Default>(): com.davils.konfig.core.policy/ConfigLimits // com.davils.konfig.core.policy/ConfigLimits.Companion.Default.<get-Default>|<get-Default>(){}[0]
+    }
+}
+
+final class com.davils.konfig.core.policy/ConfigLimitsBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.konfig.core.policy/ConfigLimits> { // com.davils.konfig.core.policy/ConfigLimitsBuilder|null[0]
+    final var maxDepth // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxDepth|{}maxDepth[0]
+        final fun <get-maxDepth>(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxDepth.<get-maxDepth>|<get-maxDepth>(){}[0]
+        final fun <set-maxDepth>(kotlin/Int) // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxDepth.<set-maxDepth>|<set-maxDepth>(kotlin.Int){}[0]
+    final var maxEnvironmentOverrides // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxEnvironmentOverrides|{}maxEnvironmentOverrides[0]
+        final fun <get-maxEnvironmentOverrides>(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxEnvironmentOverrides.<get-maxEnvironmentOverrides>|<get-maxEnvironmentOverrides>(){}[0]
+        final fun <set-maxEnvironmentOverrides>(kotlin/Int) // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxEnvironmentOverrides.<set-maxEnvironmentOverrides>|<set-maxEnvironmentOverrides>(kotlin.Int){}[0]
+    final var maxFiles // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxFiles|{}maxFiles[0]
+        final fun <get-maxFiles>(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxFiles.<get-maxFiles>|<get-maxFiles>(){}[0]
+        final fun <set-maxFiles>(kotlin/Int) // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxFiles.<set-maxFiles>|<set-maxFiles>(kotlin.Int){}[0]
+    final var maxIncludeDepth // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxIncludeDepth|{}maxIncludeDepth[0]
+        final fun <get-maxIncludeDepth>(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxIncludeDepth.<get-maxIncludeDepth>|<get-maxIncludeDepth>(){}[0]
+        final fun <set-maxIncludeDepth>(kotlin/Int) // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxIncludeDepth.<set-maxIncludeDepth>|<set-maxIncludeDepth>(kotlin.Int){}[0]
+    final var maxIncludes // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxIncludes|{}maxIncludes[0]
+        final fun <get-maxIncludes>(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxIncludes.<get-maxIncludes>|<get-maxIncludes>(){}[0]
+        final fun <set-maxIncludes>(kotlin/Int) // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxIncludes.<set-maxIncludes>|<set-maxIncludes>(kotlin.Int){}[0]
+    final var maxNodes // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxNodes|{}maxNodes[0]
+        final fun <get-maxNodes>(): kotlin/Long // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxNodes.<get-maxNodes>|<get-maxNodes>(){}[0]
+        final fun <set-maxNodes>(kotlin/Long) // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxNodes.<set-maxNodes>|<set-maxNodes>(kotlin.Long){}[0]
+    final var maxSchemaSteps // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxSchemaSteps|{}maxSchemaSteps[0]
+        final fun <get-maxSchemaSteps>(): kotlin/Long // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxSchemaSteps.<get-maxSchemaSteps>|<get-maxSchemaSteps>(){}[0]
+        final fun <set-maxSchemaSteps>(kotlin/Long) // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxSchemaSteps.<set-maxSchemaSteps>|<set-maxSchemaSteps>(kotlin.Long){}[0]
+    final var maxTextLength // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxTextLength|{}maxTextLength[0]
+        final fun <get-maxTextLength>(): kotlin/Int // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxTextLength.<get-maxTextLength>|<get-maxTextLength>(){}[0]
+        final fun <set-maxTextLength>(kotlin/Int) // com.davils.konfig.core.policy/ConfigLimitsBuilder.maxTextLength.<set-maxTextLength>|<set-maxTextLength>(kotlin.Int){}[0]
+}
+
+final class com.davils.konfig.core.policy/ConfigPolicies : com.davils.kore.core.validation/Validatable { // com.davils.konfig.core.policy/ConfigPolicies|null[0]
+    final val onInvalid // com.davils.konfig.core.policy/ConfigPolicies.onInvalid|{}onInvalid[0]
+        final fun <get-onInvalid>(): com.davils.konfig.core.policy/OnInvalid // com.davils.konfig.core.policy/ConfigPolicies.onInvalid.<get-onInvalid>|<get-onInvalid>(){}[0]
+    final val onPlaintextSecret // com.davils.konfig.core.policy/ConfigPolicies.onPlaintextSecret|{}onPlaintextSecret[0]
+        final fun <get-onPlaintextSecret>(): com.davils.konfig.core.policy/OnPlaintextSecret // com.davils.konfig.core.policy/ConfigPolicies.onPlaintextSecret.<get-onPlaintextSecret>|<get-onPlaintextSecret>(){}[0]
+    final val onUnknown // com.davils.konfig.core.policy/ConfigPolicies.onUnknown|{}onUnknown[0]
+        final fun <get-onUnknown>(): com.davils.konfig.core.policy/OnUnknown // com.davils.konfig.core.policy/ConfigPolicies.onUnknown.<get-onUnknown>|<get-onUnknown>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.konfig.core.policy/ConfigPolicies.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.policy/ConfigPolicies.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.core.policy/ConfigPolicies.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.policy/ConfigPolicies.toString|toString(){}[0]
+
+    final object Companion { // com.davils.konfig.core.policy/ConfigPolicies.Companion|null[0]
+        final val Default // com.davils.konfig.core.policy/ConfigPolicies.Companion.Default|{}Default[0]
+            final fun <get-Default>(): com.davils.konfig.core.policy/ConfigPolicies // com.davils.konfig.core.policy/ConfigPolicies.Companion.Default.<get-Default>|<get-Default>(){}[0]
+    }
+}
+
+final class com.davils.konfig.core.policy/ConfigPoliciesBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.konfig.core.policy/ConfigPolicies> { // com.davils.konfig.core.policy/ConfigPoliciesBuilder|null[0]
+    final var onInvalid // com.davils.konfig.core.policy/ConfigPoliciesBuilder.onInvalid|{}onInvalid[0]
+        final fun <get-onInvalid>(): com.davils.konfig.core.policy/OnInvalid // com.davils.konfig.core.policy/ConfigPoliciesBuilder.onInvalid.<get-onInvalid>|<get-onInvalid>(){}[0]
+        final fun <set-onInvalid>(com.davils.konfig.core.policy/OnInvalid) // com.davils.konfig.core.policy/ConfigPoliciesBuilder.onInvalid.<set-onInvalid>|<set-onInvalid>(com.davils.konfig.core.policy.OnInvalid){}[0]
+    final var onPlaintextSecret // com.davils.konfig.core.policy/ConfigPoliciesBuilder.onPlaintextSecret|{}onPlaintextSecret[0]
+        final fun <get-onPlaintextSecret>(): com.davils.konfig.core.policy/OnPlaintextSecret // com.davils.konfig.core.policy/ConfigPoliciesBuilder.onPlaintextSecret.<get-onPlaintextSecret>|<get-onPlaintextSecret>(){}[0]
+        final fun <set-onPlaintextSecret>(com.davils.konfig.core.policy/OnPlaintextSecret) // com.davils.konfig.core.policy/ConfigPoliciesBuilder.onPlaintextSecret.<set-onPlaintextSecret>|<set-onPlaintextSecret>(com.davils.konfig.core.policy.OnPlaintextSecret){}[0]
+    final var onUnknown // com.davils.konfig.core.policy/ConfigPoliciesBuilder.onUnknown|{}onUnknown[0]
+        final fun <get-onUnknown>(): com.davils.konfig.core.policy/OnUnknown // com.davils.konfig.core.policy/ConfigPoliciesBuilder.onUnknown.<get-onUnknown>|<get-onUnknown>(){}[0]
+        final fun <set-onUnknown>(com.davils.konfig.core.policy/OnUnknown) // com.davils.konfig.core.policy/ConfigPoliciesBuilder.onUnknown.<set-onUnknown>|<set-onUnknown>(com.davils.konfig.core.policy.OnUnknown){}[0]
+}
+
+final class com.davils.konfig.core.secret/Secret { // com.davils.konfig.core.secret/Secret|null[0]
+    constructor <init>(kotlin/String) // com.davils.konfig.core.secret/Secret.<init>|<init>(kotlin.String){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.secret/Secret.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.core.secret/Secret.hashCode|hashCode(){}[0]
+    final fun reveal(): kotlin/String // com.davils.konfig.core.secret/Secret.reveal|reveal(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.secret/Secret.toString|toString(){}[0]
+
+    final object Companion { // com.davils.konfig.core.secret/Secret.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.konfig.core.secret/Secret> // com.davils.konfig.core.secret/Secret.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.konfig.core.secret/SecretReference { // com.davils.konfig.core.secret/SecretReference|null[0]
+    constructor <init>(kotlin/String, kotlin/String) // com.davils.konfig.core.secret/SecretReference.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val locator // com.davils.konfig.core.secret/SecretReference.locator|{}locator[0]
+        final fun <get-locator>(): kotlin/String // com.davils.konfig.core.secret/SecretReference.locator.<get-locator>|<get-locator>(){}[0]
+    final val scheme // com.davils.konfig.core.secret/SecretReference.scheme|{}scheme[0]
+        final fun <get-scheme>(): kotlin/String // com.davils.konfig.core.secret/SecretReference.scheme.<get-scheme>|<get-scheme>(){}[0]
+    final val text // com.davils.konfig.core.secret/SecretReference.text|{}text[0]
+        final fun <get-text>(): kotlin/String // com.davils.konfig.core.secret/SecretReference.text.<get-text>|<get-text>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.secret/SecretReference.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.core.secret/SecretReference.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.secret/SecretReference.toString|toString(){}[0]
+
+    final object Companion { // com.davils.konfig.core.secret/SecretReference.Companion|null[0]
+        final fun parseOrNull(kotlin/String): com.davils.konfig.core.secret/SecretReference? // com.davils.konfig.core.secret/SecretReference.Companion.parseOrNull|parseOrNull(kotlin.String){}[0]
+    }
+}
+
+final value class com.davils.konfig.core.origin/ConfigScope { // com.davils.konfig.core.origin/ConfigScope|null[0]
+    constructor <init>(kotlin/String) // com.davils.konfig.core.origin/ConfigScope.<init>|<init>(kotlin.String){}[0]
+
+    final val name // com.davils.konfig.core.origin/ConfigScope.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.davils.konfig.core.origin/ConfigScope.name.<get-name>|<get-name>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.origin/ConfigScope.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.konfig.core.origin/ConfigScope.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.konfig.core.origin/ConfigScope.toString|toString(){}[0]
+
+    final object Companion { // com.davils.konfig.core.origin/ConfigScope.Companion|null[0]
+        final val System // com.davils.konfig.core.origin/ConfigScope.Companion.System|{}System[0]
+            final fun <get-System>(): com.davils.konfig.core.origin/ConfigScope // com.davils.konfig.core.origin/ConfigScope.Companion.System.<get-System>|<get-System>(){}[0]
+        final val User // com.davils.konfig.core.origin/ConfigScope.Companion.User|{}User[0]
+            final fun <get-User>(): com.davils.konfig.core.origin/ConfigScope // com.davils.konfig.core.origin/ConfigScope.Companion.User.<get-User>|<get-User>(){}[0]
+        final val Workspace // com.davils.konfig.core.origin/ConfigScope.Companion.Workspace|{}Workspace[0]
+            final fun <get-Workspace>(): com.davils.konfig.core.origin/ConfigScope // com.davils.konfig.core.origin/ConfigScope.Companion.Workspace.<get-Workspace>|<get-Workspace>(){}[0]
+    }
+}
+
+final object com.davils.konfig.core.change/ConfigChanges { // com.davils.konfig.core.change/ConfigChanges|null[0]
+    final fun <#A1: kotlin/Any?> between(com.davils.konfig.core/ConfigDefinition<#A1>, #A1, #A1, com.davils.konfig.core.layer/ConfigOrigins, com.davils.konfig.core.change/ConfigChangeCause): kotlin.collections/List<com.davils.konfig.core.change/ConfigChange> // com.davils.konfig.core.change/ConfigChanges.between|between(com.davils.konfig.core.ConfigDefinition<0:0>;0:0;0:0;com.davils.konfig.core.layer.ConfigOrigins;com.davils.konfig.core.change.ConfigChangeCause){0§<kotlin.Any?>}[0]
+}
+
+final object com.davils.konfig.core.compatibility/SchemaCompatibility { // com.davils.konfig.core.compatibility/SchemaCompatibility|null[0]
+    final fun compare(com.davils.kaml.schema.model/JsonSchemaObject, com.davils.kaml.schema.model/JsonSchemaObject, kotlin/Boolean = ...): com.davils.konfig.core.compatibility/SchemaComparison // com.davils.konfig.core.compatibility/SchemaCompatibility.compare|compare(com.davils.kaml.schema.model.JsonSchemaObject;com.davils.kaml.schema.model.JsonSchemaObject;kotlin.Boolean){}[0]
+}
+
+final object com.davils.konfig.core.document/ConfigDocuments { // com.davils.konfig.core.document/ConfigDocuments|null[0]
+    final const val INCLUDE_KEY // com.davils.konfig.core.document/ConfigDocuments.INCLUDE_KEY|{}INCLUDE_KEY[0]
+        final fun <get-INCLUDE_KEY>(): kotlin/String // com.davils.konfig.core.document/ConfigDocuments.INCLUDE_KEY.<get-INCLUDE_KEY>|<get-INCLUDE_KEY>(){}[0]
+    final const val VERSION_KEY // com.davils.konfig.core.document/ConfigDocuments.VERSION_KEY|{}VERSION_KEY[0]
+        final fun <get-VERSION_KEY>(): kotlin/String // com.davils.konfig.core.document/ConfigDocuments.VERSION_KEY.<get-VERSION_KEY>|<get-VERSION_KEY>(){}[0]
+
+    final fun parse(com.davils.konfig.core/ConfigDefinition<*>, com.davils.konfig.core.origin/ConfigOrigin.Document, kotlin/String): com.davils.konfig.core.document/DocumentParsing // com.davils.konfig.core.document/ConfigDocuments.parse|parse(com.davils.konfig.core.ConfigDefinition<*>;com.davils.konfig.core.origin.ConfigOrigin.Document;kotlin.String){}[0]
+}
+
+final object com.davils.konfig.core.document/ConfigTemplates { // com.davils.konfig.core.document/ConfigTemplates|null[0]
+    final fun <#A1: kotlin/Any?> rendering(com.davils.konfig.core/ConfigDefinition<#A1>, #A1? = ...): com.davils.konfig.core.document/TextRendering // com.davils.konfig.core.document/ConfigTemplates.rendering|rendering(com.davils.konfig.core.ConfigDefinition<0:0>;0:0?){0§<kotlin.Any?>}[0]
+}
+
+final object com.davils.konfig.core.document/ConfigTexts { // com.davils.konfig.core.document/ConfigTexts|null[0]
+    final fun rendering(com.davils.konfig.core/ConfigDefinition<*>, com.davils.konfig.core.document/ConfigDocument?, com.davils.kaml.core.node/YamlNode, kotlin/Int = ...): com.davils.konfig.core.document/TextRendering // com.davils.konfig.core.document/ConfigTexts.rendering|rendering(com.davils.konfig.core.ConfigDefinition<*>;com.davils.konfig.core.document.ConfigDocument?;com.davils.kaml.core.node.YamlNode;kotlin.Int){}[0]
+}
+
+final object com.davils.konfig.core.layer/ConfigLayers { // com.davils.konfig.core.layer/ConfigLayers|null[0]
+    final fun environment(com.davils.konfig.core/ConfigDefinition<*>, kotlin/String, com.davils.knot.environment/Environment): com.davils.konfig.core.layer/LayerReading // com.davils.konfig.core.layer/ConfigLayers.environment|environment(com.davils.konfig.core.ConfigDefinition<*>;kotlin.String;com.davils.knot.environment.Environment){}[0]
+    final fun isValidPrefix(kotlin/String): kotlin/Boolean // com.davils.konfig.core.layer/ConfigLayers.isValidPrefix|isValidPrefix(kotlin.String){}[0]
+    final fun overrides(com.davils.konfig.core/ConfigDefinition<*>, kotlin.collections/Map<com.davils.kaml.document.pointer/JsonPointer, kotlin/String>): com.davils.konfig.core.layer/LayerReading // com.davils.konfig.core.layer/ConfigLayers.overrides|overrides(com.davils.konfig.core.ConfigDefinition<*>;kotlin.collections.Map<com.davils.kaml.document.pointer.JsonPointer,kotlin.String>){}[0]
+    final fun variableOf(kotlin/String, com.davils.kaml.document.pointer/JsonPointer): kotlin/String // com.davils.konfig.core.layer/ConfigLayers.variableOf|variableOf(kotlin.String;com.davils.kaml.document.pointer.JsonPointer){}[0]
+}
+
+final object com.davils.konfig.core.secret/SecretSerializer : kotlinx.serialization/KSerializer<com.davils.konfig.core.secret/Secret> { // com.davils.konfig.core.secret/SecretSerializer|null[0]
+    final val descriptor // com.davils.konfig.core.secret/SecretSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.konfig.core.secret/SecretSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.konfig.core.secret/Secret // com.davils.konfig.core.secret/SecretSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.konfig.core.secret/Secret) // com.davils.konfig.core.secret/SecretSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.konfig.core.secret.Secret){}[0]
+}
+
+final object com.davils.konfig.core/ConfigSchemaKeywords { // com.davils.konfig.core/ConfigSchemaKeywords|null[0]
+    final const val MERGE // com.davils.konfig.core/ConfigSchemaKeywords.MERGE|{}MERGE[0]
+        final fun <get-MERGE>(): kotlin/String // com.davils.konfig.core/ConfigSchemaKeywords.MERGE.<get-MERGE>|<get-MERGE>(){}[0]
+    final const val MERGE_APPEND // com.davils.konfig.core/ConfigSchemaKeywords.MERGE_APPEND|{}MERGE_APPEND[0]
+        final fun <get-MERGE_APPEND>(): kotlin/String // com.davils.konfig.core/ConfigSchemaKeywords.MERGE_APPEND.<get-MERGE_APPEND>|<get-MERGE_APPEND>(){}[0]
+    final const val MERGE_BY_KEY // com.davils.konfig.core/ConfigSchemaKeywords.MERGE_BY_KEY|{}MERGE_BY_KEY[0]
+        final fun <get-MERGE_BY_KEY>(): kotlin/String // com.davils.konfig.core/ConfigSchemaKeywords.MERGE_BY_KEY.<get-MERGE_BY_KEY>|<get-MERGE_BY_KEY>(){}[0]
+    final const val REQUIRES_RESTART // com.davils.konfig.core/ConfigSchemaKeywords.REQUIRES_RESTART|{}REQUIRES_RESTART[0]
+        final fun <get-REQUIRES_RESTART>(): kotlin/String // com.davils.konfig.core/ConfigSchemaKeywords.REQUIRES_RESTART.<get-REQUIRES_RESTART>|<get-REQUIRES_RESTART>(){}[0]
+    final const val SECRET // com.davils.konfig.core/ConfigSchemaKeywords.SECRET|{}SECRET[0]
+        final fun <get-SECRET>(): kotlin/String // com.davils.konfig.core/ConfigSchemaKeywords.SECRET.<get-SECRET>|<get-SECRET>(){}[0]
+}
+
+final object com.davils.konfig.core/ConfigurationLimits { // com.davils.konfig.core/ConfigurationLimits|null[0]
+    final const val HARD_DEPTH // com.davils.konfig.core/ConfigurationLimits.HARD_DEPTH|{}HARD_DEPTH[0]
+        final fun <get-HARD_DEPTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.HARD_DEPTH.<get-HARD_DEPTH>|<get-HARD_DEPTH>(){}[0]
+    final const val HARD_ENVIRONMENT_OVERRIDES // com.davils.konfig.core/ConfigurationLimits.HARD_ENVIRONMENT_OVERRIDES|{}HARD_ENVIRONMENT_OVERRIDES[0]
+        final fun <get-HARD_ENVIRONMENT_OVERRIDES>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.HARD_ENVIRONMENT_OVERRIDES.<get-HARD_ENVIRONMENT_OVERRIDES>|<get-HARD_ENVIRONMENT_OVERRIDES>(){}[0]
+    final const val HARD_FILES // com.davils.konfig.core/ConfigurationLimits.HARD_FILES|{}HARD_FILES[0]
+        final fun <get-HARD_FILES>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.HARD_FILES.<get-HARD_FILES>|<get-HARD_FILES>(){}[0]
+    final const val HARD_INCLUDES // com.davils.konfig.core/ConfigurationLimits.HARD_INCLUDES|{}HARD_INCLUDES[0]
+        final fun <get-HARD_INCLUDES>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.HARD_INCLUDES.<get-HARD_INCLUDES>|<get-HARD_INCLUDES>(){}[0]
+    final const val HARD_INCLUDE_DEPTH // com.davils.konfig.core/ConfigurationLimits.HARD_INCLUDE_DEPTH|{}HARD_INCLUDE_DEPTH[0]
+        final fun <get-HARD_INCLUDE_DEPTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.HARD_INCLUDE_DEPTH.<get-HARD_INCLUDE_DEPTH>|<get-HARD_INCLUDE_DEPTH>(){}[0]
+    final const val HARD_NODES // com.davils.konfig.core/ConfigurationLimits.HARD_NODES|{}HARD_NODES[0]
+        final fun <get-HARD_NODES>(): kotlin/Long // com.davils.konfig.core/ConfigurationLimits.HARD_NODES.<get-HARD_NODES>|<get-HARD_NODES>(){}[0]
+    final const val HARD_SCHEMA_STEPS // com.davils.konfig.core/ConfigurationLimits.HARD_SCHEMA_STEPS|{}HARD_SCHEMA_STEPS[0]
+        final fun <get-HARD_SCHEMA_STEPS>(): kotlin/Long // com.davils.konfig.core/ConfigurationLimits.HARD_SCHEMA_STEPS.<get-HARD_SCHEMA_STEPS>|<get-HARD_SCHEMA_STEPS>(){}[0]
+    final const val HARD_TEXT_LENGTH // com.davils.konfig.core/ConfigurationLimits.HARD_TEXT_LENGTH|{}HARD_TEXT_LENGTH[0]
+        final fun <get-HARD_TEXT_LENGTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.HARD_TEXT_LENGTH.<get-HARD_TEXT_LENGTH>|<get-HARD_TEXT_LENGTH>(){}[0]
+    final const val MAX_DEPTH // com.davils.konfig.core/ConfigurationLimits.MAX_DEPTH|{}MAX_DEPTH[0]
+        final fun <get-MAX_DEPTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_DEPTH.<get-MAX_DEPTH>|<get-MAX_DEPTH>(){}[0]
+    final const val MAX_DIAGNOSTICS // com.davils.konfig.core/ConfigurationLimits.MAX_DIAGNOSTICS|{}MAX_DIAGNOSTICS[0]
+        final fun <get-MAX_DIAGNOSTICS>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_DIAGNOSTICS.<get-MAX_DIAGNOSTICS>|<get-MAX_DIAGNOSTICS>(){}[0]
+    final const val MAX_ENVIRONMENT_OVERRIDES // com.davils.konfig.core/ConfigurationLimits.MAX_ENVIRONMENT_OVERRIDES|{}MAX_ENVIRONMENT_OVERRIDES[0]
+        final fun <get-MAX_ENVIRONMENT_OVERRIDES>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_ENVIRONMENT_OVERRIDES.<get-MAX_ENVIRONMENT_OVERRIDES>|<get-MAX_ENVIRONMENT_OVERRIDES>(){}[0]
+    final const val MAX_FILES // com.davils.konfig.core/ConfigurationLimits.MAX_FILES|{}MAX_FILES[0]
+        final fun <get-MAX_FILES>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_FILES.<get-MAX_FILES>|<get-MAX_FILES>(){}[0]
+    final const val MAX_ID_LENGTH // com.davils.konfig.core/ConfigurationLimits.MAX_ID_LENGTH|{}MAX_ID_LENGTH[0]
+        final fun <get-MAX_ID_LENGTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_ID_LENGTH.<get-MAX_ID_LENGTH>|<get-MAX_ID_LENGTH>(){}[0]
+    final const val MAX_INCLUDES // com.davils.konfig.core/ConfigurationLimits.MAX_INCLUDES|{}MAX_INCLUDES[0]
+        final fun <get-MAX_INCLUDES>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_INCLUDES.<get-MAX_INCLUDES>|<get-MAX_INCLUDES>(){}[0]
+    final const val MAX_INCLUDE_DEPTH // com.davils.konfig.core/ConfigurationLimits.MAX_INCLUDE_DEPTH|{}MAX_INCLUDE_DEPTH[0]
+        final fun <get-MAX_INCLUDE_DEPTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_INCLUDE_DEPTH.<get-MAX_INCLUDE_DEPTH>|<get-MAX_INCLUDE_DEPTH>(){}[0]
+    final const val MAX_LAYERS // com.davils.konfig.core/ConfigurationLimits.MAX_LAYERS|{}MAX_LAYERS[0]
+        final fun <get-MAX_LAYERS>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_LAYERS.<get-MAX_LAYERS>|<get-MAX_LAYERS>(){}[0]
+    final const val MAX_MIGRATION_STEPS // com.davils.konfig.core/ConfigurationLimits.MAX_MIGRATION_STEPS|{}MAX_MIGRATION_STEPS[0]
+        final fun <get-MAX_MIGRATION_STEPS>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_MIGRATION_STEPS.<get-MAX_MIGRATION_STEPS>|<get-MAX_MIGRATION_STEPS>(){}[0]
+    final const val MAX_NAME_LENGTH // com.davils.konfig.core/ConfigurationLimits.MAX_NAME_LENGTH|{}MAX_NAME_LENGTH[0]
+        final fun <get-MAX_NAME_LENGTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_NAME_LENGTH.<get-MAX_NAME_LENGTH>|<get-MAX_NAME_LENGTH>(){}[0]
+    final const val MAX_NODES // com.davils.konfig.core/ConfigurationLimits.MAX_NODES|{}MAX_NODES[0]
+        final fun <get-MAX_NODES>(): kotlin/Long // com.davils.konfig.core/ConfigurationLimits.MAX_NODES.<get-MAX_NODES>|<get-MAX_NODES>(){}[0]
+    final const val MAX_OVERRIDES // com.davils.konfig.core/ConfigurationLimits.MAX_OVERRIDES|{}MAX_OVERRIDES[0]
+        final fun <get-MAX_OVERRIDES>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_OVERRIDES.<get-MAX_OVERRIDES>|<get-MAX_OVERRIDES>(){}[0]
+    final const val MAX_OVERRIDE_INDEX // com.davils.konfig.core/ConfigurationLimits.MAX_OVERRIDE_INDEX|{}MAX_OVERRIDE_INDEX[0]
+        final fun <get-MAX_OVERRIDE_INDEX>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_OVERRIDE_INDEX.<get-MAX_OVERRIDE_INDEX>|<get-MAX_OVERRIDE_INDEX>(){}[0]
+    final const val MAX_POINTER_LENGTH // com.davils.konfig.core/ConfigurationLimits.MAX_POINTER_LENGTH|{}MAX_POINTER_LENGTH[0]
+        final fun <get-MAX_POINTER_LENGTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_POINTER_LENGTH.<get-MAX_POINTER_LENGTH>|<get-MAX_POINTER_LENGTH>(){}[0]
+    final const val MAX_PREFIX_LENGTH // com.davils.konfig.core/ConfigurationLimits.MAX_PREFIX_LENGTH|{}MAX_PREFIX_LENGTH[0]
+        final fun <get-MAX_PREFIX_LENGTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_PREFIX_LENGTH.<get-MAX_PREFIX_LENGTH>|<get-MAX_PREFIX_LENGTH>(){}[0]
+    final const val MAX_REFERENCE_LENGTH // com.davils.konfig.core/ConfigurationLimits.MAX_REFERENCE_LENGTH|{}MAX_REFERENCE_LENGTH[0]
+        final fun <get-MAX_REFERENCE_LENGTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_REFERENCE_LENGTH.<get-MAX_REFERENCE_LENGTH>|<get-MAX_REFERENCE_LENGTH>(){}[0]
+    final const val MAX_SCHEMA_CHANGES // com.davils.konfig.core/ConfigurationLimits.MAX_SCHEMA_CHANGES|{}MAX_SCHEMA_CHANGES[0]
+        final fun <get-MAX_SCHEMA_CHANGES>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_SCHEMA_CHANGES.<get-MAX_SCHEMA_CHANGES>|<get-MAX_SCHEMA_CHANGES>(){}[0]
+    final const val MAX_SCHEMA_DEPTH // com.davils.konfig.core/ConfigurationLimits.MAX_SCHEMA_DEPTH|{}MAX_SCHEMA_DEPTH[0]
+        final fun <get-MAX_SCHEMA_DEPTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_SCHEMA_DEPTH.<get-MAX_SCHEMA_DEPTH>|<get-MAX_SCHEMA_DEPTH>(){}[0]
+    final const val MAX_SCHEMA_STEPS // com.davils.konfig.core/ConfigurationLimits.MAX_SCHEMA_STEPS|{}MAX_SCHEMA_STEPS[0]
+        final fun <get-MAX_SCHEMA_STEPS>(): kotlin/Long // com.davils.konfig.core/ConfigurationLimits.MAX_SCHEMA_STEPS.<get-MAX_SCHEMA_STEPS>|<get-MAX_SCHEMA_STEPS>(){}[0]
+    final const val MAX_SECRET_REFERENCES // com.davils.konfig.core/ConfigurationLimits.MAX_SECRET_REFERENCES|{}MAX_SECRET_REFERENCES[0]
+        final fun <get-MAX_SECRET_REFERENCES>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_SECRET_REFERENCES.<get-MAX_SECRET_REFERENCES>|<get-MAX_SECRET_REFERENCES>(){}[0]
+    final const val MAX_SECRET_RESOLVERS // com.davils.konfig.core/ConfigurationLimits.MAX_SECRET_RESOLVERS|{}MAX_SECRET_RESOLVERS[0]
+        final fun <get-MAX_SECRET_RESOLVERS>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_SECRET_RESOLVERS.<get-MAX_SECRET_RESOLVERS>|<get-MAX_SECRET_RESOLVERS>(){}[0]
+    final const val MAX_SUGGESTIONS // com.davils.konfig.core/ConfigurationLimits.MAX_SUGGESTIONS|{}MAX_SUGGESTIONS[0]
+        final fun <get-MAX_SUGGESTIONS>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_SUGGESTIONS.<get-MAX_SUGGESTIONS>|<get-MAX_SUGGESTIONS>(){}[0]
+    final const val MAX_TEXT_LENGTH // com.davils.konfig.core/ConfigurationLimits.MAX_TEXT_LENGTH|{}MAX_TEXT_LENGTH[0]
+        final fun <get-MAX_TEXT_LENGTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_TEXT_LENGTH.<get-MAX_TEXT_LENGTH>|<get-MAX_TEXT_LENGTH>(){}[0]
+    final const val MAX_VERSION // com.davils.konfig.core/ConfigurationLimits.MAX_VERSION|{}MAX_VERSION[0]
+        final fun <get-MAX_VERSION>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_VERSION.<get-MAX_VERSION>|<get-MAX_VERSION>(){}[0]
+
+    final val DEFAULT_SECRET_TIMEOUT // com.davils.konfig.core/ConfigurationLimits.DEFAULT_SECRET_TIMEOUT|{}DEFAULT_SECRET_TIMEOUT[0]
+        final fun <get-DEFAULT_SECRET_TIMEOUT>(): kotlin.time/Duration // com.davils.konfig.core/ConfigurationLimits.DEFAULT_SECRET_TIMEOUT.<get-DEFAULT_SECRET_TIMEOUT>|<get-DEFAULT_SECRET_TIMEOUT>(){}[0]
+    final val MAX_SECRET_TIMEOUT // com.davils.konfig.core/ConfigurationLimits.MAX_SECRET_TIMEOUT|{}MAX_SECRET_TIMEOUT[0]
+        final fun <get-MAX_SECRET_TIMEOUT>(): kotlin.time/Duration // com.davils.konfig.core/ConfigurationLimits.MAX_SECRET_TIMEOUT.<get-MAX_SECRET_TIMEOUT>|<get-MAX_SECRET_TIMEOUT>(){}[0]
+}
+
+final object com.davils.konfig.core/ConfigurationViolationCodes { // com.davils.konfig.core/ConfigurationViolationCodes|null[0]
+    final val ENVIRONMENT_COLLISION // com.davils.konfig.core/ConfigurationViolationCodes.ENVIRONMENT_COLLISION|{}ENVIRONMENT_COLLISION[0]
+        final fun <get-ENVIRONMENT_COLLISION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.ENVIRONMENT_COLLISION.<get-ENVIRONMENT_COLLISION>|<get-ENVIRONMENT_COLLISION>(){}[0]
+    final val INCLUDE // com.davils.konfig.core/ConfigurationViolationCodes.INCLUDE|{}INCLUDE[0]
+        final fun <get-INCLUDE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.INCLUDE.<get-INCLUDE>|<get-INCLUDE>(){}[0]
+    final val INVALID // com.davils.konfig.core/ConfigurationViolationCodes.INVALID|{}INVALID[0]
+        final fun <get-INVALID>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.INVALID.<get-INVALID>|<get-INVALID>(){}[0]
+    final val INVALID_COMMENT // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_COMMENT|{}INVALID_COMMENT[0]
+        final fun <get-INVALID_COMMENT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_COMMENT.<get-INVALID_COMMENT>|<get-INVALID_COMMENT>(){}[0]
+    final val INVALID_ID // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_ID|{}INVALID_ID[0]
+        final fun <get-INVALID_ID>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_ID.<get-INVALID_ID>|<get-INVALID_ID>(){}[0]
+    final val INVALID_LIMIT // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_LIMIT|{}INVALID_LIMIT[0]
+        final fun <get-INVALID_LIMIT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_LIMIT.<get-INVALID_LIMIT>|<get-INVALID_LIMIT>(){}[0]
+    final val INVALID_MIGRATION // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_MIGRATION|{}INVALID_MIGRATION[0]
+        final fun <get-INVALID_MIGRATION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_MIGRATION.<get-INVALID_MIGRATION>|<get-INVALID_MIGRATION>(){}[0]
+    final val INVALID_RESOLVER // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_RESOLVER|{}INVALID_RESOLVER[0]
+        final fun <get-INVALID_RESOLVER>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_RESOLVER.<get-INVALID_RESOLVER>|<get-INVALID_RESOLVER>(){}[0]
+    final val INVALID_ROOT // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_ROOT|{}INVALID_ROOT[0]
+        final fun <get-INVALID_ROOT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_ROOT.<get-INVALID_ROOT>|<get-INVALID_ROOT>(){}[0]
+    final val INVALID_SCHEMA // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_SCHEMA|{}INVALID_SCHEMA[0]
+        final fun <get-INVALID_SCHEMA>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_SCHEMA.<get-INVALID_SCHEMA>|<get-INVALID_SCHEMA>(){}[0]
+    final val INVALID_VERSION // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_VERSION|{}INVALID_VERSION[0]
+        final fun <get-INVALID_VERSION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.INVALID_VERSION.<get-INVALID_VERSION>|<get-INVALID_VERSION>(){}[0]
+    final val IRREVERSIBLE // com.davils.konfig.core/ConfigurationViolationCodes.IRREVERSIBLE|{}IRREVERSIBLE[0]
+        final fun <get-IRREVERSIBLE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.IRREVERSIBLE.<get-IRREVERSIBLE>|<get-IRREVERSIBLE>(){}[0]
+    final val MIGRATION_CROSSES_FRAGMENT // com.davils.konfig.core/ConfigurationViolationCodes.MIGRATION_CROSSES_FRAGMENT|{}MIGRATION_CROSSES_FRAGMENT[0]
+        final fun <get-MIGRATION_CROSSES_FRAGMENT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.MIGRATION_CROSSES_FRAGMENT.<get-MIGRATION_CROSSES_FRAGMENT>|<get-MIGRATION_CROSSES_FRAGMENT>(){}[0]
+    final val MIGRATION_FAILED // com.davils.konfig.core/ConfigurationViolationCodes.MIGRATION_FAILED|{}MIGRATION_FAILED[0]
+        final fun <get-MIGRATION_FAILED>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.MIGRATION_FAILED.<get-MIGRATION_FAILED>|<get-MIGRATION_FAILED>(){}[0]
+    final val MISSING // com.davils.konfig.core/ConfigurationViolationCodes.MISSING|{}MISSING[0]
+        final fun <get-MISSING>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.MISSING.<get-MISSING>|<get-MISSING>(){}[0]
+    final val NOT_A_MAPPING // com.davils.konfig.core/ConfigurationViolationCodes.NOT_A_MAPPING|{}NOT_A_MAPPING[0]
+        final fun <get-NOT_A_MAPPING>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.NOT_A_MAPPING.<get-NOT_A_MAPPING>|<get-NOT_A_MAPPING>(){}[0]
+    final val NO_TARGET // com.davils.konfig.core/ConfigurationViolationCodes.NO_TARGET|{}NO_TARGET[0]
+        final fun <get-NO_TARGET>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.NO_TARGET.<get-NO_TARGET>|<get-NO_TARGET>(){}[0]
+    final val PLAINTEXT_SECRET // com.davils.konfig.core/ConfigurationViolationCodes.PLAINTEXT_SECRET|{}PLAINTEXT_SECRET[0]
+        final fun <get-PLAINTEXT_SECRET>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.PLAINTEXT_SECRET.<get-PLAINTEXT_SECRET>|<get-PLAINTEXT_SECRET>(){}[0]
+    final val SYNTAX // com.davils.konfig.core/ConfigurationViolationCodes.SYNTAX|{}SYNTAX[0]
+        final fun <get-SYNTAX>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.SYNTAX.<get-SYNTAX>|<get-SYNTAX>(){}[0]
+    final val TOO_LARGE // com.davils.konfig.core/ConfigurationViolationCodes.TOO_LARGE|{}TOO_LARGE[0]
+        final fun <get-TOO_LARGE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.TOO_LARGE.<get-TOO_LARGE>|<get-TOO_LARGE>(){}[0]
+    final val TOO_MANY // com.davils.konfig.core/ConfigurationViolationCodes.TOO_MANY|{}TOO_MANY[0]
+        final fun <get-TOO_MANY>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.TOO_MANY.<get-TOO_MANY>|<get-TOO_MANY>(){}[0]
+    final val TYPE // com.davils.konfig.core/ConfigurationViolationCodes.TYPE|{}TYPE[0]
+        final fun <get-TYPE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
+    final val UNDECIDED // com.davils.konfig.core/ConfigurationViolationCodes.UNDECIDED|{}UNDECIDED[0]
+        final fun <get-UNDECIDED>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.UNDECIDED.<get-UNDECIDED>|<get-UNDECIDED>(){}[0]
+    final val UNKNOWN // com.davils.konfig.core/ConfigurationViolationCodes.UNKNOWN|{}UNKNOWN[0]
+        final fun <get-UNKNOWN>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.UNKNOWN.<get-UNKNOWN>|<get-UNKNOWN>(){}[0]
+    final val UNREACHABLE // com.davils.konfig.core/ConfigurationViolationCodes.UNREACHABLE|{}UNREACHABLE[0]
+        final fun <get-UNREACHABLE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.UNREACHABLE.<get-UNREACHABLE>|<get-UNREACHABLE>(){}[0]
+    final val UNRESOLVED_REFERENCE // com.davils.konfig.core/ConfigurationViolationCodes.UNRESOLVED_REFERENCE|{}UNRESOLVED_REFERENCE[0]
+        final fun <get-UNRESOLVED_REFERENCE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.UNRESOLVED_REFERENCE.<get-UNRESOLVED_REFERENCE>|<get-UNRESOLVED_REFERENCE>(){}[0]
+    final val UNTRUSTED_REFERENCE // com.davils.konfig.core/ConfigurationViolationCodes.UNTRUSTED_REFERENCE|{}UNTRUSTED_REFERENCE[0]
+        final fun <get-UNTRUSTED_REFERENCE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.UNTRUSTED_REFERENCE.<get-UNTRUSTED_REFERENCE>|<get-UNTRUSTED_REFERENCE>(){}[0]
+    final val UNWRITABLE // com.davils.konfig.core/ConfigurationViolationCodes.UNWRITABLE|{}UNWRITABLE[0]
+        final fun <get-UNWRITABLE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.UNWRITABLE.<get-UNWRITABLE>|<get-UNWRITABLE>(){}[0]
+    final val VERSION // com.davils.konfig.core/ConfigurationViolationCodes.VERSION|{}VERSION[0]
+        final fun <get-VERSION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.VERSION.<get-VERSION>|<get-VERSION>(){}[0]
+}
+
+final const val com.davils.konfig.core.secret/ENVIRONMENT_SCHEME // com.davils.konfig.core.secret/ENVIRONMENT_SCHEME|{}ENVIRONMENT_SCHEME[0]
+    final fun <get-ENVIRONMENT_SCHEME>(): kotlin/String // com.davils.konfig.core.secret/ENVIRONMENT_SCHEME.<get-ENVIRONMENT_SCHEME>|<get-ENVIRONMENT_SCHEME>(){}[0]
+
+final fun <#A: com.davils.kore.core.validation/Validatable> (com.davils.konfig.core/ConfigDefinitionBuilder<#A>).com.davils.konfig.core/validated() // com.davils.konfig.core/validated|validated@com.davils.konfig.core.ConfigDefinitionBuilder<0:0>(){0§<com.davils.kore.core.validation.Validatable>}[0]
+final fun <#A: kotlin/Any?> (com.davils.konfig.core/ConfigDefinition<#A>).com.davils.konfig.core.plan/planner(kotlin/Boolean = ...): com.davils.konfig.core.plan/ConfigPlanner<#A> // com.davils.konfig.core.plan/planner|planner@com.davils.konfig.core.ConfigDefinition<0:0>(kotlin.Boolean){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (com.davils.konfig.core/ConfigDefinition<#A>).com.davils.konfig.core.resolve/resolver(kotlin/Function1<com.davils.konfig.core.resolve/ResolverBuilder<#A>, kotlin/Unit> = ...): com.davils.konfig.core.resolve/ConfigResolver<#A> // com.davils.konfig.core.resolve/resolver|resolver@com.davils.konfig.core.ConfigDefinition<0:0>(kotlin.Function1<com.davils.konfig.core.resolve.ResolverBuilder<0:0>,kotlin.Unit>){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (com.davils.konfig.core/ConfigDefinition<#A>).com.davils.konfig.core.restart/restartHolding(#A): com.davils.konfig.core.restart/RestartHolding<#A> // com.davils.konfig.core.restart/restartHolding|restartHolding@com.davils.konfig.core.ConfigDefinition<0:0>(0:0){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> com.davils.konfig.core/configuration(kotlin/String, kotlinx.serialization/KSerializer<#A>, kotlin/Function1<com.davils.konfig.core/ConfigDefinitionBuilder<#A>, kotlin/Unit> = ...): com.davils.konfig.core/ConfigDefinition<#A> // com.davils.konfig.core/configuration|configuration(kotlin.String;kotlinx.serialization.KSerializer<0:0>;kotlin.Function1<com.davils.konfig.core.ConfigDefinitionBuilder<0:0>,kotlin.Unit>){0§<kotlin.Any?>}[0]
+final fun com.davils.konfig.core.secret/environmentSecrets(com.davils.knot.environment/Environment = ...): com.davils.konfig.core.secret/SecretResolver // com.davils.konfig.core.secret/environmentSecrets|environmentSecrets(com.davils.knot.environment.Environment){}[0]
+final inline fun <#A: reified kotlin/Any?> com.davils.konfig.core/configuration(kotlin/String, noinline kotlin/Function1<com.davils.konfig.core/ConfigDefinitionBuilder<#A>, kotlin/Unit> = ...): com.davils.konfig.core/ConfigDefinition<#A> // com.davils.konfig.core/configuration|configuration(kotlin.String;kotlin.Function1<com.davils.konfig.core.ConfigDefinitionBuilder<0:0>,kotlin.Unit>){0§<kotlin.Any?>}[0]

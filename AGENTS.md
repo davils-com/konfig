@@ -32,8 +32,9 @@ key-value storage.
 The root package of a module is `com.davils.konfig.<module without konfig->`, such as `com.davils.konfig.store`. Its
 Java module has the same name. Every library module declares it in `src/jvmMain/java/module-info.java` and exports only
 packages with public API, never an `internal` package. `konfig-testing` has no `module-info.java`, because
-`kore-testing` is an automatic module. `katalog-local` is an automatic module as well, so `konfig-store` requires it
-under `@SuppressWarnings("requires-automatic")` until it declares a module of its own.
+`kore-testing` is an automatic module. `katalog-local` declares the module `com.davils.katalog.local` since Katalog
+1.1.0 and brings its native libraries to the runtime by itself, so `konfig-store` names neither a platform artifact nor
+a suppression.
 
 Konfig uses Kore, Knot, Katalog and kaml wherever they have the building block: `ValidatingBuilder` and `@DavilsDsl`,
 validation and violation codes, `Limits`, `SafeText`, `immutableList()`, `contained` and `attempted` and `guard` of

@@ -5,7 +5,7 @@ kore = "2.5.2"
 konfetti = "1.1.3"
 kollect = "1.1.2"
 knot = "2.0.0"
-katalog = "1.0.0"
+katalog = "1.1.0"
 kaml = "1.1.1"
 coroutines = "1.11.0"
 serialization = "1.13.0"
@@ -36,10 +36,6 @@ knot-shutdown = { module = "com.davils:knot-shutdown", version.ref = "knot" }
 katalog-core = { module = "com.davils:katalog-core", version.ref = "katalog" }
 katalog-web = { module = "com.davils:katalog-web", version.ref = "katalog" }
 katalog-local = { module = "com.davils:katalog-local", version.ref = "katalog" }
-katalog-local-macos-aarch64 = { module = "com.davils:katalog-local-macos-aarch64", version.ref = "katalog" }
-katalog-local-macos-x64 = { module = "com.davils:katalog-local-macos-x86_64", version.ref = "katalog" }
-katalog-local-windows-x64 = { module = "com.davils:katalog-local-windows-x86_64", version.ref = "katalog" }
-katalog-local-windows-aarch64 = { module = "com.davils:katalog-local-windows-aarch64", version.ref = "katalog" }
 
 # kaml
 kaml-core = { module = "com.davils:kaml-core", version.ref = "kaml" }

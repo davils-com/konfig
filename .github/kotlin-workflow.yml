@@ -1,0 +1,140 @@
+#
+# Copyright 2026 Davils
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+# What the pipeline of Konfig does. Every key overrides a default of
+# actions/plan/defaults.yml in davils-com/kotlin-workflow; a key that is not there stops the run.
+version: 1
+gradle:
+  args: ["--stacktrace"]
+
+check:
+  tasks: [check]
+  reproducible:
+    clean-tasks:
+      - ":konfig-core:clean"
+      - ":konfig-store:clean"
+      - ":konfig-catalog:clean"
+      - ":konfig-testing:clean"
+    tasks:
+      - ":konfig-core:jvmJar"
+      - ":konfig-store:jvmJar"
+      - ":konfig-catalog:jvmJar"
+      - ":konfig-testing:jvmJar"
+    artifacts:
+      - "konfig-core/build/libs/*.jar"
+      - "konfig-store/build/libs/*.jar"
+      - "konfig-catalog/build/libs/*.jar"
+      - "konfig-testing/build/libs/*.jar"
+
+policy:
+  # Line breaks, file locks and the default charset differ on Windows, so develop, main and a tag run there too.
+  push-develop:
+    stages: [check, snapshot]
+    os: [ubuntu-latest, windows-latest]
+    overrides:
+      check:
+        reproducible: { enabled: true }
+  push-main:
+    os: [ubuntu-latest, windows-latest]
+    overrides:
+      check:
+        reproducible: { enabled: true }
+  tag:
+    os: [ubuntu-latest, windows-latest]
+
+security:
+  gradle:
+    tasks: ["kreateAssurance"]
+  dependency-submission:
+    enabled: false
+
+publish:
+  build-tasks: [assemble]
+  tasks:
+    - ":konfig-core:publishAllPublicationsToDavilsRepository"
+    - ":konfig-store:publishAllPublicationsToDavilsRepository"
+    - ":konfig-catalog:publishAllPublicationsToDavilsRepository"
+    - ":konfig-testing:publishAllPublicationsToDavilsRepository"
+    - ":konfig-bom:publishAllPublicationsToDavilsRepository"
+
+snapshot:
+  # Konfig's own build makes every build without a release tag a snapshot.
+  kreate-snapshot: false
+
+release:
+  publications:
+    discovery: explicit
+    # In upload order: the publication of every target before the multiplatform publication that names them.
+    list:
+      - path: com/davils/konfig-core-jvm
+        artifact: konfig-core-jvm
+        task: ":konfig-core:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/konfig-core-wasm-js
+        artifact: konfig-core-wasm-js
+        task: ":konfig-core:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/konfig-core
+        artifact: konfig-core
+        task: ":konfig-core:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/konfig-store-jvm
+        artifact: konfig-store-jvm
+        task: ":konfig-store:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/konfig-store-wasm-js
+        artifact: konfig-store-wasm-js
+        task: ":konfig-store:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/konfig-store
+        artifact: konfig-store
+        task: ":konfig-store:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/konfig-catalog-jvm
+        artifact: konfig-catalog-jvm
+        task: ":konfig-catalog:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/konfig-catalog-wasm-js
+        artifact: konfig-catalog-wasm-js
+        task: ":konfig-catalog:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/konfig-catalog
+        artifact: konfig-catalog
+        task: ":konfig-catalog:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/konfig-testing-jvm
+        artifact: konfig-testing-jvm
+        task: ":konfig-testing:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/konfig-testing-wasm-js
+        artifact: konfig-testing-wasm-js
+        task: ":konfig-testing:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/konfig-testing
+        artifact: konfig-testing
+        task: ":konfig-testing:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/konfig-bom
+        artifact: konfig-bom
+        task: ":konfig-bom:publishMavenPublicationToDavilsRepository"
+  attest:
+    subjects:
+      - "konfig-core/build/libs/*.jar"
+      - "konfig-core/build/libs/*.klib"
+      - "konfig-store/build/libs/*.jar"
+      - "konfig-store/build/libs/*.klib"
+      - "konfig-catalog/build/libs/*.jar"
+      - "konfig-catalog/build/libs/*.klib"
+      - "konfig-testing/build/libs/*.jar"
+      - "konfig-testing/build/libs/*.klib"
+  github-release:
+    enabled: false
+
+# How a pull request of Dependabot repairs itself, see CONTRIBUTING.md, "Changing a Dependency".
+dependencies:
+  lock:
+    invocations:
+      - ["kreateResolveAndLockAll", "--write-locks", "--no-configuration-cache"]
+  verification:
+    tasks: [check]

@@ -1,0 +1,225 @@
+public final class com/davils/konfig/catalog/CatalogBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun entry (Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V
+	public static synthetic fun entry$default (Lcom/davils/konfig/catalog/CatalogBuilder;Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;ILjava/lang/Object;)V
+	public final fun retire (Ljava/lang/String;)V
+}
+
+public abstract interface class com/davils/konfig/catalog/CatalogDecision {
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun getLocked ()Ljava/lang/Integer;
+	public abstract fun getVersion ()I
+}
+
+public final class com/davils/konfig/catalog/CatalogDecision$Accepted : com/davils/konfig/catalog/CatalogDecision {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChanges ()Ljava/util/List;
+	public fun getId ()Ljava/lang/String;
+	public fun getLocked ()Ljava/lang/Integer;
+	public fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/catalog/CatalogDecision$Refused : com/davils/konfig/catalog/CatalogDecision {
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
+	public fun getLocked ()Ljava/lang/Integer;
+	public final fun getReasons ()Ljava/util/List;
+	public final fun getRefusals ()Ljava/util/List;
+	public fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/catalog/CatalogEntry {
+	public final fun getDefaults ()Ljava/lang/Object;
+	public final fun getDefinition ()Lcom/davils/konfig/core/ConfigDefinition;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLocation ()Ljava/lang/String;
+	public final fun getOwner ()Ljava/lang/String;
+	public final fun getVersion ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/catalog/CatalogExport {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getFiles ()Ljava/util/List;
+	public final fun getPaths ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/catalog/CatalogFile {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/catalog/CatalogFilesKt {
+	public static final fun catalogTarget (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;)Lcom/davils/konfig/catalog/CatalogTarget;
+	public static final fun previousCatalog (Lcom/davils/katalog/core/FileSystem;Lcom/davils/konfig/catalog/ConfigCatalog;Lcom/davils/katalog/core/path/Path;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/catalog/CatalogLimits {
+	public static final field INSTANCE Lcom/davils/konfig/catalog/CatalogLimits;
+	public static final field MAX_APPLICATION_LENGTH I
+	public static final field MAX_DOCUMENTED_LENGTH I
+	public static final field MAX_ENTRIES I
+	public static final field MAX_LOCATION_LENGTH I
+	public static final field MAX_LOCK_LINES I
+	public static final field MAX_LOCK_LINE_LENGTH I
+	public static final field MAX_LOCK_PROBLEMS I
+	public static final field MAX_LOCK_SIZE I
+	public static final field MAX_OWNER_LENGTH I
+	public static final field MAX_PREVIOUS_SCHEMAS I
+	public static final field MAX_RETIRED I
+	public static final field MAX_SCHEMA_SIZE I
+}
+
+public final class com/davils/konfig/catalog/CatalogPaths {
+	public static final field INDEX Ljava/lang/String;
+	public static final field INSTANCE Lcom/davils/konfig/catalog/CatalogPaths;
+	public static final field LOCK Ljava/lang/String;
+	public final fun defaultsOf (Ljava/lang/String;I)Ljava/lang/String;
+	public final fun directoryOf (Ljava/lang/String;I)Ljava/lang/String;
+	public final fun documentationOf (Ljava/lang/String;I)Ljava/lang/String;
+	public final fun schemaOf (Ljava/lang/String;I)Ljava/lang/String;
+}
+
+public final class com/davils/konfig/catalog/CatalogPrevious {
+	public static final field Companion Lcom/davils/konfig/catalog/CatalogPrevious$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLock ()Ljava/lang/String;
+	public final fun getSchemas ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/catalog/CatalogPrevious$Companion {
+	public final fun getNONE ()Lcom/davils/konfig/catalog/CatalogPrevious;
+}
+
+public final class com/davils/konfig/catalog/CatalogRefusal {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChanges ()Ljava/util/List;
+	public final fun getLocked ()I
+	public final fun getReason ()Lcom/davils/konfig/catalog/RefusalReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/catalog/CatalogTarget {
+	public abstract fun write (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/catalog/CatalogViolationCodes {
+	public static final field INSTANCE Lcom/davils/konfig/catalog/CatalogViolationCodes;
+	public final fun getBREAKING_CHANGE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getDEFAULTS_UNWRITABLE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getDUPLICATE_ENTRY-J_S2PC0 ()Ljava/lang/String;
+	public final fun getENTRY_REMOVED-J_S2PC0 ()Ljava/lang/String;
+	public final fun getFROZEN_VERSION_CHANGED-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_APPLICATION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_LOCATION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_OWNER-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_RETIRED-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLOCK_DUPLICATE_VERSION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLOCK_INVALID_HASH-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLOCK_INVALID_ID-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLOCK_INVALID_VERSION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLOCK_LINE_TOO_LONG-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLOCK_MALFORMED_LINE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLOCK_TOO_LARGE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLOCK_TOO_MANY_LINES-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLOCK_TOO_MANY_PROBLEMS-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLOCK_UNKNOWN_FORMAT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getMISSING_MIGRATION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getPREVIOUS_SCHEMA_CHANGED-J_S2PC0 ()Ljava/lang/String;
+	public final fun getPREVIOUS_SCHEMA_UNREADABLE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getREQUIRES_MIGRATION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getRETIRED_ENTRY-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTOO_MANY_ENTRIES-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTOO_MANY_RETIRED-J_S2PC0 ()Ljava/lang/String;
+	public final fun getVERSION_LOWERED-J_S2PC0 ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/konfig/catalog/CatalogWriting {
+}
+
+public final class com/davils/konfig/catalog/CatalogWriting$Failed : com/davils/konfig/catalog/CatalogWriting {
+	public final fun getCause ()Ljava/lang/Throwable;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getWritten ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/catalog/CatalogWriting$Refused : com/davils/konfig/catalog/CatalogWriting {
+	public static final field INSTANCE Lcom/davils/konfig/catalog/CatalogWriting$Refused;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/catalog/CatalogWriting$Written : com/davils/konfig/catalog/CatalogWriting {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPaths ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/catalog/CatalogsKt {
+	public static final fun catalog (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/davils/konfig/catalog/ConfigCatalog;
+}
+
+public final class com/davils/konfig/catalog/ConfigCatalog : com/davils/kore/core/validation/Validatable {
+	public final fun getApplication ()Ljava/lang/String;
+	public final fun getEntries ()Ljava/util/List;
+	public final fun getRetired ()Ljava/util/List;
+	public final fun plan (Lcom/davils/konfig/catalog/CatalogPrevious;)Lcom/davils/konfig/catalog/ExportPlan;
+	public static synthetic fun plan$default (Lcom/davils/konfig/catalog/ConfigCatalog;Lcom/davils/konfig/catalog/CatalogPrevious;ILjava/lang/Object;)Lcom/davils/konfig/catalog/ExportPlan;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/konfig/catalog/ExportPlan {
+	public final fun getApplication ()Ljava/lang/String;
+	public final fun getDecisions ()Ljava/util/List;
+	public final fun getExport ()Lcom/davils/konfig/catalog/CatalogExport;
+	public final fun getProblems ()Ljava/util/List;
+	public final fun getRefused ()Ljava/util/List;
+	public final fun isAccepted ()Z
+	public fun toString ()Ljava/lang/String;
+	public final fun write (Lcom/davils/konfig/catalog/CatalogTarget;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/konfig/catalog/LockProblem {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode-J_S2PC0 ()Ljava/lang/String;
+	public final fun getLine ()I
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/catalog/RefusalReason : java/lang/Enum {
+	public static final field BreakingChange Lcom/davils/konfig/catalog/RefusalReason;
+	public static final field DefaultsUnwritable Lcom/davils/konfig/catalog/RefusalReason;
+	public static final field EntryRemoved Lcom/davils/konfig/catalog/RefusalReason;
+	public static final field FrozenVersionChanged Lcom/davils/konfig/catalog/RefusalReason;
+	public static final field MissingMigration Lcom/davils/konfig/catalog/RefusalReason;
+	public static final field PreviousSchemaChanged Lcom/davils/konfig/catalog/RefusalReason;
+	public static final field PreviousSchemaUnreadable Lcom/davils/konfig/catalog/RefusalReason;
+	public static final field RequiresMigration Lcom/davils/konfig/catalog/RefusalReason;
+	public static final field VersionLowered Lcom/davils/konfig/catalog/RefusalReason;
+	public final fun getCode-J_S2PC0 ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getMessage ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/catalog/RefusalReason;
+	public static fun values ()[Lcom/davils/konfig/catalog/RefusalReason;
+}
+

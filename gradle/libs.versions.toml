@@ -1,0 +1,62 @@
+[versions]
+kotlin = "2.4.21"
+kreate = "5.6.3"
+kore = "2.5.2"
+konfetti = "1.1.3"
+kollect = "1.1.2"
+knot = "2.0.0"
+katalog = "1.0.0"
+kaml = "1.1.1"
+coroutines = "1.11.0"
+serialization = "1.13.0"
+
+# classpath patches to fix vulnerabilities, read by konfig.tool-classpaths through findVersion
+#noinspection UnusedVersionCatalogEntry
+tooling-jackson = "2.23.0"
+#noinspection UnusedVersionCatalogEntry
+tooling-bouncycastle = "1.87"
+
+[libraries]
+# kore
+kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
+kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
+
+# konfetti
+konfetti-core = { module = "com.davils:konfetti-core", version.ref = "konfetti" }
+konfetti-testing = { module = "com.davils:konfetti-testing", version.ref = "konfetti" }
+
+# kollect
+kollect-core = { module = "com.davils:kollect-core", version.ref = "kollect" }
+
+# knot
+knot-environment = { module = "com.davils:knot-environment", version.ref = "knot" }
+knot-shutdown = { module = "com.davils:knot-shutdown", version.ref = "knot" }
+
+# katalog
+katalog-core = { module = "com.davils:katalog-core", version.ref = "katalog" }
+katalog-web = { module = "com.davils:katalog-web", version.ref = "katalog" }
+
+# kaml
+kaml-core = { module = "com.davils:kaml-core", version.ref = "kaml" }
+kaml-serialization = { module = "com.davils:kaml-serialization", version.ref = "kaml" }
+kaml-document = { module = "com.davils:kaml-document", version.ref = "kaml" }
+kaml-schema = { module = "com.davils:kaml-schema", version.ref = "kaml" }
+
+# coroutines
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+
+# serialization
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialization" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+
+# actual plugins, but needed as dependencies in build-logic
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-serialization-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
+kreate-gradle-plugin = { module = "com.davils.kreate:com.davils.kreate.gradle.plugin", version.ref = "kreate" }
+
+[bundles]
+build-logic = [
+    "kotlin-gradle-plugin",
+    "kotlin-serialization-gradle-plugin",
+    "kreate-gradle-plugin"
+]

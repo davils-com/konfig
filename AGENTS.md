@@ -251,8 +251,8 @@ declares. Konfig is built so that a mistake of a caller fails closed.
 
 Konfig opts into these `@DavilsInternal` declarations of Kore; Kore changes them only in a major version:
 `SafeText.text`, `SafeText.quoted`, `SafeText.isSafe`, `SafeText.REDACTED`, `immutableList`, `immutableSet`,
-`immutableMap`, `guard`, `OrderedMap` and `OrderedSet`. A new use is added here and to the table of Kore's
-`AGENTS.md`.
+`immutableMap`, `guard`, `OrderedMap`, `OrderedSet` and `DavilsPlatformBinding`. A new use is added here and to the
+table of Kore's `AGENTS.md`.
 
 ## Public API
 

@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.0 - 2026-12-04
+
+### Added
+
+- `konfig-core`: values a control plane pushes. `ConfigLayers.json(definition, element, origin)` reads a JSON merge
+  patch of RFC 7396 as one layer of the new role `LayerRole.Remote`, which a resolution applies after the texts and
+  before the environment and overrides: members replace or merge into the values beneath, a `null` member removes
+  one, and a list is replaced as a whole. The patch is held to the new `ConfigurationLimits.MAX_REMOTE_DEPTH` (16
+  levels), `MAX_REMOTE_KEYS` (1024 members and items) and `MAX_REMOTE_BYTES` (64 KiB of keys and values in UTF-8)
+  before any other work; a patch past a limit, one that is no object and one with a value YAML cannot represent is
+  refused as a whole with one diagnostic, never truncated. With the static configuration as the `defaults` of
+  `ConfigResolver`, `resolve(layers)` gives the dynamic value, and a rejected resolution leaves the caller its last
+  good one.
+- `konfig-core`: `ConfigOrigin.Remote(source, revision)` names the source and revision of a pushed patch, so that
+  `ConfigOrigins.originOf` of a resolution, and what an application explains from it, show which values a control
+  plane set.
+- `konfig-core`: secrets are never dynamic. A resolution rejects a remote layer that sets a secret, in plain text or as
+  a reference, with the new violation code `konfig.remote-secret` (`ConfigurationViolationCodes.REMOTE_SECRET`), and
+  `ConfigDefinition.containsSecrets()` tells whether a model may hold a secret at all, counting a contextual or open
+  polymorphic property as one, so that an application can refuse such a model for dynamic values.
+
+### Changed
+
+- `konfig-core` declares `kotlinx-serialization-json`, which it reached through `kaml-serialization` before, as an
+  API dependency and requires `kotlinx.serialization.json` transitively in its Java module.
+
 ## 1.0.1 - 2026-12-02
 
 ### Changed

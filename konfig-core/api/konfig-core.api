@@ -64,6 +64,9 @@ public final class com/davils/konfig/core/ConfigurationLimits {
 	public static final field MAX_POINTER_LENGTH I
 	public static final field MAX_PREFIX_LENGTH I
 	public static final field MAX_REFERENCE_LENGTH I
+	public static final field MAX_REMOTE_BYTES I
+	public static final field MAX_REMOTE_DEPTH I
+	public static final field MAX_REMOTE_KEYS I
 	public static final field MAX_SCHEMA_CHANGES I
 	public static final field MAX_SCHEMA_DEPTH I
 	public static final field MAX_SCHEMA_STEPS J
@@ -96,6 +99,7 @@ public final class com/davils/konfig/core/ConfigurationViolationCodes {
 	public final fun getNOT_A_MAPPING-J_S2PC0 ()Ljava/lang/String;
 	public final fun getNO_TARGET-J_S2PC0 ()Ljava/lang/String;
 	public final fun getPLAINTEXT_SECRET-J_S2PC0 ()Ljava/lang/String;
+	public final fun getREMOTE_SECRET-J_S2PC0 ()Ljava/lang/String;
 	public final fun getSYNTAX-J_S2PC0 ()Ljava/lang/String;
 	public final fun getTOO_LARGE-J_S2PC0 ()Ljava/lang/String;
 	public final fun getTOO_MANY-J_S2PC0 ()Ljava/lang/String;
@@ -336,6 +340,7 @@ public final class com/davils/konfig/core/layer/ConfigLayers {
 	public static final field INSTANCE Lcom/davils/konfig/core/layer/ConfigLayers;
 	public final fun environment (Lcom/davils/konfig/core/ConfigDefinition;Ljava/lang/String;Lcom/davils/knot/environment/Environment;)Lcom/davils/konfig/core/layer/LayerReading;
 	public final fun isValidPrefix (Ljava/lang/String;)Z
+	public final fun json (Lcom/davils/konfig/core/ConfigDefinition;Lkotlinx/serialization/json/JsonElement;Lcom/davils/konfig/core/origin/ConfigOrigin$Remote;)Lcom/davils/konfig/core/layer/LayerReading;
 	public final fun overrides (Lcom/davils/konfig/core/ConfigDefinition;Ljava/util/Map;)Lcom/davils/konfig/core/layer/LayerReading;
 	public final fun variableOf (Ljava/lang/String;Lcom/davils/kaml/document/pointer/JsonPointer;)Ljava/lang/String;
 }
@@ -361,6 +366,7 @@ public final class com/davils/konfig/core/layer/LayerRole : java/lang/Enum {
 	public static final field Include Lcom/davils/konfig/core/layer/LayerRole;
 	public static final field Override Lcom/davils/konfig/core/layer/LayerRole;
 	public static final field Profile Lcom/davils/konfig/core/layer/LayerRole;
+	public static final field Remote Lcom/davils/konfig/core/layer/LayerRole;
 	public static final field Root Lcom/davils/konfig/core/layer/LayerRole;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lcom/davils/konfig/core/layer/LayerRole;
@@ -453,6 +459,15 @@ public final class com/davils/konfig/core/origin/ConfigOrigin$Environment : com/
 
 public final class com/davils/konfig/core/origin/ConfigOrigin$Override : com/davils/konfig/core/origin/ConfigOrigin {
 	public static final field INSTANCE Lcom/davils/konfig/core/origin/ConfigOrigin$Override;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/konfig/core/origin/ConfigOrigin$Remote : com/davils/konfig/core/origin/ConfigOrigin {
+	public fun <init> (Ljava/lang/String;J)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRevision ()J
+	public final fun getSource ()Ljava/lang/String;
+	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 

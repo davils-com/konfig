@@ -20,9 +20,10 @@ package com.davils.konfig.core.layer
  * The part a [ConfigLayer] plays in a resolution.
  *
  * A resolution merges the layers in this order: [Defaults] beneath everything, then [Include], [Root] and
- * [Profile] layers in the order they are handed over, so that a store lists them scope by scope. [Environment] and
- * [Override] layers are not merged: each sets its value at its pointer after the merge, in the order handed over,
- * so they always win.
+ * [Profile] layers in the order they are handed over, so that a store lists them scope by scope. [Remote] layers are
+ * applied next as JSON merge patches of RFC 7396, in the order handed over. [Environment] and [Override] layers are
+ * not merged: each sets its value at its pointer after the merge and the merge patches, in the order handed over, so
+ * they always win.
  *
  * @since 1.0.0
  */
@@ -68,4 +69,13 @@ public enum class LayerRole {
      * @since 1.0.0
      */
     Override,
+
+    /**
+     * A JSON merge patch of RFC 7396 that a control plane pushed, read by
+     * [ConfigLayers.json][com.davils.konfig.core.layer.ConfigLayers.json]: its members replace or merge into the
+     * values beneath and a `null` member removes one. It never sets a secret.
+     *
+     * @since 1.1.0
+     */
+    Remote,
 }

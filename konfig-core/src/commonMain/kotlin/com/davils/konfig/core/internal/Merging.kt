@@ -23,6 +23,7 @@ import com.davils.kaml.core.node.isNull
 import com.davils.kaml.document.merge.YamlLayer
 import com.davils.kaml.document.merge.YamlMerged
 import com.davils.kaml.document.merge.YamlMerger
+import com.davils.kaml.document.patch.JsonMergePatch
 import com.davils.kaml.document.pointer.JsonPointer
 import com.davils.konfig.core.ConfigDefinition
 import com.davils.konfig.core.ConfigurationLimits
@@ -49,11 +50,13 @@ internal class Merging(private val definition: ConfigDefinition<*>, private val 
         var node: YamlNode = nodeOf(base)
         val patches = mutableListOf<Patch>()
         val patchLayers = layers.withIndex().filter { (_, layer) -> layer.isPatch }
-        patchLayers.sortedBy { (_, layer) -> layer.role == LayerRole.Override }.forEach { (index, layer) ->
-            val patched = applied(node, layer)
-            if (patched == null) problems += problem(layer.at, ConfigurationViolationCodes.UNREACHABLE, UNREACHABLE)
-            if (patched != null) patches += Patch(layer.at, index)
-            node = patched ?: node
+        patchLayers.sortedBy { (_, layer) -> rankOf(layer.role) }.forEach { (index, layer) ->
+            val patched = patchedOf(node, layer)
+            if (patched == null) problems += refusalOf(layer)
+            patched?.let { found ->
+                patches += found.pointers.map { pointer -> Patch(pointer, index) }
+                node = found.node
+            }
         }
         val origins = ConfigOrigins(
             layers = layers,
@@ -84,14 +87,35 @@ internal class Merging(private val definition: ConfigDefinition<*>, private val 
         return merged.node
     }
 
-    private fun applied(node: YamlNode, layer: ConfigLayer): YamlNode? {
+    private fun patchedOf(node: YamlNode, layer: ConfigLayer): Patched? {
         val tokens = layer.at.tokens
         val isReachable = tokens.indices.all { depth ->
             isOpen(NodePaths.valueAt(node, JsonPointer.of(tokens.take(depth))), tokens[depth])
         }
         if (!isReachable) return null
-        return NodePaths.with(node, layer.at, layer.content)
+        return applied(node, layer)
     }
+
+    private fun applied(node: YamlNode, layer: ConfigLayer): Patched? {
+        if (layer.role == LayerRole.Remote) return mergedPatch(node, layer)
+        return Patched(NodePaths.with(node, layer.at, layer.content), listOf(layer.at))
+    }
+
+    private fun mergedPatch(node: YamlNode, layer: ConfigLayer): Patched? {
+        val target = NodePaths.valueAt(node, layer.at) ?: NodePaths.EMPTY
+        val merged = contained { JsonMergePatch(layer.content, limits).apply(target) }.getOrNull() ?: return null
+        val pointers = NodePaths.leavesOf(layer.content, layer.at)
+        return Patched(NodePaths.with(node, layer.at, merged), pointers)
+    }
+
+    private fun refusalOf(layer: ConfigLayer): ConfigDiagnostic {
+        if (layer.role == LayerRole.Remote) {
+            return problem(layer.at, ConfigurationViolationCodes.TOO_LARGE, REMOTE_TOO_LARGE)
+        }
+        return problem(layer.at, ConfigurationViolationCodes.UNREACHABLE, UNREACHABLE)
+    }
+
+    private fun rankOf(role: LayerRole): Int = RANKS[role] ?: 0
 
     private fun isOpen(parent: YamlNode?, token: String): Boolean = when (parent) {
         null, is YamlNode.Mapping -> true
@@ -107,9 +131,16 @@ internal class Merging(private val definition: ConfigDefinition<*>, private val 
 
     data class Merge(val origins: ConfigOrigins, val diagnostics: List<ConfigDiagnostic>)
 
+    private class Patched(val node: YamlNode, val pointers: List<JsonPointer>)
+
     private companion object {
+        val RANKS: Map<LayerRole, Int> = mapOf(LayerRole.Environment to 1, LayerRole.Override to 2)
+
         const val TOO_LARGE: String = "The merged configuration exceeds the limits of its definition"
 
         const val UNREACHABLE: String = "The override does not reach a place of the configuration"
+
+        const val REMOTE_TOO_LARGE: String =
+            "The merge patch does not reach a place of the configuration or exceeds the limits of its definition"
     }
 }

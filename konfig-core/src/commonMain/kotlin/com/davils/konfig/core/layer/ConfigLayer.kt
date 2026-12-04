@@ -39,7 +39,11 @@ public class ConfigLayer(
     public val at: JsonPointer = JsonPointer.ROOT,
     public val document: ConfigDocument? = null,
 ) {
-    internal val isPatch: Boolean get() = role == LayerRole.Environment || role == LayerRole.Override
+    internal val isPatch: Boolean
+        get() = when (role) {
+            LayerRole.Defaults, LayerRole.Include, LayerRole.Root, LayerRole.Profile -> false
+            LayerRole.Remote, LayerRole.Environment, LayerRole.Override -> true
+        }
 
     /**
      * Returns this layer with [content] in place of its content.

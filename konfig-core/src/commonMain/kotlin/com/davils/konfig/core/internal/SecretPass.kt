@@ -47,7 +47,16 @@ internal class SecretPass(
     suspend fun resolved(origins: ConfigOrigins, secrets: List<SecretText>): SecretOutcome {
         val findings = Findings(definition, origins)
         val outcome = SecretOutcome(origins.node)
-        val parsed = secrets.map { secret -> secret.pointer to SecretReference.parseOrNull(secret.text) }
+        val (remote, local) = secrets.partition { secret -> origins.originOf(secret.pointer) is ConfigOrigin.Remote }
+        remote.forEach { secret ->
+            outcome.diagnostics += findings.of(
+                pointer = secret.pointer,
+                code = ConfigurationViolationCodes.REMOTE_SECRET,
+                severity = Severity.Error,
+                message = REMOTE_MESSAGE,
+            )
+        }
+        val parsed = local.map { secret -> secret.pointer to SecretReference.parseOrNull(secret.text) }
         parsed.filter { (_, reference) -> reference == null }.forEach { (pointer, _) ->
             plaintext(outcome = outcome, findings = findings, pointer = pointer, origin = origins.originOf(pointer))
         }
@@ -134,6 +143,8 @@ internal class SecretPass(
 
     private companion object {
         const val UNTRUSTED_MESSAGE: String = "A secret reference is only trusted in a configuration text"
+
+        const val REMOTE_MESSAGE: String = "A secret is never set by a merge patch of a control plane"
 
         const val PLAINTEXT: String = $$"The secret is stored in plain text; store a reference such as ${env:NAME}"
     }

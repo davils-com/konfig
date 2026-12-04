@@ -235,5 +235,12 @@ public object ConfigurationViolationCodes {
      */
     public val NO_TARGET: ViolationCode = code("no-target")
 
+    /**
+     * A layer pushed by a control plane sets a secret, which is never dynamic.
+     *
+     * @since 1.1.0
+     */
+    public val REMOTE_SECRET: ViolationCode = code("remote-secret")
+
     private fun code(name: String): ViolationCode = ViolationCode("konfig.$name")
 }

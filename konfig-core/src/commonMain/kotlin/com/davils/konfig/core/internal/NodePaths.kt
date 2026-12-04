@@ -18,6 +18,7 @@ package com.davils.konfig.core.internal
 
 import com.davils.kaml.core.node.YamlEntry
 import com.davils.kaml.core.node.YamlNode
+import com.davils.kaml.core.node.isNull
 import com.davils.kaml.core.node.string
 import com.davils.kaml.core.node.yamlMapping
 import com.davils.kaml.core.node.yamlScalar
@@ -59,6 +60,16 @@ internal object NodePaths {
     fun textAt(node: YamlNode, pointer: JsonPointer): String {
         val value = valueAt(node, pointer)
         return value.string().orEmpty()
+    }
+
+    fun leavesOf(patch: YamlNode, at: JsonPointer): List<JsonPointer> {
+        if (patch !is YamlNode.Mapping) return listOf(at)
+        return patch.entries.flatMap { entry -> leavesOf(entry, at) }
+    }
+
+    private fun leavesOf(entry: YamlEntry, at: JsonPointer): List<JsonPointer> {
+        val key = keyOf(entry)?.takeUnless { entry.value.isNull } ?: return emptyList()
+        return leavesOf(entry.value, at.child(key))
     }
 
     fun entriesOf(node: YamlNode): List<YamlEntry> = (node as? YamlNode.Mapping)?.entries.orEmpty()

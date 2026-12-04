@@ -19,6 +19,7 @@
 package com.davils.konfig.core.layer
 
 import com.davils.kaml.document.pointer.JsonPointer
+import com.davils.kaml.serialization.json.toYamlNode
 import com.davils.knot.environment.Environment
 import com.davils.konfig.core.ConfigDefinition
 import com.davils.konfig.core.ConfigurationLimits
@@ -27,14 +28,19 @@ import com.davils.konfig.core.diagnostic.ConfigDiagnostic
 import com.davils.konfig.core.internal.Coercion
 import com.davils.konfig.core.internal.EnvironmentPaths
 import com.davils.konfig.core.internal.Position
+import com.davils.konfig.core.internal.RemoteTally
 import com.davils.konfig.core.internal.Words
 import com.davils.konfig.core.origin.ConfigOrigin
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.core.failure.contained
 import com.davils.kore.core.text.SafeText
 import com.davils.kore.core.validation.violation.Severity
+import com.davils.kore.core.validation.violation.ViolationCode
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
 
 /**
- * Reads the layers of the environment and of overrides.
+ * Reads the layers of the environment, of overrides and of merge patches a control plane pushes.
  *
  * An environment variable names a property by the prefix of the configuration, an underscore and the tokens of
  * its pointer in upper snake case joined by two underscores: `APP_DATABASE__MAX_POOL` sets `/database/maxPool`,
@@ -48,6 +54,9 @@ import com.davils.kore.core.validation.violation.Severity
  */
 public object ConfigLayers {
     private const val SEPARATOR: String = "__"
+
+    private const val UNREPRESENTABLE: String =
+        "The merge patch holds a value that a configuration cannot represent or exceeds the limits of its definition"
 
     /**
      * Returns whether [prefix] can prefix the environment variables of a configuration: upper snake case, such as
@@ -132,6 +141,54 @@ public object ConfigLayers {
         return LayerReading(layers, refused)
     }
 
+    /**
+     * Reads a JSON merge patch of RFC 7396 that a control plane pushed, [element], as one layer of role
+     * [LayerRole.Remote] at the root of the configuration.
+     *
+     * The patch must be a JSON object; its members replace or merge into the values beneath it, a list is replaced
+     * as a whole and a `null` member removes a value, including one the defaults set, so that the default the model
+     * declares applies. Before any other work
+     * the patch is held to [ConfigurationLimits.MAX_REMOTE_DEPTH] levels of objects and arrays,
+     * [ConfigurationLimits.MAX_REMOTE_KEYS] members and items altogether and [ConfigurationLimits.MAX_REMOTE_BYTES]
+     * bytes of keys and scalar values in UTF-8, and then to the YAML limits of [definition]. A patch beyond a limit,
+     * one that is not an object and one that holds a value YAML cannot represent, such as a lone surrogate or an
+     * integer outside the range of a `Long`, is refused as a whole and reported once, with no layer; it is never
+     * truncated. No key or value of the patch appears in a diagnostic.
+     *
+     * Values of a remote layer are never trusted as secrets: a resolution rejects a patch that sets a secret with
+     * [ConfigurationViolationCodes.REMOTE_SECRET]. To use the patch with
+     * [ConfigResolver.resolve][com.davils.konfig.core.resolve.ConfigResolver.resolve], hand the static configuration
+     * to the resolver as its defaults and the returned layer to the resolution; an invalid patch rejects the
+     * resolution, so that the caller keeps its last good value. This function is pure and safe to call from any
+     * thread.
+     *
+     * @param definition the configuration.
+     * @param element the merge patch.
+     * @param origin where the patch came from, shown by [ConfigOrigins.originOf] for every value it sets.
+     * @return the layer, or no layer and why the patch was refused.
+     * @since 1.1.0
+     */
+    public fun json(definition: ConfigDefinition<*>, element: JsonElement, origin: ConfigOrigin.Remote): LayerReading {
+        if (element !is JsonObject) {
+            return refused(ConfigurationViolationCodes.NOT_A_MAPPING, "The merge patch of a configuration is no object")
+        }
+        val tally = RemoteTally()
+        val isWithin = tally.fits(element)
+        val within = element.takeIf { isWithin }
+        val content = within?.let { patch -> contained { patch.toYamlNode(definition.limits.yaml) }.getOrNull() }
+        val layer = content?.let { found -> ConfigLayer(origin = origin, role = LayerRole.Remote, content = found) }
+        val code = ConfigurationViolationCodes.TOO_LARGE.takeIf { !isWithin } ?: ConfigurationViolationCodes.INVALID
+        val message = tally.refusal ?: UNREPRESENTABLE
+        val refusal = listOf(diagnosticOf(code, message)).filter { layer == null }
+        return LayerReading(listOfNotNull(layer), refusal)
+    }
+
+    private fun refused(code: ViolationCode, message: String): LayerReading =
+        LayerReading(emptyList(), listOf(diagnosticOf(code, message)))
+
+    private fun diagnosticOf(code: ViolationCode, message: String): ConfigDiagnostic =
+        ConfigDiagnostic(pointer = JsonPointer.ROOT, code = code, severity = Severity.Error, message = message)
+
     private fun layerOf(name: String, position: Position, value: String): ConfigLayer = ConfigLayer(
         origin = ConfigOrigin.Environment(name),
         role = LayerRole.Environment,
@@ -139,12 +196,8 @@ public object ConfigLayers {
         at = position.pointer,
     )
 
-    private fun tooMany(subject: String, limit: Int): ConfigDiagnostic = ConfigDiagnostic(
-        pointer = JsonPointer.ROOT,
-        code = ConfigurationViolationCodes.TOO_MANY,
-        severity = Severity.Error,
-        message = "More than $limit $subject are set; the rest are ignored",
-    )
+    private fun tooMany(subject: String, limit: Int): ConfigDiagnostic =
+        diagnosticOf(ConfigurationViolationCodes.TOO_MANY, "More than $limit $subject are set; the rest are ignored")
 
     private fun requirePrefix(prefix: String) {
         require(isValidPrefix(prefix)) { "${SafeText.quoted(prefix)} is no upper snake case prefix" }

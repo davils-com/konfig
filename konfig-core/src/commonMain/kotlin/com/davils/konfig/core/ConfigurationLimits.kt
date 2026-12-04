@@ -258,6 +258,29 @@ public object ConfigurationLimits {
     public const val MAX_NAME_LENGTH: Int = 64
 
     /**
+     * The deepest nesting of objects and arrays in a merge patch a control plane pushes, counting the patch itself
+     * as the first level.
+     *
+     * @since 1.1.0
+     */
+    public const val MAX_REMOTE_DEPTH: Int = 16
+
+    /**
+     * The most members of objects and items of arrays that a merge patch a control plane pushes holds altogether.
+     *
+     * @since 1.1.0
+     */
+    public const val MAX_REMOTE_KEYS: Int = 1_024
+
+    /**
+     * The most bytes in UTF-8 that the keys and the scalar values of a merge patch a control plane pushes hold
+     * altogether.
+     *
+     * @since 1.1.0
+     */
+    public const val MAX_REMOTE_BYTES: Int = 65_536
+
+    /**
      * How long a secret resolver may take for one reference by default.
      *
      * @since 1.0.0

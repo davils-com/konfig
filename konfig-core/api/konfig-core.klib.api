@@ -87,6 +87,7 @@ final enum class com.davils.konfig.core.layer/LayerRole : kotlin/Enum<com.davils
     enum entry Include // com.davils.konfig.core.layer/LayerRole.Include|null[0]
     enum entry Override // com.davils.konfig.core.layer/LayerRole.Override|null[0]
     enum entry Profile // com.davils.konfig.core.layer/LayerRole.Profile|null[0]
+    enum entry Remote // com.davils.konfig.core.layer/LayerRole.Remote|null[0]
     enum entry Root // com.davils.konfig.core.layer/LayerRole.Root|null[0]
 
     final val entries // com.davils.konfig.core.layer/LayerRole.entries|#static{}entries[0]
@@ -264,6 +265,19 @@ sealed interface com.davils.konfig.core.origin/ConfigOrigin { // com.davils.konf
         final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.origin/ConfigOrigin.Environment.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // com.davils.konfig.core.origin/ConfigOrigin.Environment.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // com.davils.konfig.core.origin/ConfigOrigin.Environment.toString|toString(){}[0]
+    }
+
+    final class Remote : com.davils.konfig.core.origin/ConfigOrigin { // com.davils.konfig.core.origin/ConfigOrigin.Remote|null[0]
+        constructor <init>(kotlin/String, kotlin/Long) // com.davils.konfig.core.origin/ConfigOrigin.Remote.<init>|<init>(kotlin.String;kotlin.Long){}[0]
+
+        final val revision // com.davils.konfig.core.origin/ConfigOrigin.Remote.revision|{}revision[0]
+            final fun <get-revision>(): kotlin/Long // com.davils.konfig.core.origin/ConfigOrigin.Remote.revision.<get-revision>|<get-revision>(){}[0]
+        final val source // com.davils.konfig.core.origin/ConfigOrigin.Remote.source|{}source[0]
+            final fun <get-source>(): kotlin/String // com.davils.konfig.core.origin/ConfigOrigin.Remote.source.<get-source>|<get-source>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.konfig.core.origin/ConfigOrigin.Remote.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.konfig.core.origin/ConfigOrigin.Remote.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.konfig.core.origin/ConfigOrigin.Remote.toString|toString(){}[0]
     }
 
     final object Default : com.davils.konfig.core.origin/ConfigOrigin { // com.davils.konfig.core.origin/ConfigOrigin.Default|null[0]
@@ -801,6 +815,7 @@ final object com.davils.konfig.core.document/ConfigTexts { // com.davils.konfig.
 final object com.davils.konfig.core.layer/ConfigLayers { // com.davils.konfig.core.layer/ConfigLayers|null[0]
     final fun environment(com.davils.konfig.core/ConfigDefinition<*>, kotlin/String, com.davils.knot.environment/Environment): com.davils.konfig.core.layer/LayerReading // com.davils.konfig.core.layer/ConfigLayers.environment|environment(com.davils.konfig.core.ConfigDefinition<*>;kotlin.String;com.davils.knot.environment.Environment){}[0]
     final fun isValidPrefix(kotlin/String): kotlin/Boolean // com.davils.konfig.core.layer/ConfigLayers.isValidPrefix|isValidPrefix(kotlin.String){}[0]
+    final fun json(com.davils.konfig.core/ConfigDefinition<*>, kotlinx.serialization.json/JsonElement, com.davils.konfig.core.origin/ConfigOrigin.Remote): com.davils.konfig.core.layer/LayerReading // com.davils.konfig.core.layer/ConfigLayers.json|json(com.davils.konfig.core.ConfigDefinition<*>;kotlinx.serialization.json.JsonElement;com.davils.konfig.core.origin.ConfigOrigin.Remote){}[0]
     final fun overrides(com.davils.konfig.core/ConfigDefinition<*>, kotlin.collections/Map<com.davils.kaml.document.pointer/JsonPointer, kotlin/String>): com.davils.konfig.core.layer/LayerReading // com.davils.konfig.core.layer/ConfigLayers.overrides|overrides(com.davils.konfig.core.ConfigDefinition<*>;kotlin.collections.Map<com.davils.kaml.document.pointer.JsonPointer,kotlin.String>){}[0]
     final fun variableOf(kotlin/String, com.davils.kaml.document.pointer/JsonPointer): kotlin/String // com.davils.konfig.core.layer/ConfigLayers.variableOf|variableOf(kotlin.String;com.davils.kaml.document.pointer.JsonPointer){}[0]
 }
@@ -875,6 +890,12 @@ final object com.davils.konfig.core/ConfigurationLimits { // com.davils.konfig.c
         final fun <get-MAX_PREFIX_LENGTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_PREFIX_LENGTH.<get-MAX_PREFIX_LENGTH>|<get-MAX_PREFIX_LENGTH>(){}[0]
     final const val MAX_REFERENCE_LENGTH // com.davils.konfig.core/ConfigurationLimits.MAX_REFERENCE_LENGTH|{}MAX_REFERENCE_LENGTH[0]
         final fun <get-MAX_REFERENCE_LENGTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_REFERENCE_LENGTH.<get-MAX_REFERENCE_LENGTH>|<get-MAX_REFERENCE_LENGTH>(){}[0]
+    final const val MAX_REMOTE_BYTES // com.davils.konfig.core/ConfigurationLimits.MAX_REMOTE_BYTES|{}MAX_REMOTE_BYTES[0]
+        final fun <get-MAX_REMOTE_BYTES>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_REMOTE_BYTES.<get-MAX_REMOTE_BYTES>|<get-MAX_REMOTE_BYTES>(){}[0]
+    final const val MAX_REMOTE_DEPTH // com.davils.konfig.core/ConfigurationLimits.MAX_REMOTE_DEPTH|{}MAX_REMOTE_DEPTH[0]
+        final fun <get-MAX_REMOTE_DEPTH>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_REMOTE_DEPTH.<get-MAX_REMOTE_DEPTH>|<get-MAX_REMOTE_DEPTH>(){}[0]
+    final const val MAX_REMOTE_KEYS // com.davils.konfig.core/ConfigurationLimits.MAX_REMOTE_KEYS|{}MAX_REMOTE_KEYS[0]
+        final fun <get-MAX_REMOTE_KEYS>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_REMOTE_KEYS.<get-MAX_REMOTE_KEYS>|<get-MAX_REMOTE_KEYS>(){}[0]
     final const val MAX_SCHEMA_CHANGES // com.davils.konfig.core/ConfigurationLimits.MAX_SCHEMA_CHANGES|{}MAX_SCHEMA_CHANGES[0]
         final fun <get-MAX_SCHEMA_CHANGES>(): kotlin/Int // com.davils.konfig.core/ConfigurationLimits.MAX_SCHEMA_CHANGES.<get-MAX_SCHEMA_CHANGES>|<get-MAX_SCHEMA_CHANGES>(){}[0]
     final const val MAX_SCHEMA_DEPTH // com.davils.konfig.core/ConfigurationLimits.MAX_SCHEMA_DEPTH|{}MAX_SCHEMA_DEPTH[0]
@@ -935,6 +956,8 @@ final object com.davils.konfig.core/ConfigurationViolationCodes { // com.davils.
         final fun <get-NO_TARGET>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.NO_TARGET.<get-NO_TARGET>|<get-NO_TARGET>(){}[0]
     final val PLAINTEXT_SECRET // com.davils.konfig.core/ConfigurationViolationCodes.PLAINTEXT_SECRET|{}PLAINTEXT_SECRET[0]
         final fun <get-PLAINTEXT_SECRET>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.PLAINTEXT_SECRET.<get-PLAINTEXT_SECRET>|<get-PLAINTEXT_SECRET>(){}[0]
+    final val REMOTE_SECRET // com.davils.konfig.core/ConfigurationViolationCodes.REMOTE_SECRET|{}REMOTE_SECRET[0]
+        final fun <get-REMOTE_SECRET>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.REMOTE_SECRET.<get-REMOTE_SECRET>|<get-REMOTE_SECRET>(){}[0]
     final val SYNTAX // com.davils.konfig.core/ConfigurationViolationCodes.SYNTAX|{}SYNTAX[0]
         final fun <get-SYNTAX>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.SYNTAX.<get-SYNTAX>|<get-SYNTAX>(){}[0]
     final val TOO_LARGE // com.davils.konfig.core/ConfigurationViolationCodes.TOO_LARGE|{}TOO_LARGE[0]

@@ -18,6 +18,7 @@ module com.davils.konfig.core {
     requires transitive kotlin.stdlib;
     requires transitive kotlinx.coroutines.core;
     requires transitive kotlinx.serialization.core;
+    requires transitive kotlinx.serialization.json;
     requires transitive com.davils.kore.core;
     requires transitive com.davils.knot.environment;
     requires transitive com.davils.kaml.core;

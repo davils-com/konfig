@@ -30,6 +30,7 @@ dependencies {
     commonMainApi(libs.knot.environment)
     commonMainApi(libs.kotlinx.coroutines.core)
     commonMainApi(libs.kotlinx.serialization.core)
+    commonMainApi(libs.kotlinx.serialization.json)
     commonMainApi(libs.kaml.core)
     commonMainApi(libs.kaml.serialization)
     commonMainApi(libs.kaml.document)

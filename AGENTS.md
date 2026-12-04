@@ -22,8 +22,8 @@ with security first.
 | `build-logic` | - | One convention plugin per Kreate concern, composed by `konfig.serialization-library` for a library module, `konfig.bom` for the BOM and `konfig.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
 `konfig-core` builds on `kore-core`, `knot-environment`, `kotlinx-coroutines-core`, `kotlinx-serialization-core`,
-`kaml-core`, `kaml-serialization`, `kaml-document` and `kaml-schema`; it does no I/O. `konfig-store` builds on `-core`,
-`katalog-core`, `katalog-web`, `knot-shutdown`, `konfetti-core` and `kollect-core` and, on the JVM, `katalog-local`
+`kotlinx-serialization-json`, `kaml-core`, `kaml-serialization`, `kaml-document` and `kaml-schema`; it does no I/O.
+`konfig-store` builds on `-core`, `katalog-core`, `katalog-web`, `knot-shutdown`, `konfetti-core` and `kollect-core` and, on the JVM, `katalog-local`
 for `onDisk`, `konfig-catalog` on `-core`,
 `katalog-core` and, internally, `kotlinx-serialization-json`, and `konfig-testing` on `-core`, `-store`, `-catalog` and
 `kore-testing`. Configuration is usable without a file system: the store takes any `ConfigStorage`, such as memory or

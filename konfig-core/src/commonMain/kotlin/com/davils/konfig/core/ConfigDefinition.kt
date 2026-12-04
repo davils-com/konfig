@@ -147,6 +147,19 @@ public class ConfigDefinition<T> internal constructor(
     public val environmentCollisions: List<JsonPointer> get() = catalog.collisions
 
     /**
+     * Returns whether a value of the model may hold a [com.davils.konfig.core.secret.Secret]: whether any property,
+     * item of a list, value of a map or subclass of a sealed class, at any depth, is a secret. A property whose type
+     * Konfig cannot look into, such as a contextual or an open polymorphic one, counts as holding secrets, so that
+     * a caller that keeps secrets out of a configuration fails closed.
+     *
+     * An application uses it to refuse a model for values that a control plane pushes, which never set a secret.
+     *
+     * @return `true` if a value may hold a secret.
+     * @since 1.1.0
+     */
+    public fun containsSecrets(): Boolean = catalog.hasSecrets
+
+    /**
      * Returns [schema] with the `default` of every property of the root class taken from [defaults], the defaults
      * the application hands to a resolver or a store, instead of from the model; every secret shows
      * `SafeText.REDACTED`. For defaults equal to those of the model it equals [schema]. If [defaults] cannot be

@@ -18,9 +18,15 @@ package com.davils.konfig.core
 
 import com.davils.kaml.document.pointer.JsonPointer
 import com.davils.konfig.core.fixture.Collide
+import com.davils.konfig.core.fixture.Drawing
+import com.davils.konfig.core.fixture.Forest
+import com.davils.konfig.core.fixture.Group
 import com.davils.konfig.core.fixture.Required
 import com.davils.konfig.core.fixture.SERVER
 import com.davils.konfig.core.fixture.Server
+import com.davils.konfig.core.fixture.Shaped
+import com.davils.konfig.core.fixture.Tree
+import com.davils.konfig.core.fixture.Vault
 import com.davils.konfig.core.policy.ConfigLimits
 import com.davils.konfig.core.policy.ConfigPolicies
 import com.davils.konfig.core.policy.OnInvalid
@@ -56,6 +62,25 @@ private fun chained(steps: Int): ConfigDefinitionBuilder<Server>.() -> Unit = {
 }
 
 class ConfigDefinitionTest : FunSpec({
+    context("secrets of a model") {
+        test("finds a secret at any depth, in lists, maps and subclasses of a sealed class") {
+            SERVER.containsSecrets() shouldBe true
+            configuration<Vault>("vault").containsSecrets() shouldBe true
+            configuration<Drawing>("drawing").containsSecrets() shouldBe true
+        }
+
+        test("counts a type it cannot look into as holding secrets") {
+            configuration<Forest>("forest").containsSecrets() shouldBe true
+        }
+
+        test("finds none in a model without secrets, even a recursive one") {
+            configuration<Tree>("tree").containsSecrets() shouldBe false
+            configuration<Required>("required").containsSecrets() shouldBe false
+            configuration<Shaped>("shaped").containsSecrets() shouldBe false
+            configuration<Group>("group").containsSecrets() shouldBe false
+        }
+    }
+
     context("a valid definition") {
         test("keeps its id, version, policies, limits and migrations") {
             val definition = configuration<Server>(ID) {

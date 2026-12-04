@@ -36,6 +36,9 @@ internal class ShapeCatalog(root: SerialDescriptor) {
     val unsafeComments: List<JsonPointer>
         field = mutableListOf<JsonPointer>()
 
+    var hasSecrets: Boolean = false
+        private set
+
     init {
         visit(Step(descriptor = root, tokens = emptyList(), visited = emptySet(), isMapFree = true, isReachable = true))
     }
@@ -53,7 +56,9 @@ internal class ShapeCatalog(root: SerialDescriptor) {
 
             Shapes.Kind.Entries -> visit(childOf(step, Shapes.valueOf(descriptor), ANY).copy(isMapFree = false))
 
-            Shapes.Kind.Leaf, Shapes.Kind.Opaque -> Unit
+            Shapes.Kind.Leaf -> hasSecrets = hasSecrets || Shapes.isSecret(descriptor)
+
+            Shapes.Kind.Opaque -> hasSecrets = true
         }
     }
 

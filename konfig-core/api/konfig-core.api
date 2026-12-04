@@ -1,4 +1,5 @@
 public final class com/davils/konfig/core/ConfigDefinition : com/davils/kore/core/validation/Validatable {
+	public final fun containsSecrets ()Z
 	public final fun getEnvironmentCollisions ()Ljava/util/List;
 	public final fun getId ()Ljava/lang/String;
 	public final fun getLimits ()Lcom/davils/konfig/core/policy/ConfigLimits;

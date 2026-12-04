@@ -364,6 +364,7 @@ final class <#A: kotlin/Any?> com.davils.konfig.core/ConfigDefinition : com.davi
         final fun <get-version>(): kotlin/Int // com.davils.konfig.core/ConfigDefinition.version.<get-version>|<get-version>(){}[0]
 
     final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.konfig.core/ConfigDefinition.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun containsSecrets(): kotlin/Boolean // com.davils.konfig.core/ConfigDefinition.containsSecrets|containsSecrets(){}[0]
     final fun schemaFor(#A): com.davils.kaml.schema.model/JsonSchemaObject // com.davils.konfig.core/ConfigDefinition.schemaFor|schemaFor(1:0){}[0]
     final fun toString(): kotlin/String // com.davils.konfig.core/ConfigDefinition.toString|toString(){}[0]
 }

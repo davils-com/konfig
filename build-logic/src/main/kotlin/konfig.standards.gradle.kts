@@ -29,6 +29,10 @@ kreate {
             inventory {
                 includes.set(setOf("*.md", "konfig-*/src/**"))
             }
+
+            rfc(7396) {
+                note = "The JSON Merge Patch that ConfigLayers.json of konfig-core reads as a remote layer, applied by kaml."
+            }
         }
     }
 }

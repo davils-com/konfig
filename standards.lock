@@ -1,4 +1,19 @@
 {
     "schemaVersion": 1,
-    "standards": []
+    "standards": [
+        {
+            "id": "rfc:7396",
+            "reviewedOn": "2026-12-04",
+            "note": "No errata. It obsoletes RFC 7386. ConfigLayers.json reads a JSON Merge Patch that kaml-document applies.",
+            "snapshot": {
+                "title": "JSON Merge Patch",
+                "status": "PROPOSED STANDARD",
+                "published": "October 2014",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {}
+            }
+        }
+    ]
 }

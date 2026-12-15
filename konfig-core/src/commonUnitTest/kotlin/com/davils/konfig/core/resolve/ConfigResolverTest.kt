@@ -51,7 +51,6 @@ import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
-import io.kotest.matchers.string.shouldStartWith
 import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlin.time.Duration
 
@@ -369,7 +368,7 @@ class ConfigResolverTest : FunSpec({
 
             val resolution = throwing.resolver().resolve(emptyList())
 
-            resolution.diagnostics.single().message shouldStartWith "The validation failed with"
+            resolution.diagnostics.single().message shouldBe "The validation failed with an exception"
         }
 
         test("rejects a model whose required values no layer sets") {

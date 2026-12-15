@@ -316,7 +316,9 @@ class MigrationChainTest : FunSpec({
         test("names an exception without a name as an exception") {
             val chain = chainOf { throw object : IllegalArgumentException("hidden") {} }
 
-            chain.failure(HOST_A_TEXT, from = 1, to = 2).message shouldContain "failed with"
+            val failure = chain.failure(HOST_A_TEXT, from = 1, to = 2)
+
+            failure.message shouldBe "The migration from version 1 to 2 failed with an exception"
         }
 
         test("keeps an unknown key inside a record the new model lacks, but never over a value it writes") {

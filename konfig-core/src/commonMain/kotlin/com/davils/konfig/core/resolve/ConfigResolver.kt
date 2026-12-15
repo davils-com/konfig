@@ -29,6 +29,7 @@ import com.davils.konfig.core.internal.Defaults
 import com.davils.konfig.core.internal.Findings
 import com.davils.konfig.core.internal.Merging
 import com.davils.konfig.core.internal.SecretPass
+import com.davils.konfig.core.internal.TypeNames
 import com.davils.konfig.core.internal.Walked
 import com.davils.konfig.core.internal.Writing
 import com.davils.konfig.core.layer.ConfigLayer
@@ -125,7 +126,7 @@ public class ConfigResolver<T> internal constructor(
         val checked = isolated { definition.violationsOf(value) }
         val violations = resolving.findings.violations(checked.getOrDefault(emptyList()))
         val failure = checked.exceptionOrNull()?.let { thrown ->
-            val name = thrown::class.simpleName ?: UNNAMED
+            val name = TypeNames.nameOf(thrown) ?: UNNAMED
             resolving.findings.of(
                 pointer = JsonPointer.ROOT,
                 code = ConfigurationViolationCodes.INVALID,

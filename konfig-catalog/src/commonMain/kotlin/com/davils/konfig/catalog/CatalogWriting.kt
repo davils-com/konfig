@@ -18,6 +18,7 @@
 
 package com.davils.konfig.catalog
 
+import com.davils.konfig.catalog.internal.TypeNames
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
 import com.davils.kore.core.text.SafeText
@@ -85,6 +86,6 @@ public sealed interface CatalogWriting {
          * @since 1.0.0
          */
         override fun toString(): String =
-            "Failed(${SafeText.quoted(path)}, written=${written.size}, ${cause::class.simpleName.orEmpty()})"
+            "Failed(${SafeText.quoted(path)}, written=${written.size}, ${TypeNames.nameOf(cause).orEmpty()})"
     }
 }

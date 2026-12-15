@@ -24,6 +24,7 @@ import com.davils.kaml.serialization.YamlFormat
 import com.davils.konfig.core.ConfigurationViolationCodes
 import com.davils.konfig.core.diagnostic.ConfigDiagnostic
 import com.davils.konfig.core.internal.NodePaths
+import com.davils.konfig.core.internal.TypeNames
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
 import com.davils.kore.core.failure.isolated
@@ -132,7 +133,7 @@ public class MigrationChain internal constructor(
         return failed(at = at, code = ConfigurationViolationCodes.MIGRATION_FAILED, message = message)
     }
 
-    private fun nameOf(thrown: Throwable): String = thrown::class.simpleName ?: UNNAMED
+    private fun nameOf(thrown: Throwable): String = TypeNames.nameOf(thrown) ?: UNNAMED
 
     private fun unwrapped(content: YamlNode, at: JsonPointer): MigrationOutcome {
         val isCrossing = !at.isRoot && !NodePaths.isSkeleton(NodePaths.without(content, at))

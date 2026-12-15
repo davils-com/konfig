@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 2.0.0 - 2026-12-15
 
+### Fixed
+
+- **An exception without a name is named alike on every target.** On WebAssembly, Kotlin 2.5 gives an anonymous class
+  the simple name `<no name provided>` instead of none, so a failed migration or validation said "failed with <no name
+  provided>" there and `CatalogWriting.Failed` showed that placeholder. Both now say "an exception" and show no type,
+  as on the JVM and Kotlin/Native, and the tests check the whole message on every target.
+
 ### Changed
 
 - **Breaking: Konfig builds on Kore 3.4.1, konfetti 2.1.1, kollect 3.0.0, Knot 4.0.0, Katalog 2.0.0 and kaml 1.2.0**,

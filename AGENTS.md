@@ -74,8 +74,11 @@ Trivy downloads its database, so `check` needs the network. The build runs on JD
 `gradle/gradle-daemon-jvm.properties` pins the daemon to it and toolchains are never downloaded.
 
 Every configuration is locked strictly, so a local checkout substituted with `--include-build` is refused as
-missing from the lock state. A change Konfig needs from Kore, Knot, Katalog, kaml, konfetti or kollect is released
-there first, and Konfig moves to that release.
+missing from the lock state. To try a change of Kore, Knot, Katalog, kaml, konfetti or kollect before its release,
+run `./gradlew kreateLocalPublish` in that repository and build Konfig as usual: the Kreate settings plugin
+substitutes the local build, announces it, deactivates locking for that build and refuses `--write-locks` and
+`--write-verification-metadata`; `./gradlew kreateLocalClean` ends it. Nothing local reaches a commit, and the
+change is still released there first, before Konfig moves to that release.
 
 ## Code rules
 
@@ -230,7 +233,9 @@ declares. Konfig is built so that a mistake of a caller fails closed.
   from Maven Central, except the Gradle plugins `kotlin-dsl`, `kotlinx-benchmark-plugin` and
   `kotest-framework-plugin-gradle`, which only the Gradle Plugin Portal has, and Node.js and Yarn, which come from
   `nodejs.org` and the GitHub releases of Yarn. `gradle/verification-metadata.xml` names the Node.js archive of every
-  platform the pipeline runs on. Nothing is ever resolved from `mavenLocal()`.
+  platform the pipeline runs on. Nothing is ever resolved from `mavenLocal()`; a local build installed by
+  `kreateLocalPublish` comes only through the repository the Kreate settings plugin declares, and only while local
+  mode is on, never in CI.
 - After a dependency changes, refresh the locks and the verification metadata in one run and review what changed:
 
   ```bash
@@ -239,8 +244,9 @@ declares. Konfig is built so that a mistake of a caller fails closed.
 
 - Konfig builds only with released versions of Kreate, Kore, Knot, Katalog, kaml, konfetti and kollect.
   `gradle/verification-metadata.xml` trusts `com.davils` artifacts only by the signature of the Davils release key
-  `36F578E8AD2D4391E0FA6C18154C625FAD370063`; a snapshot is never put into the catalog, and no trust rule for unsigned
-  snapshots is ever added.
+  `36F578E8AD2D4391E0FA6C18154C625FAD370063`; a snapshot is never put into the catalog. The one exception for unsigned
+  builds is the exact trust rule of Kreate for `-local-SNAPSHOT` builds, which the pipeline removes before every CI
+  build; no other trust rule for unsigned or snapshot artifacts is ever added.
 - A finding of the assurance gate that is a known, harmless property of a dependency gets an `ignore` rule in
   `build-logic/src/main/kotlin/konfig.assurance.gradle.kts`, with a reason, the exact module and an expiry date no more
   than six months ahead. CRITICAL and HIGH findings can never be ignored.

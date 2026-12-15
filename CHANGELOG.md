@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now runs through `isolated`, which turns a cancellation that this code throws into a failure, because a block that
   cannot suspend takes no part in the cancellation of a coroutine. A migration that throws one fails with
   `konfig.migration-failed` like any other failing migration.
+- **Konfig takes part in local development with Kreate 5.10.1.** A build of Kore, Knot, Katalog, kaml, konfetti or
+  kollect installed with `kreateLocalPublish` is substituted by the Kreate settings plugin, which the root build and
+  `build-logic` apply, until `kreateLocalClean`; `kreate.local=false` is gone from `gradle.properties`. The one trust
+  rule for unsigned `-local-SNAPSHOT` builds is removed by the pipeline, which moves to kotlin-workflow 2.0.3, before
+  every CI build.
 
 ## 1.1.0 - 2026-12-04
 

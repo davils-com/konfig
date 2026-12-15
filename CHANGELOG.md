@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `build-logic` apply, until `kreateLocalClean`; `kreate.local=false` is gone from `gradle.properties`. The one trust
   rule for unsigned `-local-SNAPSHOT` builds is removed by the pipeline, which moves to kotlin-workflow 2.0.3, before
   every CI build.
+- **Dependency verification reads signing keys from the committed keyring only.** Key servers are disabled in
+  `gradle/verification-metadata.xml`, so no build fetches a key from the network.
 
 ## 1.1.0 - 2026-12-04
 

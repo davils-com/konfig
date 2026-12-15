@@ -2,9 +2,10 @@
 
 Konfig is the configuration of Davils applications: it turns a `@Serializable` model into a versioned configuration
 with defaults, layers, environment overrides, secrets, schema validation, migrations, live values and a crash-safe store
-on files, key-value storage or memory, and freezes every released version in a catalog, for Kotlin on the JVM and on
-WebAssembly (`wasmJs`). It reports through events on [konfetti](https://github.com/davils-com/konfetti) topics and
-meters, spans and health in [kollect](https://github.com/davils-com/kollect), is built on
+on files, key-value storage or memory, and freezes every released version in a catalog, for Kotlin on the JVM, on
+Kotlin/Native (`linuxX64`, `macosArm64`, `mingwX64`) and on WebAssembly (`wasmJs`). It reports through events on
+[konfetti](https://github.com/davils-com/konfetti) topics, meters, spans and health in
+[kollect](https://github.com/davils-com/kollect) and structured logs through `kore-kheck`, is built on
 [Katalog](https://github.com/davils-com/katalog), [Knot](https://github.com/davils-com/knot),
 [kaml](https://github.com/davils-com/kaml) and [Kore](https://github.com/davils-com/kore) and is published under the
 [Apache License 2.0](LICENSE).
@@ -17,9 +18,10 @@ meters, spans and health in [kollect](https://github.com/davils-com/kollect), is
 | `konfig-testing` | `com.davils:konfig-testing` | The migration, frozen-version and storage contracts, fakes of secret resolvers and key-value storage |
 | `konfig-bom` | `com.davils:konfig-bom` | The bill of materials of every module |
 
-Every module is a Kotlin Multiplatform library for `jvm` and `wasmJs`, written for Kotlin 2.4 or newer. On the JVM it
-requires JDK 25 and is a named Java module, such as `com.davils.konfig.store`. On Wasm it runs in the browser, in web
-workers, under Node.js, Deno and Bun, and is tested under Node.js.
+Every module is a Kotlin Multiplatform library for `jvm`, `linuxX64`, `macosArm64`, `mingwX64` and `wasmJs`, written
+for Kotlin 2.4 or newer. On the JVM it requires JDK 25 and is a named Java module, such as `com.davils.konfig.store`.
+On Kotlin/Native it runs on Linux on x64, macOS on Apple silicon and Windows on x64, and is tested on the target of each
+host. On Wasm it runs in the browser, in web workers, under Node.js, Deno and Bun, and is tested under Node.js.
 
 ## Installation
 
@@ -41,7 +43,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:konfig-bom:1.1.0"))
+    implementation(platform("com.davils:konfig-bom:2.0.0"))
     implementation("com.davils:konfig-store")
     implementation("com.davils:konfig-catalog")
     testImplementation("com.davils:konfig-testing")
@@ -77,8 +79,9 @@ val server = configuration<Server>("server") {
 }
 
 val store = configStore(applicationScope) {
-    onDisk(application = "inventory")                     // JVM: the storage directories of the operating system
+    onDisk(application = "inventory")                     // JVM and Kotlin/Native: the directories of the system
     secrets { resolver(environmentSecrets()) }
+    logger = engine.logger("inventory")                    // a kheck Logger, Logger.None by default
 }
 
 val config = store.openOrThrow(server) { environmentPrefix = "SERVER"; onCorrupt = OnCorrupt.Quarantine }
@@ -88,10 +91,11 @@ config.rollback()
 store.close()                                              // also closes the file system onDisk opened
 ```
 
-A store is set up for one place: `onDisk(application)` on the JVM, `inLocalStorage(prefix = "inventory:")` in the
-browser, `inFiles(fileSystem)` on a file system of Katalog the application already has, with `config://` for the
-texts and `state://konfig/` for the records of the store, or any `ConfigStorage` assigned to `storage`. `openOrThrow`
-throws a `ConfigOpenException` that holds the result; `open` returns it, so that every case can be handled.
+A store is set up for one place: `onDisk(application)` on the JVM and Kotlin/Native, `inLocalStorage(prefix =
+"inventory:")` in the browser, `inFiles(fileSystem)` on a file system of Katalog the application already has, with
+`config://` for the texts and `state://konfig/` for the records of the store, or any `ConfigStorage` assigned to
+`storage`. `openOrThrow` throws a `ConfigOpenException` that holds the result; `open` returns it, so that every case can
+be handled.
 
 - **Definitions and migrations** (`konfig-core`): a definition has a version and a gap-less chain of migrations on typed JSON pointers, or typed ones from an old to a new model; a downgrade follows only reversible
   steps. The schema is derived from the model with kaml-schema and checked before decoding, with the exact line and
@@ -139,9 +143,9 @@ a vulnerability.
 ```
 
 It needs JDK 25 and network access: besides compilation with warnings as errors, Detekt over main and test sources, the
-tests on the JVM and under Node.js and coverage, it runs Trivy, the standards audit and the Kreate assurance gate.
-[AGENTS.md](AGENTS.md) holds the rules every change follows and [CONTRIBUTING.md](CONTRIBUTING.md) how a change gets
-in.
+tests on the JVM, under Node.js and on the native target of the host and coverage, it runs Trivy, the standards audit
+and the Kreate assurance gate. [AGENTS.md](AGENTS.md) holds the rules every change follows and
+[CONTRIBUTING.md](CONTRIBUTING.md) how a change gets in.
 
 ## License
 

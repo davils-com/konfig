@@ -21,7 +21,7 @@ plugins {
 kreate {
     project {
         description = "The store of configurations: live values, atomic and journaled writes, history and " +
-            "rollback, on files of the file system of Konfig, on key-value storage such as Web Storage or in memory."
+            "rollback, on files of a file system of Katalog, on key-value storage such as Web Storage or in memory."
     }
 }
 

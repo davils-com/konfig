@@ -19,7 +19,7 @@ or by email to development@davils.com.
 
 Please include:
 
-- the affected Konfig version, module and target (JVM, or Wasm in which runtime),
+- the affected Konfig version, module and target (JVM, Kotlin/Native on which platform, or Wasm in which runtime),
 - a description of the impact — what an attacker gains,
 - the steps to reproduce it, ideally as a minimal Kotlin snippet or test,
 - any mitigation you are already aware of.
@@ -35,9 +35,9 @@ application do.
 
 The following are **in scope**:
 
-- a resolved secret of a configuration that appears in a written text, a history blob, a catalog file, a diagnostic,
-  an event, `inspect` or a `toString`, or a secret reference that is resolved from the environment, an override or
-  defaults,
+- a resolved secret of a configuration that appears in a written text, a history blob, a catalog file, a diagnostic, an
+  event, a log record, `inspect` or a `toString`, or a secret reference that is resolved from the environment, an
+  override or defaults,
 - a configuration text, include, journal, manifest or catalog lock that makes Konfig use memory or CPU beyond
   `ConfigurationLimits`, `StoreLimits` or `CatalogLimits`, or throw where a typed result is promised,
 - a configuration write that a crash leaves between its old and its new state after recovery, a recovery that rolls
@@ -45,8 +45,8 @@ The following are **in scope**:
 - a migration that loses a key the `Keep` policy keeps, or a catalog that accepts an edited released version, a
   lowered version, a missing migration or a field that is no longer secret,
 - a store or a catalog that touches storage outside the storage or the target the application handed it,
-- untrusted text that reaches a message, an event or a `toString` unescaped, so it can forge log lines or control a
-  terminal.
+- untrusted text that reaches a message, an event, a log record or a `toString` unescaped, so it can forge log lines or
+  control a terminal.
 
 The following are **not** vulnerabilities in Konfig:
 
@@ -80,7 +80,7 @@ Releases are published to `https://repo.davils.com/releases` and signed with the
 Actions run that built it:
 
 ```bash
-gh attestation verify konfig-store-jvm-1.0.0.jar --repo davils-com/konfig --signer-repo davils-com/kotlin-workflow
+gh attestation verify konfig-store-jvm-2.0.0.jar --repo davils-com/konfig --signer-repo davils-com/kotlin-workflow
 ```
 
 Snapshots in `https://repo.davils.com/snapshots` are neither signed nor attested and are not meant for production.

@@ -3,12 +3,13 @@
 Binding rules for every agent and every person working in this repository. Konfig is the configuration of Davils
 applications: definitions of `@Serializable` models with versions and migrations, layers, environment overrides,
 secrets, schema validation, live values and a crash-safe store on files, key-value storage or memory, and the catalog
-that freezes every released version, for Kotlin on the JVM and on WebAssembly (`wasmJs`). It reports through events on
-[konfetti](https://github.com/davils-com/konfetti) topics and meters, spans and health in
-[kollect](https://github.com/davils-com/kollect), is built on [Katalog](https://github.com/davils-com/katalog),
-[Knot](https://github.com/davils-com/knot), [kaml](https://github.com/davils-com/kaml) and
-[Kore](https://github.com/davils-com/kore), follows the rules of Kore and is published under the Apache License 2.0,
-with security first.
+that freezes every released version, for Kotlin on the JVM, on Kotlin/Native (`linuxX64`, `macosArm64`, `mingwX64`) and
+on WebAssembly (`wasmJs`). It reports through events on [konfetti](https://github.com/davils-com/konfetti) topics,
+meters, spans and health in [kollect](https://github.com/davils-com/kollect) and structured logs through `kore-kheck`,
+the logging API of Kore that [kheck](https://github.com/davils-com/kheck) implements, is built on
+[Katalog](https://github.com/davils-com/katalog), [Knot](https://github.com/davils-com/knot),
+[kaml](https://github.com/davils-com/kaml) and [Kore](https://github.com/davils-com/kore), follows the rules of Kore and
+is published under the Apache License 2.0, with security first.
 
 ## Repository
 
@@ -51,12 +52,17 @@ a `ConfigStorage` the application hands it.
 
 ## Targets
 
-Every library module is Kotlin Multiplatform with two targets, `jvm` and `wasmJs`, like Kore. The Wasm tests run under
-Node.js; the published klib runs in the browser, in web workers, under Deno and under Bun as well.
+Every library module is Kotlin Multiplatform with the targets `jvm`, `linuxX64`, `macosArm64`, `mingwX64` and
+`wasmJs`, like Kore and kollect. The Wasm tests run under Node.js; the published klib runs in the browser, in web
+workers, under Deno and under Bun as well. The native tests run on the target of the host, so Linux covers `linuxX64`,
+Windows `mingwX64` and the optional macOS runner of the pipeline `macosArm64`.
 
-- Code lives in `src/commonMain/kotlin` unless it needs the JVM.
-- A platform difference hides behind an `internal expect fun` in `<Role>.kt` with its `actual` in `<Role>.jvm.kt` and
-  `<Role>.wasmJs.kt`. Konfig declares no `expect` or `actual` class: they are a Beta language feature.
+- Code lives in `src/commonMain/kotlin` unless it needs a platform. What needs the local disk of the JVM and of
+  Kotlin/Native lives in `src/jvmAndNativeMain/kotlin`, the source set Kreate's `sharedSourceSets { jvmAndNative }`
+  adds: `onDisk` of `konfig-store`, because `katalog-local` serves both and WebAssembly has no local disk.
+- A platform difference hides behind an `internal expect fun` in `<Role>.kt` with its `actual` in `<Role>.wasmJs.kt`
+  and in `<Role>.jvmAndNative.kt` or `<Role>.jvm.kt` and `<Role>.native.kt`. Konfig declares no `expect` or `actual`
+  class: they are a Beta language feature.
 - JavaScript interop is written with `js("...")` or `@JsFun` in `src/wasmJsMain/kotlin` only, behind a file-level
   `@file:OptIn(ExperimentalWasmJsInterop::class)`. Every access to Web Locks is guarded, so that it gives nothing
   instead of failing in a runtime that lacks it.
@@ -69,11 +75,11 @@ Node.js; the published klib runs in the browser, in web workers, under Deno and 
 
 Nothing is done until it is green. `check` compiles with warnings as errors (Kotlin with progressive mode and extra
 warnings, javac with `-Xlint:all -Werror`), runs Detekt with type resolution, the Kreate rule set and `allRules` over
-the main and the test sources, the unit tests on the JVM and on Node.js, Kover verification at 97 % of lines, branches
-and instructions, the API and semver check, the license header check, the changelog check, every Trivy scan, the
-standards audit and the Kreate assurance gate, which blocks on every finding. The gate reads OSV.dev and deps.dev and
-Trivy downloads its database, so `check` needs the network. The build runs on JDK 25;
-`gradle/gradle-daemon-jvm.properties` pins the daemon to it and toolchains are never downloaded.
+the main and the test sources, the unit tests on the JVM, on Node.js and on the native target of the host, Kover
+verification at 97 % of lines, branches and instructions, the API and semver check, the license header check, the
+changelog check, every Trivy scan, the standards audit and the Kreate assurance gate, which blocks on every finding. The
+gate reads OSV.dev and deps.dev and Trivy downloads its database, so `check` needs the network. The build runs on JDK
+25; `gradle/gradle-daemon-jvm.properties` pins the daemon to it and toolchains are never downloaded.
 
 Every configuration is locked strictly, so a local checkout substituted with `--include-build` is refused as
 missing from the lock state. To try a change of Kore, Knot, Katalog, kaml, konfetti or kollect before its release,
@@ -197,8 +203,9 @@ declares. Konfig is built so that a mistake of a caller fails closed.
   never in main code. Every `ConfigStorage` passes the storage contract of `konfig-testing` and every definition with
   migrations its migration contract; a fake of an internal seam of a module stays in the tests of that module.
 - One `context` per behaviour or function; test names read as sentences.
-- Tests live in `src/commonUnitTest/kotlin`, which runs on the JVM and on Wasm, in the package of the code they test.
-  A test that needs the JVM lives in `src/jvmUnitTest/kotlin`; a test of common code stays common wherever it can.
+- Tests live in `src/commonUnitTest/kotlin`, which runs on every target, in the package of the code they test. A test
+  that needs the local disk lives in `src/jvmAndNativeUnitTest/kotlin` and one that needs the JVM, such as
+  `LoggingCostTest`, in `src/jvmUnitTest/kotlin`; a test of common code stays common wherever it can.
   `src/test` is rejected by the build. A `fixture` folder holds at least two files.
 - Time is virtual: stores take the clock and the time source of the test scheduler of Kotest
   (`coroutineTestScope = true`).
@@ -224,7 +231,7 @@ declares. Konfig is built so that a mistake of a caller fails closed.
   | `konfig.trivy` | Every Trivy scan |
   | `konfig.assurance` | The assurance gate, its members and its `ignore` rules |
   | `konfig.standards` | The standards Konfig follows, reviewed in `standards.lock` |
-  | `konfig.platform` | The JDK, the Kotlin compiler, the targets and the Java module name |
+  | `konfig.platform` | The JDK, the Kotlin compiler, the JVM, native and Wasm targets, the shared source sets and the Java module name |
   | `konfig.web-tools` | Node.js and Yarn for the Wasm target, from the repositories of the settings |
   | `konfig.testing` | Kotest, the test suites and `kore-testing` |
   | `konfig.detekt` | Detekt and its reports |

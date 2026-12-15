@@ -41,9 +41,11 @@ check:
 
 policy:
   # Line breaks, file locks and the default charset differ on Windows, so develop, main and a tag run there too.
+  # develop also runs on macOS, the only host whose tests reach the macosArm64 target. kotlin-workflow makes it an
+  # optional runner there, which runs only the tests of its own platform and holds nothing up.
   push-develop:
     stages: [check, snapshot]
-    os: [ubuntu-latest, windows-latest]
+    os: [ubuntu-latest, windows-latest, macos-latest]
     overrides:
       check:
         reproducible: { enabled: true }
@@ -85,6 +87,15 @@ release:
       - path: com/davils/konfig-core-wasm-js
         artifact: konfig-core-wasm-js
         task: ":konfig-core:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/konfig-core-linuxx64
+        artifact: konfig-core-linuxx64
+        task: ":konfig-core:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/konfig-core-macosarm64
+        artifact: konfig-core-macosarm64
+        task: ":konfig-core:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/konfig-core-mingwx64
+        artifact: konfig-core-mingwx64
+        task: ":konfig-core:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/konfig-core
         artifact: konfig-core
         task: ":konfig-core:publishKotlinMultiplatformPublicationToDavilsRepository"
@@ -94,6 +105,15 @@ release:
       - path: com/davils/konfig-store-wasm-js
         artifact: konfig-store-wasm-js
         task: ":konfig-store:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/konfig-store-linuxx64
+        artifact: konfig-store-linuxx64
+        task: ":konfig-store:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/konfig-store-macosarm64
+        artifact: konfig-store-macosarm64
+        task: ":konfig-store:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/konfig-store-mingwx64
+        artifact: konfig-store-mingwx64
+        task: ":konfig-store:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/konfig-store
         artifact: konfig-store
         task: ":konfig-store:publishKotlinMultiplatformPublicationToDavilsRepository"
@@ -103,6 +123,15 @@ release:
       - path: com/davils/konfig-catalog-wasm-js
         artifact: konfig-catalog-wasm-js
         task: ":konfig-catalog:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/konfig-catalog-linuxx64
+        artifact: konfig-catalog-linuxx64
+        task: ":konfig-catalog:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/konfig-catalog-macosarm64
+        artifact: konfig-catalog-macosarm64
+        task: ":konfig-catalog:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/konfig-catalog-mingwx64
+        artifact: konfig-catalog-mingwx64
+        task: ":konfig-catalog:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/konfig-catalog
         artifact: konfig-catalog
         task: ":konfig-catalog:publishKotlinMultiplatformPublicationToDavilsRepository"
@@ -112,6 +141,15 @@ release:
       - path: com/davils/konfig-testing-wasm-js
         artifact: konfig-testing-wasm-js
         task: ":konfig-testing:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/konfig-testing-linuxx64
+        artifact: konfig-testing-linuxx64
+        task: ":konfig-testing:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/konfig-testing-macosarm64
+        artifact: konfig-testing-macosarm64
+        task: ":konfig-testing:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/konfig-testing-mingwx64
+        artifact: konfig-testing-mingwx64
+        task: ":konfig-testing:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/konfig-testing
         artifact: konfig-testing
         task: ":konfig-testing:publishKotlinMultiplatformPublicationToDavilsRepository"

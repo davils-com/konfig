@@ -40,8 +40,11 @@ internal class PreviousReading(private val fileSystem: FileSystem, private val d
         catalog.entries.forEach { entry ->
             val path = reading.highestOf(entry.id)?.let { highest -> CatalogPaths.schemaOf(entry.id, highest) }
             val read = path?.let { located -> textOf(located, CatalogLimits.MAX_SCHEMA_SIZE) }
-            if (read is FileResult.Failure) return read
-            val text = (read as? FileResult.Success)?.value
+            val text = when (read) {
+                is FileResult.Success -> read.value
+                is FileResult.Failure -> return read
+                null -> null
+            }
             if (path != null && text != null) schemas[path] = text
         }
         return FileResult.Success(CatalogPrevious(lock = lock, schemas = schemas))

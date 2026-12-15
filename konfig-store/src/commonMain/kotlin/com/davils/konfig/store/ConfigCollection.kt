@@ -217,7 +217,10 @@ public class ConfigCollection<T> internal constructor(
             configure()
             scope(ConfigScope.User, resourceOf(name))
         }
-        val config = (opening as? Opening.Opened<T>)?.config
+        val config = when (opening) {
+            is Opening.Opened -> opening.config
+            is Opening.Invalid, is Opening.Corrupt, is Opening.TooNew, is Opening.Unavailable -> null
+        }
         if (config == null) {
             mutableRefused.value += name to opening
             return null

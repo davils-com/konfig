@@ -72,7 +72,11 @@ internal class TextLeaves(private val valueLength: Int) {
         val key = (entry.key as YamlNode.Scalar).value
         val path = tokens + key
         val value = entry.value
-        val nested = (value as? YamlNode.Mapping)?.takeIf { mapping -> isFlat(mapping) && mapping.entries.isNotEmpty() }
+        val mapping = when (value) {
+            is YamlNode.Mapping -> value
+            is YamlNode.Scalar, is YamlNode.Sequence -> null
+        }
+        val nested = mapping?.takeIf { found -> isFlat(found) && found.entries.isNotEmpty() }
             ?: return listOf(Leaf(path, yaml.emit(value).removeSuffix(LINE_BREAK)))
         return nested.entries.flatMap { child -> leavesOf(child, path) }
     }
@@ -93,21 +97,31 @@ internal class TextLeaves(private val valueLength: Int) {
         return documents.firstOrNull()?.root ?: yamlMapping(emptyList())
     }
 
-    private class Branch {
-        private val children: MutableMap<String, Any> = linkedMapOf()
+    private sealed interface Slot {
+        fun insert(tokens: List<String>, value: YamlNode): Boolean
 
-        fun insert(tokens: List<String>, value: YamlNode): Boolean {
+        fun node(): YamlNode
+    }
+
+    private class Filled(private val value: YamlNode) : Slot {
+        override fun insert(tokens: List<String>, value: YamlNode): Boolean = false
+
+        override fun node(): YamlNode = value
+    }
+
+    private class Branch : Slot {
+        private val children: MutableMap<String, Slot> = linkedMapOf()
+
+        override fun insert(tokens: List<String>, value: YamlNode): Boolean {
             val head = tokens.first()
             val rest = tokens.drop(1)
-            if (rest.isEmpty()) return children.put(head, value) == null
-            val child = children.getOrPut(head) { Branch() } as? Branch
-            return child?.insert(rest, value) == true
+            if (rest.isEmpty()) return children.put(head, Filled(value)) == null
+            val child = children.getOrPut(head) { Branch() }
+            return child.insert(rest, value)
         }
 
-        fun node(): YamlNode = yamlMapping(
-            children.map { (key, child) ->
-                YamlEntry(key = yamlScalar(key), value = (child as? Branch)?.node() ?: child as YamlNode)
-            },
+        override fun node(): YamlNode = yamlMapping(
+            children.map { (key, child) -> YamlEntry(key = yamlScalar(key), value = child.node()) },
         )
     }
 }

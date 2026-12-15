@@ -60,7 +60,10 @@ internal class Engine<T>(
 
     suspend fun settled(): Prepared<T> {
         val first = preparation.prepare()
-        val corrupt = (first as? Prepared.Refused)?.loading as? Loading.Corrupt
+        val corrupt = when (first) {
+            is Prepared.Refused -> first.loading as? Loading.Corrupt
+            is Prepared.Ready -> null
+        }
         val repairable = corrupt?.takeUnless { context.storage.isReadOnly }
         val isRepaired = repairable?.let { found -> repaired(found) } == true
         val prepared = preparation.takeIf { isRepaired }?.prepare() ?: first
@@ -111,7 +114,7 @@ internal class Engine<T>(
             entry?.blob
         }
         val section = blobs.firstNotNullOfOrNull { blob ->
-            val text = (history.text(blob) as? Attempt.Ok)?.value
+            val text = history.text(blob).valueOrNull
             text?.let { found -> readableSection(found, corrupt.resource, scope) }
         }
         return section?.let { found ->
@@ -151,7 +154,7 @@ internal class Engine<T>(
         val locked = context.storage.locked(listOf(corrupt.resource), context.lockTimeout) {
             Quarantines.moved(context.storage, quarantine, context.now())
         }
-        val moved = (locked as? Locked.Done)?.value ?: return false
+        val moved = locked.valueOr { null } ?: return false
         context.telemetry.quarantined()
         val event = ConfigEvent.Quarantined(
             definition = definition.id,

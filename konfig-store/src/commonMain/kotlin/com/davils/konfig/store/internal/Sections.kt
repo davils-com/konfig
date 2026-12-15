@@ -113,5 +113,8 @@ internal class Sections(private val definition: ConfigDefinition<*>) {
         return YamlEntry(key = entry.key, value = without(entry.value, rest)).takeIf { rest.isNotEmpty() }
     }
 
-    private fun keyOf(entry: YamlEntry): String? = (entry.key as? YamlNode.Scalar)?.value
+    private fun keyOf(entry: YamlEntry): String? = when (val key = entry.key) {
+        is YamlNode.Scalar -> key.value
+        is YamlNode.Sequence, is YamlNode.Mapping -> null
+    }
 }

@@ -20,7 +20,15 @@ import com.davils.konfig.store.storage.Resource
 import com.davils.konfig.store.storage.StorageFailure
 
 internal sealed interface Attempt<out T> {
-    data class Ok<T>(val value: T) : Attempt<T>
+    val valueOrNull: T?
 
-    data class Refused(val resource: Resource?, val failure: StorageFailure) : Attempt<Nothing>
+    data class Ok<T>(val value: T) : Attempt<T> {
+        override val valueOrNull: T
+            get() = value
+    }
+
+    data class Refused(val resource: Resource?, val failure: StorageFailure) : Attempt<Nothing> {
+        override val valueOrNull: Nothing?
+            get() = null
+    }
 }

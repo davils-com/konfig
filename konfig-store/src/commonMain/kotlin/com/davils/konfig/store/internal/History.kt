@@ -94,7 +94,10 @@ internal class History(private val context: StoreContext, private val id: String
 
     suspend fun saved(plan: ManifestPlan): StorageFailure? {
         val written = storage.write(resource = manifest, text = plan.text, ifUnchanged = null, isPrivate = true)
-        val failure = (written as? ResourceWrite.Failed)?.failure
+        val failure = when (written) {
+            is ResourceWrite.Failed -> written.failure
+            ResourceWrite.Written, ResourceWrite.Conflict -> null
+        }
         if (failure == null) collected(plan.record)
         return failure
     }
@@ -149,10 +152,15 @@ internal class History(private val context: StoreContext, private val id: String
     }
 
     private suspend fun collected(record: ManifestRecord) {
-        val names = (storage.list(ResourceArea.State, id) as? ResourceListing.Listed)?.names ?: return
+        val names = when (val listing = storage.list(ResourceArea.State, id)) {
+            is ResourceListing.Listed -> listing.names
+            is ResourceListing.Failed -> return
+        }
         if (names.any(Quarantines::isQuarantine)) return
-        val listing = storage.list(ResourceArea.State, "$id/$BLOBS") as? ResourceListing.Listed
-        val blobs = listing?.names.orEmpty()
+        val blobs = when (val listing = storage.list(ResourceArea.State, "$id/$BLOBS")) {
+            is ResourceListing.Listed -> listing.names
+            is ResourceListing.Failed -> emptyList()
+        }
         val referenced = record.snapshots.flatMap { snapshot -> snapshot.resources.mapNotNull(SnapshotEntry::blob) }
         val oldest = context.now() - policy.grace.inWholeMilliseconds
         val stale = blobs.filter { name ->

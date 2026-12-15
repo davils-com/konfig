@@ -94,7 +94,10 @@ private suspend fun backupLength(): Int {
 }
 
 private suspend fun stateNames(storage: ConfigStorage): List<String> =
-    (storage.list(ResourceArea.State, "server") as? ResourceListing.Listed)?.names.orEmpty()
+    when (val listing = storage.list(ResourceArea.State, "server")) {
+        is ResourceListing.Listed -> listing.names
+        is ResourceListing.Failed -> emptyList()
+    }
 
 private suspend fun leftJournal(storage: ConfigStorage): Int {
     val crashing = CrashingStorage(storage, crashAfter = 1)

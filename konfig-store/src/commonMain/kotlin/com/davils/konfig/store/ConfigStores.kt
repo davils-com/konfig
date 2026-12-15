@@ -26,8 +26,10 @@ import kotlinx.coroutines.CoroutineScope
  *     storage = fileStorage(fileSystem, root = Path.parse("config://"), state = Path.parse("state://configuration"))
  *     secrets { resolver(environmentSecrets()) }
  * }
- * val config = (store.open(server) as? Opening.Opened)?.config
- * config?.value?.collect { value -> apply(value) }
+ * when (val opening = store.open(server)) {
+ *     is Opening.Opened -> opening.config.value.collect { value -> apply(value) }
+ *     is Opening.Invalid, is Opening.Corrupt, is Opening.TooNew, is Opening.Unavailable -> refuse(opening)
+ * }
  * ```
  *
  * Creating a store touches no storage; [ConfigStore.open] reads it.

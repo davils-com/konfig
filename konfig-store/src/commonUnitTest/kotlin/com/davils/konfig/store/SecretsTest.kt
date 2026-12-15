@@ -25,7 +25,6 @@ import com.davils.konfetti.testing.testEventBus
 import com.davils.konfig.core.secret.SecretResolution
 import com.davils.konfig.core.secret.SecretResolver
 import com.davils.konfig.core.secret.environmentSecrets
-import com.davils.konfig.store.fixture.MAX_SIZE
 import com.davils.konfig.store.fixture.MEMORY
 import com.davils.konfig.store.fixture.SERVER
 import com.davils.konfig.store.fixture.config
@@ -39,7 +38,6 @@ import com.davils.konfig.store.storage.ConfigStorage
 import com.davils.konfig.store.storage.Resource
 import com.davils.konfig.store.storage.ResourceArea
 import com.davils.konfig.store.storage.ResourceListing
-import com.davils.konfig.store.storage.ResourceRead
 import com.davils.konfig.store.storage.memoryStorage
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
@@ -84,11 +82,14 @@ private suspend fun revealed(resolver: SecretResolver, locator: String): String 
 }
 
 private suspend fun ConfigStorage.everyText(area: ResourceArea, directory: String = ""): List<String> {
-    val names = (list(area, directory) as? ResourceListing.Listed)?.names.orEmpty()
+    val names = when (val listing = list(area, directory)) {
+        is ResourceListing.Listed -> listing.names
+        is ResourceListing.Failed -> emptyList()
+    }
     val texts = names.mapNotNull { name ->
         val parts = listOf(directory, name).filter(String::isNotEmpty)
         val path = parts.joinToString("/")
-        (read(Resource(area, path), MAX_SIZE) as? ResourceRead.Present)?.text
+        textOf(Resource(area, path))
     }
     val nested = listOf("server", "server/blobs").filter { directory.isEmpty() && area == ResourceArea.State }
     return texts + nested.flatMap { found -> everyText(area, found) }

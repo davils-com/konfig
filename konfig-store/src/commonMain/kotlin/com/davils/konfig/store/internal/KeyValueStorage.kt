@@ -114,7 +114,10 @@ internal class KeyValueStorage(private val store: KeyValueStore, private val opt
         val failure = values.filterIsInstance<KeyValueRead.Failed>().firstOrNull()
         val isMissing = values.any { value -> value == KeyValueRead.Absent }
         val read = suffixes.zip(values).mapNotNull { (suffix, value) ->
-            (value as? KeyValueRead.Value)?.let { found -> Leaf(layout.tokensOf(suffix), found.value) }
+            when (value) {
+                is KeyValueRead.Value -> Leaf(layout.tokensOf(suffix), value.value)
+                KeyValueRead.Absent, is KeyValueRead.Failed -> null
+            }
         }
         val failed = failure?.let { found -> Reading.Done(ResourceRead.Failed(found.failure)) }
         return failed ?: Reading.Retry.takeIf { isMissing } ?: Reading.Done(textOf(head, read, maxSize))

@@ -210,9 +210,16 @@ public class ConfigStore internal constructor(public val configuration: ConfigSt
     private fun reported(id: String, opening: Opening<*>) {
         val outcome = Outcomes.nameOf(opening)
         context.telemetry.opened(outcome)
-        val resources = (opening as? Opening.Opened<*>)?.run { config.inspect().resources }
-        val event = resources?.let { found -> ConfigEvent.Opened(definition = id, resources = found.size) }
-            ?: ConfigEvent.OpenFailed(definition = id, outcome = outcome)
+        val event = when (opening) {
+            is Opening.Opened -> {
+                val inspection = opening.config.inspect()
+                ConfigEvent.Opened(definition = id, resources = inspection.resources.size)
+            }
+
+            is Opening.Invalid, is Opening.Corrupt, is Opening.TooNew, is Opening.Unavailable -> {
+                ConfigEvent.OpenFailed(definition = id, outcome = outcome)
+            }
+        }
         context.telemetry.emit(event)
     }
 }

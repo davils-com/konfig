@@ -143,12 +143,17 @@ internal class MigrationVerifier<T>(
         private fun down(check: MigrationCheck, upgraded: YamlNode, to: Int): YamlNode? =
             migrated(check = check, content = upgraded, from = current, to = to)
 
-        private fun migrated(check: MigrationCheck, content: YamlNode, from: Int, to: Int): YamlNode? {
-            val outcome = chain.migrate(content = content, from = from, to = to)
-            val failure = outcome as? MigrationOutcome.Failed
-            failure?.let { found -> failed(check, from, found.diagnostic) }
-            return (outcome as? MigrationOutcome.Migrated)?.content
-        }
+        private fun migrated(check: MigrationCheck, content: YamlNode, from: Int, to: Int): YamlNode? =
+            when (val outcome = chain.migrate(content = content, from = from, to = to)) {
+                is MigrationOutcome.Migrated -> {
+                    outcome.content
+                }
+
+                is MigrationOutcome.Failed -> {
+                    failed(check, from, outcome.diagnostic)
+                    null
+                }
+            }
 
         private suspend fun decoded(check: MigrationCheck, upgraded: YamlNode): Boolean {
             val layer = ConfigLayer(origin = origin, role = LayerRole.Root, content = upgraded)

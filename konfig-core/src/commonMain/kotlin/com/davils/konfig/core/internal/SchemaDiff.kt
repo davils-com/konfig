@@ -193,7 +193,8 @@ internal class SchemaDiff(private val oldRoot: JsonSchemaObject, private val new
     }
 
     private fun discriminatorOf(variant: JsonSchemaObject): String {
-        val constants = variant.properties.values.mapNotNull { property -> (property as? JsonSchemaObject)?.const }
+        val objects = variant.properties.values.filterIsInstance<JsonSchemaObject>()
+        val constants = objects.mapNotNull(JsonSchemaObject::const)
         val constant = constants.firstOrNull()
         return constant.string().orEmpty()
     }

@@ -37,8 +37,10 @@ internal fun state(name: String): Resource = Resource(ResourceArea.State, name)
 
 internal fun linesOf(vararg lines: String): String = lines.joinToString(separator = "\n", postfix = "\n")
 
-internal suspend fun ConfigStorage.textOf(resource: Resource): String? =
-    (read(resource, MAX_SIZE) as? ResourceRead.Present)?.text
+internal suspend fun ConfigStorage.textOf(resource: Resource): String? = when (val read = read(resource, MAX_SIZE)) {
+    is ResourceRead.Present -> read.text
+    ResourceRead.Absent, is ResourceRead.TooLarge, is ResourceRead.Failed -> null
+}
 
 internal suspend fun ConfigStorage.put(resource: Resource, text: String) {
     write(resource = resource, text = text, ifUnchanged = null, isPrivate = false) shouldBe ResourceWrite.Written

@@ -81,7 +81,7 @@ internal class Preparation<T>(
 
     private fun readied(state: State<T>, loading: Loading.Loaded): Prepared<T> {
         val renderings = state.units.map { unit -> unit to renderingOf(unit, isCleaned = unit !in loading.units) }
-        val refusals = renderings.mapNotNull { (_, rendering) -> (rendering as? TextRendering.Refused)?.diagnostic }
+        val refusals = renderings.mapNotNull { (_, rendering) -> refusalOf(rendering) }
         if (refusals.isNotEmpty()) return Prepared.Refused(Loading.Invalid(refusals))
         val pending = renderings.mapNotNull { (unit, rendering) -> pendingOf(unit, rendering?.text) }
         val isMigrated = state.units.any(LoadedUnit::isMigrated)
@@ -117,7 +117,10 @@ internal class Preparation<T>(
         val isRepairing = resolution is Resolution.Rejected && policies.onInvalid == OnInvalid.Repair
         val isDropping = resolution is Resolution.Resolved && policies.onUnknown == OnUnknown.Drop
         val errors = resolution.diagnostics.filter { diagnostic -> diagnostic.isError && isRepairing }
-        val unknown = (resolution as? Resolution.Resolved)?.unknown.orEmpty().filter { isDropping }
+        val unknown = when (resolution) {
+            is Resolution.Resolved -> resolution.unknown.filter { isDropping }
+            is Resolution.Rejected -> emptyList()
+        }
         return (errors.map(ConfigDiagnostic::pointer) + unknown).distinct()
     }
 
@@ -131,6 +134,11 @@ internal class Preparation<T>(
         return units.mapIndexed { index, unit ->
             unit.copy(content = contents[index] ?: unit.content)
         }
+    }
+
+    private fun refusalOf(rendering: TextRendering?): ConfigDiagnostic? = when (rendering) {
+        is TextRendering.Refused -> rendering.diagnostic
+        is TextRendering.Rendered, null -> null
     }
 
     private fun renderingOf(unit: LoadedUnit, isCleaned: Boolean): TextRendering? {

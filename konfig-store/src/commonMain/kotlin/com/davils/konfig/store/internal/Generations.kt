@@ -58,7 +58,7 @@ internal class Generations(
             store.get(layout.indexKeyOf(resource, generation.generation, index))
         }
         val failure = chunks.filterIsInstance<KeyValueRead.Failed>().firstOrNull()
-        val values = chunks.mapNotNull { chunk -> (chunk as? KeyValueRead.Value)?.value }
+        val values = chunks.filterIsInstance<KeyValueRead.Value>().map(KeyValueRead.Value::value)
         val index = values.joinToString("")
         val suffixes = index.split(LINE).takeIf { values.size == chunks.size }
         val isCounted = suffixes == null || suffixes.size == generation.count
@@ -76,7 +76,7 @@ internal class Generations(
     }
 
     suspend fun removed(resource: Resource, generation: Retired) {
-        val suffixes = (suffixesOf(resource, generation) as? Attempt.Ok)?.value.orEmpty()
+        val suffixes = suffixesOf(resource, generation).valueOrNull.orEmpty()
         val prefix = layout.generationPrefixOf(resource, generation.generation)
         suffixes.forEach { suffix -> store.remove(prefix + suffix) }
         repeat(
@@ -96,7 +96,10 @@ internal class Generations(
     }
 
     private suspend fun orphansRemoved(oldest: Long) {
-        val keys = (store.keys() as? KeyValueListing.Listed)?.keys.orEmpty()
+        val keys = when (val listing = store.keys()) {
+            is KeyValueListing.Listed -> listing.keys
+            is KeyValueListing.Failed -> emptyList()
+        }
         val old = keys
             .mapNotNull { key -> layout.generationKeyOf(key)?.let { found -> key to found } }
             .filter { (_, found) -> layout.millisOf(found.generation) < oldest }

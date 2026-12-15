@@ -131,7 +131,10 @@ public class FakeSecretResolver internal constructor(
         locator.isNotEmpty() && locator.length <= ConfigurationLimits.MAX_REFERENCE_LENGTH && CLOSE !in locator
 
     private fun isTimely(secret: FakeSecret): Boolean {
-        val lease = (secret.answer as? FakeAnswer.Resolved)?.lease
+        val lease = when (val answer = secret.answer) {
+            is FakeAnswer.Resolved -> answer.lease
+            is FakeAnswer.Missing, is FakeAnswer.Failed, is FakeAnswer.Throwing -> null
+        }
         val isLeased = lease == null || lease.isPositive()
         return isLeased && !secret.delay.isNegative()
     }

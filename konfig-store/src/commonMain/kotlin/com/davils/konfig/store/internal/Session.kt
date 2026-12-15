@@ -205,7 +205,7 @@ internal class Session<T>(engine: Engine<T>, initial: State<T>, private val onCl
         mutex.withLock {
             val state = live.state
             val stamps = state.watched.map { resource ->
-                (context.storage.stampOf(resource, context.configuration.maxResourceSize) as? Attempt.Ok)?.value
+                context.storage.stampOf(resource, context.configuration.maxResourceSize).valueOrNull
             }
             val isCurrent = state.watched.zip(stamps).all { (resource, stamp) -> stamp == expectedOf(state, resource) }
             if (!isCurrent) writes.reloaded(ConfigChangeCause.Reloaded)

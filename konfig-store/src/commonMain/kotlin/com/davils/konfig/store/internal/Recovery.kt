@@ -104,7 +104,7 @@ internal class Recovery(private val context: StoreContext, private val id: Strin
 
     private suspend fun restoredBefore(resource: Resource, entry: JournalEntry, current: ResourceStamp): Boolean {
         val blob = entry.blob?.let { name -> history.text(name) }
-        val text = (blob as? Attempt.Ok)?.value
+        val text = blob?.valueOrNull
         val isAbsent = entry.before == ResourceStamp.ABSENT.value
         val isMissing = text == null
         val isConsistent = isAbsent == isMissing

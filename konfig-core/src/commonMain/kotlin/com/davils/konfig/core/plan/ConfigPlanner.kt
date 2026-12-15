@@ -231,7 +231,10 @@ public class ConfigPlanner<T> internal constructor(
                 }
             }
             val refused = renderings.mapNotNull { (_, _, rendering) ->
-                (rendering as? TextRendering.Refused)?.diagnostic
+                when (rendering) {
+                    is TextRendering.Refused -> rendering.diagnostic
+                    is TextRendering.Rendered -> null
+                }
             }
             val found = diagnostics + refused.distinct()
             return ConfigPlan(writes = writes, changed = changed, shadowed = shadowed, diagnostics = found)

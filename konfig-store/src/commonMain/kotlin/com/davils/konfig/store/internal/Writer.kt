@@ -111,7 +111,11 @@ internal class Writer(private val context: StoreContext, id: String, private val
     private suspend fun journalWritten(text: String): Commit? {
         val written = storage.write(resource = journal, text = text, ifUnchanged = null, isPrivate = true)
         if (written == ResourceWrite.Written) return null
-        return Commit.Failed(journal, (written as? ResourceWrite.Failed)?.failure ?: StorageFailure.Failed)
+        val failure = when (written) {
+            is ResourceWrite.Failed -> written.failure
+            ResourceWrite.Written, ResourceWrite.Conflict -> StorageFailure.Failed
+        }
+        return Commit.Failed(journal, failure)
     }
 
     private suspend fun applied(pending: Pending): Commit? {

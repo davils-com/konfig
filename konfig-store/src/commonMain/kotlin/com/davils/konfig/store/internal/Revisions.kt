@@ -145,7 +145,7 @@ internal class Revisions<T>(private val live: Live<T>, private val writes: Write
         }
         val refused = relevant.firstNotNullOfOrNull { (_, text) -> text as? Attempt.Refused }
         if (refused != null) return refused
-        val changes = relevant.map { (unit, text) -> changeOf(unit, (text as? Attempt.Ok)?.value) }
+        val changes = relevant.map { (unit, text) -> changeOf(unit, text?.valueOrNull) }
         return Attempt.Ok(changes.distinctBy(Change::resource))
     }
 

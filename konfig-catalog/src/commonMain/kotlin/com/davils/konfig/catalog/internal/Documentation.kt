@@ -72,7 +72,11 @@ internal object Documentation {
     }
 
     private fun StringBuilder.section(node: JsonSchemaNode) {
-        val record = (node as? JsonSchemaObject)?.takeIf { schema -> schema.properties.isNotEmpty() }
+        val schema = when (node) {
+            is JsonSchemaObject -> node
+            is JsonSchemaBoolean -> null
+        }
+        val record = schema?.takeIf { found -> found.properties.isNotEmpty() }
         if (record == null) {
             appendLine("Type: ${Markdown.escaped(typeOf(node))}")
             return

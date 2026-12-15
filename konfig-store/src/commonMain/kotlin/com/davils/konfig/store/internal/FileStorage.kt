@@ -178,13 +178,19 @@ internal class FileStorage(private val fileSystem: FileSystem, private val root:
     }
 
     private fun deletedOf(deleted: FileResult<Unit>): ResourceWrite {
-        val failure = (deleted as? FileResult.Failure)?.failure ?: return ResourceWrite.Written
+        val failure = when (deleted) {
+            is FileResult.Success -> return ResourceWrite.Written
+            is FileResult.Failure -> deleted.failure
+        }
         val failed = ResourceWrite.Failed(FileFailures.of(failure))
         return ResourceWrite.Written.takeIf { failure == FileFailure.NotFound } ?: failed
     }
 
     private fun writeOf(written: FileResult<*>): ResourceWrite {
-        val failure = (written as? FileResult.Failure)?.failure ?: return ResourceWrite.Written
+        val failure = when (written) {
+            is FileResult.Success -> return ResourceWrite.Written
+            is FileResult.Failure -> written.failure
+        }
         val failed = ResourceWrite.Failed(FileFailures.of(failure))
         return ResourceWrite.Conflict.takeIf { FileFailures.isConflict(failure) } ?: failed
     }
@@ -213,7 +219,16 @@ internal class FileStorage(private val fileSystem: FileSystem, private val root:
     private fun baseOf(area: ResourceArea): Path = root.takeIf { area == ResourceArea.Config } ?: state
 
     private fun changesOf(event: FileEvent): List<ResourceChange> {
-        val target = (event as? FileEvent.Moved)?.target
+        val target = when (event) {
+            is FileEvent.Moved -> event.target
+
+            is FileEvent.Created,
+            is FileEvent.Deleted,
+            is FileEvent.ContentChanged,
+            is FileEvent.AttributesChanged,
+            is FileEvent.Resynchronized,
+            -> null
+        }
         val moved = target?.let(::changeOf)
         val changes = listOfNotNull(changeOf(event.path), moved)
         return listOf(ResourceChange.Resynchronized).takeIf { event is FileEvent.Resynchronized } ?: changes

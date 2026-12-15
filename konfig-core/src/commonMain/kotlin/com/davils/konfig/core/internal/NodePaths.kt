@@ -55,7 +55,10 @@ internal object NodePaths {
         return mapping.entries.all { entry -> isSkeleton(entry.value) }
     }
 
-    fun keyOf(entry: YamlEntry): String? = (entry.key as? YamlNode.Scalar)?.value
+    fun keyOf(entry: YamlEntry): String? = when (val key = entry.key) {
+        is YamlNode.Scalar -> key.value
+        is YamlNode.Sequence, is YamlNode.Mapping -> null
+    }
 
     fun textAt(node: YamlNode, pointer: JsonPointer): String {
         val value = valueAt(node, pointer)
@@ -72,9 +75,15 @@ internal object NodePaths {
         return leavesOf(entry.value, at.child(key))
     }
 
-    fun entriesOf(node: YamlNode): List<YamlEntry> = (node as? YamlNode.Mapping)?.entries.orEmpty()
+    fun entriesOf(node: YamlNode): List<YamlEntry> = when (node) {
+        is YamlNode.Mapping -> node.entries
+        is YamlNode.Scalar, is YamlNode.Sequence -> emptyList()
+    }
 
-    fun itemsOf(node: YamlNode): List<YamlNode> = (node as? YamlNode.Sequence)?.items.orEmpty()
+    fun itemsOf(node: YamlNode): List<YamlNode> = when (node) {
+        is YamlNode.Sequence -> node.items
+        is YamlNode.Scalar, is YamlNode.Mapping -> emptyList()
+    }
 
     fun relative(pointer: JsonPointer, base: JsonPointer): JsonPointer {
         if (!pointer.startsWith(base)) return JsonPointer.ROOT

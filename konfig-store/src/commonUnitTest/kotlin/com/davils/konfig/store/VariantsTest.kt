@@ -24,8 +24,6 @@ import com.davils.katalog.core.path.Scheme
 import com.davils.kollect.core.MeterRegistry
 import com.davils.kollect.core.meterRegistry
 import com.davils.kollect.core.name.MetricName
-import com.davils.kollect.core.snapshot.GaugePoint
-import com.davils.kollect.core.snapshot.SumPoint
 import com.davils.konfetti.testing.testEventBus
 import com.davils.konfig.core.configuration
 import com.davils.konfig.core.origin.ConfigScope
@@ -38,6 +36,7 @@ import com.davils.konfig.store.fixture.Server
 import com.davils.konfig.store.fixture.WINDOW
 import com.davils.konfig.store.fixture.config
 import com.davils.konfig.store.fixture.linesOf
+import com.davils.konfig.store.fixture.numberOf
 import com.davils.konfig.store.fixture.onlyWhen
 import com.davils.konfig.store.fixture.opened
 import com.davils.konfig.store.fixture.put
@@ -74,7 +73,7 @@ private const val BOTH_AND_INCLUDE: Int = 3
 
 private fun MeterRegistry.total(name: String): Double {
     val family = snapshot().family(MetricName.of(name)) ?: return 0.0
-    return family.points.sumOf { point -> (point as? SumPoint)?.value ?: (point as? GaugePoint)?.value ?: 0.0 }
+    return family.points.sumOf { point -> numberOf(point) ?: 0.0 }
 }
 
 class VariantsTest : FunSpec({

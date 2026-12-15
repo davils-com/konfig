@@ -33,7 +33,10 @@ internal class SkewedProvider(private val provider: MemoryProvider) : FileProvid
 
     override suspend fun attributes(path: RelativePath): ProviderResult<FileAttributes> {
         val found = provider.attributes(path)
-        val attributes = (found as? ProviderResult.Success)?.value
+        val attributes = when (found) {
+            is ProviderResult.Success -> found.value
+            is ProviderResult.Failure -> null
+        }
         val size = claimedSize
         if (attributes == null || size == null) return found
         return ProviderResult.Success(

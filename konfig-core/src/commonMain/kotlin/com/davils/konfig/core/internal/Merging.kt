@@ -32,7 +32,7 @@ import com.davils.konfig.core.diagnostic.ConfigDiagnostic
 import com.davils.konfig.core.layer.ConfigLayer
 import com.davils.konfig.core.layer.ConfigOrigins
 import com.davils.konfig.core.layer.LayerRole
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.validation.violation.Severity
 import com.davils.kore.core.validation.violation.ViolationCode
 
@@ -79,7 +79,7 @@ internal class Merging(private val definition: ConfigDefinition<*>, private val 
             )
         }
         val all = listOf(YamlLayer(DEFAULTS, defaults ?: NodePaths.EMPTY)) + named
-        return contained { YamlMerger(definition.mergeOptions, limits).merge(all) }.getOrNull()
+        return isolated { YamlMerger(definition.mergeOptions, limits).merge(all) }.getOrNull()
     }
 
     private fun nodeOf(merged: YamlMerged?): YamlNode {
@@ -103,7 +103,7 @@ internal class Merging(private val definition: ConfigDefinition<*>, private val 
 
     private fun mergedPatch(node: YamlNode, layer: ConfigLayer): Patched? {
         val target = NodePaths.valueAt(node, layer.at) ?: NodePaths.EMPTY
-        val merged = contained { JsonMergePatch(layer.content, limits).apply(target) }.getOrNull() ?: return null
+        val merged = isolated { JsonMergePatch(layer.content, limits).apply(target) }.getOrNull() ?: return null
         val pointers = NodePaths.leavesOf(layer.content, layer.at)
         return Patched(NodePaths.with(node, layer.at, merged), pointers)
     }

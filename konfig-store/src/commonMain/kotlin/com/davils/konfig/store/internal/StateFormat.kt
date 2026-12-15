@@ -21,7 +21,7 @@ import com.davils.kaml.serialization.YamlDecoding
 import com.davils.kaml.serialization.YamlFormat
 import com.davils.kaml.serialization.yamlFormat
 import com.davils.konfig.store.StoreLimits
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlinx.serialization.KSerializer
 
 private const val NODES: Long = 4_000_000L
@@ -42,7 +42,7 @@ internal object StateFormat {
     fun <T> encoded(serializer: KSerializer<T>, value: T): String = format.encodeToString(serializer, value)
 
     fun <T> encodedWithin(serializer: KSerializer<T>, value: T, limit: Long): String? {
-        val text = contained { format.encodeToString(serializer, value) }.getOrNull()
+        val text = isolated { format.encodeToString(serializer, value) }.getOrNull()
         return text?.takeIf { found -> found.encodeToByteArray().size <= limit }
     }
 

@@ -32,7 +32,7 @@ import com.davils.konfig.core.internal.RemoteTally
 import com.davils.konfig.core.internal.Words
 import com.davils.konfig.core.origin.ConfigOrigin
 import com.davils.kore.core.annotation.DavilsInternal
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.text.SafeText
 import com.davils.kore.core.validation.violation.Severity
 import com.davils.kore.core.validation.violation.ViolationCode
@@ -175,7 +175,7 @@ public object ConfigLayers {
         val tally = RemoteTally()
         val isWithin = tally.fits(element)
         val within = element.takeIf { isWithin }
-        val content = within?.let { patch -> contained { patch.toYamlNode(definition.limits.yaml) }.getOrNull() }
+        val content = within?.let { patch -> isolated { patch.toYamlNode(definition.limits.yaml) }.getOrNull() }
         val layer = content?.let { found -> ConfigLayer(origin = origin, role = LayerRole.Remote, content = found) }
         val code = ConfigurationViolationCodes.TOO_LARGE.takeIf { !isWithin } ?: ConfigurationViolationCodes.INVALID
         val message = tally.refusal ?: UNREPRESENTABLE

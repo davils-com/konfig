@@ -20,7 +20,7 @@ import com.davils.kaml.document.pointer.JsonPointer
 import com.davils.konfig.core.ConfigurationViolationCodes
 import com.davils.konfig.core.diagnostic.ConfigDiagnostic
 import com.davils.konfig.core.document.TextRendering
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.validation.violation.Severity
 
 internal object Writing {
@@ -32,7 +32,7 @@ internal object Writing {
     )
 
     fun rendering(render: () -> String): TextRendering {
-        val text = contained(render).getOrNull() ?: return TextRendering.Refused(UNWRITABLE)
+        val text = isolated(render).getOrNull() ?: return TextRendering.Refused(UNWRITABLE)
         return TextRendering.Rendered(text)
     }
 }

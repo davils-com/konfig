@@ -26,7 +26,7 @@ import com.davils.konfig.testing.TestingLimits
 import com.davils.konfig.testing.internal.SampleSource
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.serializer
 import kotlin.time.Duration
@@ -128,7 +128,7 @@ public class MigrationContractBuilder<T> internal constructor(private val defini
      * @since 1.0.0
      */
     public fun <V> value(version: Int, name: String, value: V, serializer: KSerializer<V>) {
-        val node = contained { format.encodeToNode(serializer, value) }.getOrNull()
+        val node = isolated { format.encodeToNode(serializer, value) }.getOrNull()
         if (node == null) unencodable += 1
         node?.let { found ->
             declare(

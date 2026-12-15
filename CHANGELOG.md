@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.0 - 2026-12-15
+
+### Changed
+
+- **Breaking: Konfig builds on Kore 3.4.1, konfetti 2.1.1, kollect 3.0.0, Knot 4.0.0, Katalog 2.0.0 and kaml 1.2.0**,
+  which its modules pass on as API dependencies, and on Kotlin 2.5.0 with language version 2.5 and API version 2.4,
+  Kreate 5.10.1 and Gradle 9.9.4. The version catalog is grouped after the layout of Kore, and the class path floor of
+  Jackson moves to 2.23.1.
+- **Breaking: a migration, a comment writer, a merge, a layer and a resolver step that throw a `CancellationException`
+  fail as such instead of ending the caller.** Kore 3.0.0 removed `contained`; the foreign code that cannot suspend
+  now runs through `isolated`, which turns a cancellation that this code throws into a failure, because a block that
+  cannot suspend takes no part in the cancellation of a coroutine. A migration that throws one fails with
+  `konfig.migration-failed` like any other failing migration.
+
 ## 1.1.0 - 2026-12-04
 
 ### Added

@@ -21,7 +21,7 @@ import com.davils.kaml.core.emit.yamlComments
 import com.davils.kaml.core.node.YamlNode
 import com.davils.kaml.core.node.yamlScalar
 import com.davils.kaml.serialization.annotation.YamlComment
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 
 internal object Comments {
     private val PROBE: YamlNode = yamlScalar("probe")
@@ -31,7 +31,7 @@ internal object Comments {
 
     fun areWritable(annotations: List<Annotation>): Boolean = linesOf(annotations).all(::isWritable)
 
-    fun isWritable(line: String): Boolean = contained { yamlComments { comment(PROBE, line) } }.isSuccess
+    fun isWritable(line: String): Boolean = isolated { yamlComments { comment(PROBE, line) } }.isSuccess
 
     fun add(builder: YamlCommentsBuilder, key: YamlNode, line: String) {
         if (isWritable(line)) builder.comment(key, line)

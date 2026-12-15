@@ -26,7 +26,7 @@ import com.davils.konfig.core.diagnostic.ConfigDiagnostic
 import com.davils.konfig.core.internal.NodePaths
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.validation.violation.Severity
 import com.davils.kore.core.validation.violation.ViolationCode
 
@@ -126,7 +126,7 @@ public class MigrationChain internal constructor(
 
     private fun applied(content: YamlNode, step: Step, at: JsonPointer): MigrationOutcome {
         val editor = NodeEditor(content, format)
-        val failure = contained { step.action.applyTo(editor) }.exceptionOrNull()
+        val failure = isolated { step.action.applyTo(editor) }.exceptionOrNull()
             ?: return MigrationOutcome.Migrated(editor.node)
         val message = "The migration from version ${step.label} failed with ${nameOf(failure)}"
         return failed(at = at, code = ConfigurationViolationCodes.MIGRATION_FAILED, message = message)

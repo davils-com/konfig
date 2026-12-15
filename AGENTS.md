@@ -37,7 +37,7 @@ packages with public API, never an `internal` package. `konfig-testing` has no `
 a suppression.
 
 Konfig uses Kore, Knot, Katalog and kaml wherever they have the building block: `ValidatingBuilder` and `@DavilsDsl`,
-validation and violation codes, `Limits`, `SafeText`, `immutableList()`, `contained` and `attempted` and `guard` of
+validation and violation codes, `Limits`, `SafeText`, `immutableList()`, `isolated` and `attempted` and `guard` of
 Kore, the environment of `knot-environment`, the shutdown of `knot-shutdown`, the file system and Web Storage of
 Katalog and the parser, documents, serialization and JSON Schema of kaml. Never write a second version of something
 they have; what Konfig needs from them and they do not offer yet is added there.
@@ -156,8 +156,9 @@ declares. Konfig is built so that a mistake of a caller fails closed.
   definition; a schema change that is not Compatible needs a raised version and a migration that passes the migration
   contract of `konfig-testing`. A field that stops being secret is always Breaking.
 - **Foreign code is contained.** Migrations, validators, resolvers and observers of the application run inside
-  `contained` or `attempted` of Kore. What they throw is counted and reported as a typed result, never rethrown into
-  the store. Fatal errors pass through.
+  `isolated` of Kore when they cannot suspend and inside `attempted` when they can. What they throw, a cancellation of
+  their own included, is counted and reported as a typed result, never rethrown into the store. Fatal errors pass
+  through.
 - **Every wait is bounded.** Every lock of a storage has a timeout, and every call of a `SecretResolver` a budget.
 - **Hide what Java must not reach.** Kotlin's `internal` is `public` in the bytecode, so a Java caller on the module
   path reaches every internal class of an exported package. A class whose misuse weakens a guarantee lives in an

@@ -30,7 +30,6 @@ import com.davils.konfig.core.fixture.Server
 import com.davils.konfig.core.fixture.documentOf
 import com.davils.konfig.core.fixture.linesOf
 import com.davils.konfig.core.internal.NodePaths
-import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.shouldBe
@@ -149,10 +148,10 @@ class MigrationChainTest : FunSpec({
             outcome.toString() shouldBe "Failed(konfig.migration-failed)"
         }
 
-        test("passes a cancellation on") {
+        test("reports a cancellation the migration throws as a failed migration instead of ending the caller") {
             val chain = chainOf { throw CancellationException("stop") }
 
-            shouldThrow<CancellationException> { chain.migrate(contentOf(HOST_A_TEXT), from = 1, to = 2) }
+            chain.failure(HOST_A_TEXT, from = 1, to = 2).code shouldBe ConfigurationViolationCodes.MIGRATION_FAILED
         }
 
         test("migrates a text included at a pointer within its fragment and refuses to move values out of it") {

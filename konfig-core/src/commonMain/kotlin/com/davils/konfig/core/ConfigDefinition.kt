@@ -42,7 +42,7 @@ import com.davils.konfig.core.policy.ConfigLimits
 import com.davils.konfig.core.policy.ConfigPolicies
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.naming.NameRule
 import com.davils.kore.core.naming.nameRule
 import com.davils.kore.core.text.SafeText
@@ -102,7 +102,7 @@ public class ConfigDefinition<T> internal constructor(
         }
     }
 
-    private val derivation: Result<DerivedSchema> by lazy { contained { SchemaDerivation.derive(this) } }
+    private val derivation: Result<DerivedSchema> by lazy { isolated { SchemaDerivation.derive(this) } }
 
     /**
      * The JSON Schema (draft 2020-12) of the model, derived with the format of the definition: every property as
@@ -170,13 +170,13 @@ public class ConfigDefinition<T> internal constructor(
      * @since 1.0.0
      */
     public fun schemaFor(defaults: T): JsonSchemaObject {
-        val node = contained { format.encodeToNode(serializer, defaults) }.getOrNull() ?: NodePaths.EMPTY
-        return contained { SchemaDerivation.modelOf(this, node) }.getOrNull() ?: schema
+        val node = isolated { format.encodeToNode(serializer, defaults) }.getOrNull() ?: NodePaths.EMPTY
+        return isolated { SchemaDerivation.modelOf(this, node) }.getOrNull() ?: schema
     }
 
     internal fun encoded(value: T): YamlNode = revealing.encodeToNode(serializer, value)
 
-    internal fun encodedOrNull(value: T): YamlNode? = contained { encoded(value) }.getOrNull()
+    internal fun encodedOrNull(value: T): YamlNode? = isolated { encoded(value) }.getOrNull()
 
     internal fun violationsOf(value: T): List<Violation> {
         val check = validation ?: return emptyList()

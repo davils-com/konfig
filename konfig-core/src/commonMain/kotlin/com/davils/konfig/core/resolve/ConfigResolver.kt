@@ -36,7 +36,7 @@ import com.davils.konfig.core.layer.ConfigOrigins
 import com.davils.konfig.core.secret.SecretResolver
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.naming.NameRule
 import com.davils.kore.core.naming.nameRule
 import com.davils.kore.core.validation.Validatable
@@ -122,7 +122,7 @@ public class ConfigResolver<T> internal constructor(
         }
 
     private fun validated(resolving: Resolving, secrets: SecretPass.SecretOutcome, value: T): Resolution<T> {
-        val checked = contained { definition.violationsOf(value) }
+        val checked = isolated { definition.violationsOf(value) }
         val violations = resolving.findings.violations(checked.getOrDefault(emptyList()))
         val failure = checked.exceptionOrNull()?.let { thrown ->
             val name = thrown::class.simpleName ?: UNNAMED

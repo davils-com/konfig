@@ -26,7 +26,7 @@ import com.davils.konfig.store.ConfigEvent
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.concurrency.Guard
 import com.davils.kore.core.concurrency.guard
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 
 internal class StoreTelemetry(bus: EventBus?, registry: MeterRegistry?, storage: String) {
     private val topic: Topic<ConfigEvent>? = bus?.let(::topicOf)
@@ -40,7 +40,7 @@ internal class StoreTelemetry(bus: EventBus?, registry: MeterRegistry?, storage:
 
     fun emit(event: ConfigEvent) {
         val target = topic?.takeIf { listened -> listened.hasConsumers } ?: return
-        val result = contained { target.offer(event) }.getOrNull()
+        val result = isolated { target.offer(event) }.getOrNull()
         if (result is PublishResult.Published) return
         val rejected = counts.locked { ++rejectedCount }
         meters?.rejected(rejected)

@@ -71,7 +71,7 @@ private const val CONNECTIONS: Int = 5
 private const val SHARED_PORT: Int = 7
 
 private suspend fun ConfigStorage.seeded(vararg texts: Pair<String, String>) {
-    texts.forEach { (name, text) -> put(config(name), text) }
+    texts.forEach { [name, text] -> put(config(name), text) }
 }
 
 private suspend fun codesOf(

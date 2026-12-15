@@ -106,7 +106,7 @@ public object ConfigLayers {
         val paths = EnvironmentPaths(definition.serializer.descriptor)
         val read = names.take(limit)
         val variables = read.mapNotNull { name -> environment.variable(name)?.let { value -> name to value } }
-        val layers = variables.mapNotNull { (name, value) ->
+        val layers = variables.mapNotNull { [name, value] ->
             val position = paths.pointerOf(name.removePrefix(start).split(SEPARATOR))
             position?.let { found -> layerOf(name, found, value) }
         }
@@ -128,7 +128,7 @@ public object ConfigLayers {
      */
     public fun overrides(definition: ConfigDefinition<*>, values: Map<JsonPointer, String>): LayerReading {
         val limit = ConfigurationLimits.MAX_OVERRIDES
-        val layers = values.entries.take(limit).map { (pointer, text) ->
+        val layers = values.entries.take(limit).map { [pointer, text] ->
             val position = definition.walk.navigate(pointer, null)
             ConfigLayer(
                 origin = ConfigOrigin.Override,

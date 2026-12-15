@@ -60,7 +60,7 @@ internal object CanonicalJson {
 
     private fun objectOf(mapping: YamlNode.Mapping): JsonObject {
         val members = mapping.entries.map { entry -> keyOf(entry.key) to elementOf(entry.value) }
-        return JsonObject(members.sortedBy { (key, _) -> key }.toMap())
+        return JsonObject(members.sortedBy { [key, _] -> key }.toMap())
     }
 
     private fun keyOf(key: YamlNode): String = key.string() ?: NULL_KEY

@@ -56,7 +56,7 @@ internal object Documentation {
         appendLine()
         section(root)
         val others = schema.defs.filterValues { definition -> definition !== root }
-        others.forEach { (name, definition) ->
+        others.forEach { [name, definition] ->
             appendLine()
             appendLine("## ${Markdown.escaped(name)}")
             appendLine()
@@ -84,7 +84,7 @@ internal object Documentation {
         appendLine(ROW_HEAD)
         appendLine(ROW_RULE)
         val required = record.required
-        record.properties.forEach { (name, property) ->
+        record.properties.forEach { [name, property] ->
             row(name = name, property = property, isRequired = name in required)
         }
     }

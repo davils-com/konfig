@@ -28,8 +28,8 @@ internal class CrashingStorage(private val storage: ConfigStorage, private val c
     val written: MutableList<Pair<String, Int>> = mutableListOf()
 
     fun lengthsOf(name: String): List<Int> {
-        val matching = written.filter { (found, _) -> found == name }
-        return matching.map { (_, length) -> length }
+        val matching = written.filter { [found, _] -> found == name }
+        return matching.map { [_, length] -> length }
     }
 
     override suspend fun write(

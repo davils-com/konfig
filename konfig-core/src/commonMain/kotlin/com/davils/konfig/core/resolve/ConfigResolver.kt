@@ -92,8 +92,8 @@ public class ConfigResolver<T> internal constructor(
      * @since 1.0.0
      */
     public suspend fun resolve(layers: List<ConfigLayer>): Resolution<T> {
-        val merge = Merging(definition, defaultsNode).merged(layers.take(ConfigurationLimits.MAX_LAYERS))
-        val origins = merge.origins
+        val merging = Merging(definition, defaultsNode)
+        val (origins, diagnostics) = merging.merged(layers.take(ConfigurationLimits.MAX_LAYERS))
         val findings = Findings(definition, origins)
         val walked = definition.walk.walk(origins.node)
         val byScheme = resolvers.associateBy(SecretResolver::scheme)
@@ -103,7 +103,7 @@ public class ConfigResolver<T> internal constructor(
         val problems = buildList {
             addAll(excess)
             addAll(unwritable)
-            addAll(merge.diagnostics)
+            addAll(diagnostics)
             addAll(findings.unknown(walked.unknown))
             addAll(secrets.diagnostics)
             addAll(findings.located(definition.schemaCheck.check(origins.node)))

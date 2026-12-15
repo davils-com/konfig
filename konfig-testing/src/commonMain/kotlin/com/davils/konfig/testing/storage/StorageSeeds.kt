@@ -53,7 +53,7 @@ public fun storageSeed(block: StorageSeedBuilder.() -> Unit): StorageSeed {
  * @since 1.0.0
  */
 public suspend fun ConfigStorage.seed(seed: StorageSeed) {
-    seed.entries.forEach { (resource, text) ->
+    seed.entries.forEach { [resource, text] ->
         val written = write(resource = resource, text = text, ifUnchanged = null, isPrivate = false)
         check(written == ResourceWrite.Written) { "The storage refused the seed of $resource with $written" }
     }

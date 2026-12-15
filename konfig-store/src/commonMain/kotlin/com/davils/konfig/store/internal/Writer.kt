@@ -37,24 +37,24 @@ internal class Writer(private val context: StoreContext, id: String, private val
 
     suspend fun backup(texts: List<Pair<Resource, String?>>, label: String, version: Int): Attempt<ConfigSnapshot> {
         val done = storage.locked(listOf(lock), context.lockTimeout) { recordedAfterRecovery(texts, label, version) }
-        return done.valueOr { refused -> Attempt.Refused(refused.resource, refused.failure) }
+        return done.valueOr { (resource, failure) -> Attempt.Refused(resource, failure) }
     }
 
     suspend fun recover(): Commit.Failed? {
         val done = storage.locked(listOf(lock), context.lockTimeout) { recovery.recovered() }
-        return done.valueOr { refused -> Commit.Failed(refused.resource, refused.failure) }
+        return done.valueOr { (resource, failure) -> Commit.Failed(resource, failure) }
     }
 
     private suspend fun stateLocked(block: suspend () -> Commit): Commit {
         val done = storage.locked(listOf(lock), context.lockTimeout, block)
-        return done.valueOr { refused -> Commit.Failed(refused.resource, refused.failure) }
+        return done.valueOr { (resource, failure) -> Commit.Failed(resource, failure) }
     }
 
     private suspend fun resourcesLocked(changes: List<Change>, cause: ConfigChangeCause, version: Int): Commit {
         val resources = changes.map(Change::resource)
         val sorted = resources.distinct().sorted()
         val done = storage.locked(sorted, context.lockTimeout) { checked(changes, cause, version) }
-        return done.valueOr { refused -> Commit.Failed(refused.resource, refused.failure) }
+        return done.valueOr { (resource, failure) -> Commit.Failed(resource, failure) }
     }
 
     private suspend fun checked(changes: List<Change>, cause: ConfigChangeCause, version: Int): Commit {
@@ -104,8 +104,8 @@ internal class Writer(private val context: StoreContext, id: String, private val
     private suspend fun blobsWritten(pending: Pending): Commit? {
         val texts = pending.changes.mapNotNull(Change::beforeText)
         val stored = texts.map { text -> history.store(name = history.nameOf(text, pending.millis), text = text) }
-        val refused = stored.filterIsInstance<Attempt.Refused>().firstOrNull() ?: return null
-        return Commit.Failed(refused.resource, refused.failure)
+        val (resource, failure) = stored.filterIsInstance<Attempt.Refused>().firstOrNull() ?: return null
+        return Commit.Failed(resource, failure)
     }
 
     private suspend fun journalWritten(text: String): Commit? {
@@ -188,8 +188,8 @@ internal class Writer(private val context: StoreContext, id: String, private val
         label: String,
         version: Int,
     ): Attempt<ConfigSnapshot> {
-        val failure = recovery.recovered() ?: return recorded(texts, label, version)
-        return Attempt.Refused(failure.resource, failure.failure)
+        val (resource, failure) = recovery.recovered() ?: return recorded(texts, label, version)
+        return Attempt.Refused(resource, failure)
     }
 
     private suspend fun recorded(
@@ -204,7 +204,7 @@ internal class Writer(private val context: StoreContext, id: String, private val
             cause = null,
             label = label,
             version = version,
-            resources = texts.map { (resource, text) ->
+            resources = texts.map { [resource, text] ->
                 entryOf(resource, text, text?.let { found -> history.nameOf(found, millis) })
             },
         )
@@ -220,7 +220,7 @@ internal class Writer(private val context: StoreContext, id: String, private val
         plan: ManifestPlan,
         snapshot: SnapshotRecord,
     ): Attempt<ConfigSnapshot> {
-        val present = texts.mapNotNull { (_, text) -> text }
+        val present = texts.mapNotNull { [_, text] -> text }
         val stored = present.map { text -> history.store(history.nameOf(text, millis), text) }
         val refused = stored.filterIsInstance<Attempt.Refused>().firstOrNull()
         val failure = refused ?: history.saved(plan)?.let { found -> Attempt.Refused(history.manifest, found) }

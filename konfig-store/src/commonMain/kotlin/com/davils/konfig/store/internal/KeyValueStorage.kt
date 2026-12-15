@@ -66,7 +66,7 @@ internal class KeyValueStorage(private val store: KeyValueStore, private val opt
         text: String,
         ifUnchanged: ResourceStamp?,
         isPrivate: Boolean,
-    ): ResourceWrite = guarded(resource, ifUnchanged) { head -> replaced(resource, text, head) }
+    ): ResourceWrite = guarded(resource, ifUnchanged) { head -> replaced(resource, source = text, old = head) }
 
     override suspend fun delete(resource: Resource, ifUnchanged: ResourceStamp?): ResourceWrite =
         guarded(resource, ifUnchanged) { head -> deleted(resource, head) }
@@ -113,7 +113,7 @@ internal class KeyValueStorage(private val store: KeyValueStore, private val opt
         val values = suffixes.map { suffix -> store.get(prefix + suffix) }
         val failure = values.filterIsInstance<KeyValueRead.Failed>().firstOrNull()
         val isMissing = values.any { value -> value == KeyValueRead.Absent }
-        val read = suffixes.zip(values).mapNotNull { (suffix, value) ->
+        val read = suffixes.zip(values).mapNotNull { [suffix, value] ->
             when (value) {
                 is KeyValueRead.Value -> Leaf(layout.tokensOf(suffix), value.value)
                 KeyValueRead.Absent, is KeyValueRead.Failed -> null
@@ -151,16 +151,16 @@ internal class KeyValueStorage(private val store: KeyValueStore, private val opt
         return read?.stamp == stamp
     }
 
-    private suspend fun replaced(resource: Resource, text: String, old: GenerationHead?): ResourceWrite {
-        val canonical = leaves.canonical(text, isRaw = resource.area == ResourceArea.State)
+    private suspend fun replaced(resource: Resource, source: String, old: GenerationHead?): ResourceWrite {
+        val (encoded, text) = leaves.canonical(source, isRaw = resource.area == ResourceArea.State)
         val generation = layout.generation()
-        val (entries, indexCount) = generations.entriesOf(resource, generation, canonical.encoded)
-        val (kept, expired) = generations.retirementOf(old)
+        val [entries, indexCount] = generations.entriesOf(resource, generation, encoded)
+        val [kept, expired] = generations.retirementOf(old)
         val head = GenerationHead(
             generation = generation,
-            count = canonical.encoded.leaves.size,
-            stamp = ResourceStamp.of(canonical.text),
-            isRaw = canonical.encoded.isRaw,
+            count = encoded.leaves.size,
+            stamp = ResourceStamp.of(text),
+            isRaw = encoded.isRaw,
             indexCount = indexCount,
             retired = kept,
         )
@@ -176,7 +176,7 @@ internal class KeyValueStorage(private val store: KeyValueStore, private val opt
         val refusal = refusalOf(entries)
         val failure = refusal ?: entriesWritten(entries) ?: store.set(key = layout.headOf(resource), value = head.text)
         if (failure != null) {
-            if (refusal == null) entries.forEach { (key, _) -> store.remove(key) }
+            if (refusal == null) entries.forEach { [key, _] -> store.remove(key) }
             return ResourceWrite.Failed(failure)
         }
         expired.forEach { generation -> generations.removed(resource, generation) }
@@ -202,12 +202,12 @@ internal class KeyValueStorage(private val store: KeyValueStore, private val opt
 
     private fun refusalOf(entries: List<Pair<String, String>>): StorageFailure? {
         val isTooMany = entries.size > options.maxKeys
-        val isTooLarge = entries.any { (key, value) -> key.length > store.maxKeyLength || value.length > valueLength }
+        val isTooLarge = entries.any { [key, value] -> key.length > store.maxKeyLength || value.length > valueLength }
         return StorageFailure.TooMany.takeIf { isTooMany } ?: StorageFailure.TooLarge.takeIf { isTooLarge }
     }
 
     private suspend fun entriesWritten(entries: List<Pair<String, String>>): StorageFailure? =
-        entries.firstNotNullOfOrNull { (key, value) -> store.set(key, value) }
+        entries.firstNotNullOfOrNull { [key, value] -> store.set(key, value) }
 
     private suspend fun headOf(resource: Resource): Attempt<GenerationHead?> =
         when (val read = store.get(layout.headOf(resource))) {

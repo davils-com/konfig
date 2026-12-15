@@ -47,7 +47,7 @@ internal class SecretPass(
     suspend fun resolved(origins: ConfigOrigins, secrets: List<SecretText>): SecretOutcome {
         val findings = Findings(definition, origins)
         val outcome = SecretOutcome(origins.node)
-        val (remote, local) = secrets.partition { secret -> origins.originOf(secret.pointer) is ConfigOrigin.Remote }
+        val [remote, local] = secrets.partition { secret -> origins.originOf(secret.pointer) is ConfigOrigin.Remote }
         remote.forEach { secret ->
             outcome.diagnostics += findings.of(
                 pointer = secret.pointer,
@@ -56,15 +56,15 @@ internal class SecretPass(
                 message = REMOTE_MESSAGE,
             )
         }
-        val parsed = local.map { secret -> secret.pointer to SecretReference.parseOrNull(secret.text) }
-        parsed.filter { (_, reference) -> reference == null }.forEach { (pointer, _) ->
+        val parsed = local.map { (pointer, text) -> pointer to SecretReference.parseOrNull(text) }
+        parsed.filter { [_, reference] -> reference == null }.forEach { [pointer, _] ->
             plaintext(outcome = outcome, findings = findings, pointer = pointer, origin = origins.originOf(pointer))
         }
-        val references = parsed.mapNotNull { (pointer, reference) -> reference?.let { found -> pointer to found } }
-        val (trusted, untrusted) = references.partition { (pointer, _) ->
+        val references = parsed.mapNotNull { [pointer, reference] -> reference?.let { found -> pointer to found } }
+        val [trusted, untrusted] = references.partition { [pointer, _] ->
             origins.originOf(pointer) is ConfigOrigin.Document
         }
-        untrusted.forEach { (pointer, _) ->
+        untrusted.forEach { [pointer, _] ->
             outcome.diagnostics += findings.of(
                 pointer = pointer,
                 code = ConfigurationViolationCodes.UNTRUSTED_REFERENCE,
@@ -72,7 +72,7 @@ internal class SecretPass(
                 message = UNTRUSTED_MESSAGE,
             )
         }
-        trusted.take(ConfigurationLimits.MAX_SECRET_REFERENCES).forEach { (pointer, reference) ->
+        trusted.take(ConfigurationLimits.MAX_SECRET_REFERENCES).forEach { [pointer, reference] ->
             resolve(outcome = outcome, findings = findings, pointer = pointer, reference = reference)
         }
         val excess = trusted.size - ConfigurationLimits.MAX_SECRET_REFERENCES

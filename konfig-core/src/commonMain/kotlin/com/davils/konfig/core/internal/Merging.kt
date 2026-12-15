@@ -49,8 +49,8 @@ internal class Merging(private val definition: ConfigDefinition<*>, private val 
         if (base == null) problems += problem(JsonPointer.ROOT, ConfigurationViolationCodes.TOO_LARGE, TOO_LARGE)
         var node: YamlNode = nodeOf(base)
         val patches = mutableListOf<Patch>()
-        val patchLayers = layers.withIndex().filter { (_, layer) -> layer.isPatch }
-        patchLayers.sortedBy { (_, layer) -> rankOf(layer.role) }.forEach { (index, layer) ->
+        val patchLayers = layers.withIndex().filter { [_, layer] -> layer.isPatch }
+        patchLayers.sortedBy { [_, layer] -> rankOf(layer.role) }.forEach { [index, layer] ->
             val patched = patchedOf(node, layer)
             if (patched == null) problems += refusalOf(layer)
             patched?.let { found ->
@@ -70,9 +70,9 @@ internal class Merging(private val definition: ConfigDefinition<*>, private val 
 
     private fun mergedOf(layers: List<ConfigLayer>, count: Int): YamlMerged? {
         val indexed = layers.take(count).withIndex()
-        val below = indexed.filterNot { (_, layer) -> layer.isPatch }
-        val ordered = below.sortedBy { (_, layer) -> layer.role != LayerRole.Defaults }
-        val named = ordered.map { (index, layer) ->
+        val below = indexed.filterNot { [_, layer] -> layer.isPatch }
+        val ordered = below.sortedBy { [_, layer] -> layer.role != LayerRole.Defaults }
+        val named = ordered.map { [index, layer] ->
             YamlLayer(
                 index.toString(),
                 NodePaths.wrapped(layer.content, layer.at),

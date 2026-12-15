@@ -59,7 +59,7 @@ internal class TextLeaves(private val valueLength: Int) {
         }
         val root = Branch()
         val nodes = leaves.map { leaf -> rootOf(leaf.value) }
-        val isInserted = leaves.zip(nodes).all { (leaf, node) -> node != null && root.insert(leaf.tokens, node) }
+        val isInserted = leaves.zip(nodes).all { [leaf, node] -> node != null && root.insert(leaf.tokens, node) }
         return yaml.emit(root.node()).takeIf { isInserted }
     }
 
@@ -121,7 +121,7 @@ internal class TextLeaves(private val valueLength: Int) {
         }
 
         override fun node(): YamlNode = yamlMapping(
-            children.map { (key, child) -> YamlEntry(key = yamlScalar(key), value = child.node()) },
+            children.map { [key, child] -> YamlEntry(key = yamlScalar(key), value = child.node()) },
         )
     }
 }

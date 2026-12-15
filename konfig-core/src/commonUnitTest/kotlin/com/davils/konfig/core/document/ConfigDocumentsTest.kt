@@ -140,7 +140,7 @@ class ConfigDocumentsTest : FunSpec({
                 linesOf("a: 1", "---", "b: 2") to ConfigurationViolationCodes.TOO_LARGE,
             )
 
-            cases.forEach { (text, code) ->
+            cases.forEach { [text, code] ->
                 val failure = failureOf(text)
                 failure.diagnostics.single().code shouldBe code
                 failure.isTooLarge shouldBe (code == ConfigurationViolationCodes.TOO_LARGE)

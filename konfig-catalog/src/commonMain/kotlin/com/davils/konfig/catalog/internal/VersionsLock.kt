@@ -61,10 +61,10 @@ internal object VersionsLock {
         appendLine(INTRODUCTION)
         appendLine(FORMAT_NOTE)
         appendLine(HEADER)
-        val ids = versions.entries.sortedBy { (id, _) -> id }
-        ids.forEach { (id, hashes) ->
-            val locked = hashes.entries.sortedBy { (version, _) -> version }
-            locked.forEach { (version, hash) ->
+        val ids = versions.entries.sortedBy { [id, _] -> id }
+        ids.forEach { [id, hashes] ->
+            val locked = hashes.entries.sortedBy { [version, _] -> version }
+            locked.forEach { [version, hash] ->
                 appendLine("$id$SEPARATOR$version$SEPARATOR$hash")
             }
         }

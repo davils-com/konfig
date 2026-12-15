@@ -37,21 +37,21 @@ internal class Decisions(private val lock: LockReading, private val previous: Ca
     fun decided(rendered: RenderedEntry): CatalogDecision {
         val highest = lock.highestOf(rendered.id)
         val unwritable = CatalogRefusal(RefusalReason.DefaultsUnwritable, rendered.version)
-        val assessment = assessedOf(rendered, highest)
-        val refusals = listOfNotNull(unwritable.takeIf { rendered.isUnwritable }) + assessment.refusals
+        val (refusals, changes) = assessedOf(rendered, highest)
+        val reasons = listOfNotNull(unwritable.takeIf { rendered.isUnwritable }) + refusals
         val refused = CatalogDecision.Refused(
             id = rendered.id,
             version = rendered.version,
             locked = highest,
-            refusals = refusals,
+            refusals = reasons,
         )
         val accepted = CatalogDecision.Accepted(
             id = rendered.id,
             version = rendered.version,
             locked = highest,
-            changes = assessment.changes,
+            changes = changes,
         )
-        return refused.takeIf { refusals.isNotEmpty() } ?: accepted
+        return refused.takeIf { reasons.isNotEmpty() } ?: accepted
     }
 
     private fun assessedOf(rendered: RenderedEntry, highest: Int?): Comparison {
@@ -65,22 +65,22 @@ internal class Decisions(private val lock: LockReading, private val previous: Ca
         val isUnchanged = lockedHash == rendered.hash
         val migrations = rendered.entry.definition.migrations
         val hasMigration = version > highest && migrations.canReach(from = highest, to = version)
-        val comparison = when (version >= highest && !isUnchanged) {
+        val (refusals, changes) = when (version >= highest && !isUnchanged) {
             true -> comparisonOf(rendered = rendered, highest = highest, hasMigration = hasMigration)
             false -> Comparison.NONE
         }
-        val refusals = listOfNotNull(
+        val reasons = listOfNotNull(
             CatalogRefusal(RefusalReason.VersionLowered, highest).takeIf { version < highest },
             CatalogRefusal(RefusalReason.FrozenVersionChanged, version).takeIf { lockedHash != null && !isUnchanged },
             CatalogRefusal(RefusalReason.MissingMigration, highest).takeIf { version > highest && !hasMigration },
         )
-        return Comparison(refusals + comparison.refusals, comparison.changes)
+        return Comparison(reasons + refusals, changes)
     }
 
     fun removed(catalog: ConfigCatalog): List<CatalogDecision> {
         val kept = OrderedSet(catalog.entries.map { entry -> entry.id } + catalog.retired)
-        val gone = lock.versions.entries.filter { (id, _) -> id !in kept }
-        return gone.map { (id, hashes) ->
+        val gone = lock.versions.entries.filter { [id, _] -> id !in kept }
+        return gone.map { [id, hashes] ->
             val highest = hashes.keys.max()
             val refusal = CatalogRefusal(RefusalReason.EntryRemoved, highest)
             CatalogDecision.Refused(id = id, version = highest, locked = highest, refusals = listOf(refusal))

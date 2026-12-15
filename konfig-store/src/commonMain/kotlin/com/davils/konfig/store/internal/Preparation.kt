@@ -60,8 +60,8 @@ internal class Preparation<T>(
     private suspend fun resolved(loading: Loading.Loaded): Prepared<T> {
         val reading = extraLayers()
         val extra = reading.flatMap { found -> found.layers }
-        val repaired = cleanedOnce(loading.units, extra, resolve(loading.units, extra))
-        val (units, final) = cleanedOnce(repaired.first, extra, repaired.second)
+        val [firstUnits, firstResolution] = cleanedOnce(loading.units, extra, resolve(loading.units, extra))
+        val [units, final] = cleanedOnce(firstUnits, extra, firstResolution)
         val resolution = final as? Resolution.Resolved<T>
             ?: return Prepared.Refused(Loading.Invalid(final.diagnostics))
         val warnings = buildList {
@@ -81,9 +81,9 @@ internal class Preparation<T>(
 
     private fun readied(state: State<T>, loading: Loading.Loaded): Prepared<T> {
         val renderings = state.units.map { unit -> unit to renderingOf(unit, isCleaned = unit !in loading.units) }
-        val refusals = renderings.mapNotNull { (_, rendering) -> refusalOf(rendering) }
+        val refusals = renderings.mapNotNull { [_, rendering] -> refusalOf(rendering) }
         if (refusals.isNotEmpty()) return Prepared.Refused(Loading.Invalid(refusals))
-        val pending = renderings.mapNotNull { (unit, rendering) -> pendingOf(unit, rendering?.text) }
+        val pending = renderings.mapNotNull { [unit, rendering] -> pendingOf(unit, rendering?.text) }
         val isMigrated = state.units.any(LoadedUnit::isMigrated)
         val cause = ConfigChangeCause.Migrated.takeIf { isMigrated } ?: ConfigChangeCause.Repaired
         return Prepared.Ready(state, pending, cause)

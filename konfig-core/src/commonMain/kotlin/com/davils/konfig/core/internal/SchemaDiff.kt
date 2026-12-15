@@ -182,7 +182,7 @@ internal class SchemaDiff(private val oldRoot: JsonSchemaObject, private val new
         newVariants.keys.filterNot { name -> name in oldVariants }.forEach { _ ->
             add(tokens, SchemaChangeKind.SubtypeAdded, ONE_OF)
         }
-        oldVariants.filterKeys { name -> name in newVariants }.forEach { (name, variant) ->
+        oldVariants.filterKeys { name -> name in newVariants }.forEach { [name, variant] ->
             resolved(old = variant, new = newVariants.getValue(name), tokens = tokens, depth = depth + 1)
         }
     }

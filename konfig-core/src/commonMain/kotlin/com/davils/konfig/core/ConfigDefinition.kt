@@ -98,7 +98,7 @@ public class ConfigDefinition<T> internal constructor(
         val merges = catalog.sequenceMerges
         yamlMergeOptions {
             deletion = YamlDeletion.Tag
-            merges.forEach { (pattern, merge) -> sequences(pattern, merge) }
+            merges.forEach { [pattern, merge] -> sequences(pattern, merge) }
         }
     }
 

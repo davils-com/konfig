@@ -106,7 +106,7 @@ private suspend fun leftJournal(storage: ConfigStorage): Int {
             store.opened(SERVER).update { server -> server.copy(port = 2) }
         }
     }.message shouldBe FakeKeyValueStore.CRASH
-    crashing.written.map { (name, _) -> name } shouldBe listOf(JOURNAL)
+    crashing.written.map { [name, _] -> name } shouldBe listOf(JOURNAL)
     return crashing.lengthsOf(JOURNAL).single()
 }
 

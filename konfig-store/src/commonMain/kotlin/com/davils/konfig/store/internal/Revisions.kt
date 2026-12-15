@@ -80,9 +80,9 @@ internal class Revisions<T>(private val live: Live<T>, private val writes: Write
                 at = unit.layerAt,
             )
         }
-        val failed = migrated.firstNotNullOfOrNull { (_, migration) -> migration as? MigrationOutcome.Failed }
+        val failed = migrated.firstNotNullOfOrNull { [_, migration] -> migration as? MigrationOutcome.Failed }
         if (failed != null) return ConfigResult.Rejected(listOf(failed.diagnostic))
-        val renderings = migrated.map { (unit, migration) ->
+        val renderings = migrated.map { [unit, migration] ->
             val content = (migration as MigrationOutcome.Migrated).content
             unit to ConfigTexts.rendering(
                 definition = definition,
@@ -95,9 +95,9 @@ internal class Revisions<T>(private val live: Live<T>, private val writes: Write
     }
 
     private suspend fun downgradedWith(renderings: List<Pair<LoadedUnit, TextRendering>>): ConfigResult {
-        val refused = renderings.firstNotNullOfOrNull { (_, rendering) -> rendering as? TextRendering.Refused }
+        val refused = renderings.firstNotNullOfOrNull { [_, rendering] -> rendering as? TextRendering.Refused }
         if (refused != null) return ConfigResult.Rejected(listOf(refused.diagnostic))
-        val changes = renderings.map { (unit, rendering) -> changeWith(unit, rendering.text) }
+        val changes = renderings.map { [unit, rendering] -> changeWith(unit, rendering.text) }
         return writes.resultOf(engine.commit(changes, ConfigChangeCause.Downgraded)) {
             live.isRetired = true
             ConfigResult.Applied(emptyList(), emptyList(), emptyList())
@@ -135,17 +135,14 @@ internal class Revisions<T>(private val live: Live<T>, private val writes: Write
     }
 
     private suspend fun changesOf(record: SnapshotRecord): Attempt<List<Change>> {
-        val relevant = record.resources.mapNotNull { entry ->
-            val unit = live.state.units.firstOrNull { found ->
-                found.resource.name == entry.resource && found.isWritable
-            }
-            val blob = entry.blob
+        val relevant = record.resources.mapNotNull { (resource, blob) ->
             val text = blob?.let { name -> engine.history.text(name) }
+            val unit = live.state.units.firstOrNull { found -> found.resource.name == resource && found.isWritable }
             unit?.to(text)
         }
-        val refused = relevant.firstNotNullOfOrNull { (_, text) -> text as? Attempt.Refused }
+        val refused = relevant.firstNotNullOfOrNull { [_, text] -> text as? Attempt.Refused }
         if (refused != null) return refused
-        val changes = relevant.map { (unit, text) -> changeOf(unit, text?.valueOrNull) }
+        val changes = relevant.map { [unit, text] -> changeOf(unit, text?.valueOrNull) }
         return Attempt.Ok(changes.distinctBy(Change::resource))
     }
 

@@ -207,7 +207,7 @@ internal class Session<T>(engine: Engine<T>, initial: State<T>, private val onCl
             val stamps = state.watched.map { resource ->
                 context.storage.stampOf(resource, context.configuration.maxResourceSize).valueOrNull
             }
-            val isCurrent = state.watched.zip(stamps).all { (resource, stamp) -> stamp == expectedOf(state, resource) }
+            val isCurrent = state.watched.zip(stamps).all { [resource, stamp] -> stamp == expectedOf(state, resource) }
             if (!isCurrent) writes.reloaded(ConfigChangeCause.Reloaded)
         }
     }

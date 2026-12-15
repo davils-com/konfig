@@ -52,8 +52,8 @@ internal val TYPED: ConfigDefinition<Server> = configuration(SERVER_ID) {
         up { rename(ADDRESS_POINTER, HOST) }
         down { rename(HOST_POINTER, ADDRESS) }
     }
-    migrate<ServerV2, Server>(from = 2, down = { server -> ServerV2(server.host, server.port) }) { server ->
-        Server(host = server.host, port = server.port)
+    migrate<ServerV2, Server>(from = 2, down = { (host, port) -> ServerV2(host, port) }) { (host, port) ->
+        Server(host = host, port = port)
     }
 }
 

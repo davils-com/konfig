@@ -61,7 +61,7 @@ internal class Recovery(private val context: StoreContext, private val id: Strin
         val resources = record.entries.mapNotNull { entry -> Resource.parseOrNull(ResourceArea.Config, entry.resource) }
         val sorted = resources.distinct().sorted()
         val done = storage.locked(sorted, context.lockTimeout) { rolledBack(read, record) }
-        return done.valueOr { refused -> Commit.Failed(refused.resource, refused.failure) }
+        return done.valueOr { (resource, failure) -> Commit.Failed(resource, failure) }
     }
 
     private suspend fun rolledBack(read: ResourceRead.Present, record: JournalRecord): Commit.Failed? {

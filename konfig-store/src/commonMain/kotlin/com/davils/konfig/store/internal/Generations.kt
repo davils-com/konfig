@@ -102,11 +102,11 @@ internal class Generations(
         }
         val old = keys
             .mapNotNull { key -> layout.generationKeyOf(key)?.let { found -> key to found } }
-            .filter { (_, found) -> layout.millisOf(found.generation) < oldest }
-        val bases = old.map { (_, found) -> found.base }.toSet()
+            .filter { [_, found] -> layout.millisOf(found.generation) < oldest }
+        val bases = old.map { [_, found] -> found.base }.toSet()
         val referenced = bases.associateWith { base -> referencedOf(base) }
-        val orphans = old.filter { (_, found) -> referenced[found.base]?.contains(found.generation) == false }
-        orphans.forEach { (key, _) -> store.remove(key) }
+        val orphans = old.filter { [_, found] -> referenced[found.base]?.contains(found.generation) == false }
+        orphans.forEach { [key, _] -> store.remove(key) }
     }
 
     private suspend fun referencedOf(base: String): Set<String>? = when (

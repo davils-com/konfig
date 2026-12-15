@@ -265,9 +265,9 @@ class MigrationChainTest : FunSpec({
                 version = 2
                 migrate<LegacyServer, Server>(
                     from = 1,
-                    down = { server -> LegacyServer(server.host, server.port) },
-                ) { legacy ->
-                    Server(host = legacy.address, port = legacy.port)
+                    down = { (host, port) -> LegacyServer(host, port) },
+                ) { (address, port) ->
+                    Server(host = address, port = port)
                 }
             }.migrations
 
@@ -324,8 +324,8 @@ class MigrationChainTest : FunSpec({
         test("keeps an unknown key inside a record the new model lacks, but never over a value it writes") {
             val back = configuration<LegacyServer>("legacy") {
                 version = 2
-                migrate(from = 1, old = Server.serializer(), new = LegacyServer.serializer()) { server ->
-                    LegacyServer(address = server.host, port = server.port)
+                migrate(from = 1, old = Server.serializer(), new = LegacyServer.serializer()) { (host, port) ->
+                    LegacyServer(address = host, port = port)
                 }
             }.migrations
 

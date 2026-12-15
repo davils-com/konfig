@@ -69,13 +69,13 @@ internal object SchemaNormalization {
 
     private fun schemaOf(schema: JsonObject): JsonObject {
         val kept = schema.filterKeys { keyword -> keyword !in ANNOTATIONS }
-        return JsonObject(kept.mapValues { (keyword, value) -> transformOf(keyword)(value) })
+        return JsonObject(kept.mapValues { [keyword, value] -> transformOf(keyword)(value) })
     }
 
     private fun transformOf(keyword: String): (JsonElement) -> JsonElement = TRANSFORMS[keyword] ?: IDENTITY
 
     private fun schemaMapOf(value: JsonElement): JsonElement = when (value) {
-        is JsonObject -> JsonObject(value.mapValues { (_, schema) -> normalized(schema) })
+        is JsonObject -> JsonObject(value.mapValues { [_, schema] -> normalized(schema) })
         is JsonArray, is JsonPrimitive -> value
     }
 

@@ -75,17 +75,17 @@ class CodecsTest : FunSpec({
     }
 
     context("the leaves") {
-        val leaves = TextLeaves(CHUNK)
+        val textLeaves = TextLeaves(CHUNK)
 
         test("flatten a mapping of plain keys and leave other values whole") {
-            val encoded = leaves.encoded(
+            val (isRaw, leaves) = textLeaves.encoded(
                 linesOf("a:", "  b: 1", "  c: {}", "d: [1, 2]", "e: !delete ''"),
                 isRaw = false,
             )
-            encoded.isRaw shouldBe false
-            encoded.leaves.map { leaf -> leaf.tokens } shouldBe
+            isRaw shouldBe false
+            leaves.map { leaf -> leaf.tokens } shouldBe
                 listOf(listOf("a", "b"), listOf("a", "c"), listOf("d"), listOf("e"))
-            val decoded = leaves.decoded(isRaw = false, leaves = encoded.leaves).orEmpty()
+            val decoded = textLeaves.decoded(isRaw = false, leaves = leaves).orEmpty()
             decoded shouldContain "b: 1"
             decoded shouldContain "!delete"
         }
@@ -99,24 +99,24 @@ class CodecsTest : FunSpec({
                 "&anchor {a: 1}",
             ).map { line -> linesOf(line) }
             texts.forEach { text ->
-                val encoded = leaves.encoded(text, isRaw = false)
-                encoded.isRaw shouldBe true
-                leaves.decoded(isRaw = true, leaves = encoded.leaves.reversed()) shouldBe text
+                val (isRaw, leaves) = textLeaves.encoded(text, isRaw = false)
+                isRaw shouldBe true
+                textLeaves.decoded(isRaw = true, leaves = leaves.reversed()) shouldBe text
             }
-            leaves.encoded("a: 1\n", isRaw = true).isRaw shouldBe true
-            leaves.encoded("", isRaw = false).leaves shouldBe emptyList()
+            textLeaves.encoded("a: 1\n", isRaw = true).isRaw shouldBe true
+            textLeaves.encoded("", isRaw = false).leaves shouldBe emptyList()
         }
 
         test("refuse leaves that do not add up") {
-            leaves.decoded(
+            textLeaves.decoded(
                 isRaw = false,
                 leaves = listOf(Leaf(listOf("a"), "1"), Leaf(listOf("a", "b"), "2")),
             ) shouldBe null
-            leaves.decoded(
+            textLeaves.decoded(
                 isRaw = false,
                 leaves = listOf(Leaf(listOf("a", "b"), "1"), Leaf(listOf("a"), "2")),
             ) shouldBe null
-            leaves.decoded(isRaw = false, leaves = listOf(Leaf(listOf("a"), "[broken"))) shouldBe null
+            textLeaves.decoded(isRaw = false, leaves = listOf(Leaf(listOf("a"), "[broken"))) shouldBe null
         }
     }
 

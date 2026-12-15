@@ -59,11 +59,11 @@ private val MESSAGES: Map<ViolationCode, String> = mapOf(
 internal class Findings(private val definition: ConfigDefinition<*>, private val origins: ConfigOrigins) {
     fun unknown(keys: List<UnknownKey>): List<ConfigDiagnostic> {
         val severity = UNKNOWN_SEVERITIES[definition.policies.onUnknown] ?: return emptyList()
-        val diagnostics = keys.map { key ->
-            val names = key.suggestions.joinToString(separator = ", ") { name -> SafeText.quoted(name) }
-            val hint = "; did you mean $names?".takeIf { key.suggestions.isNotEmpty() }.orEmpty()
+        val diagnostics = keys.map { (pointer, suggestions) ->
+            val names = suggestions.joinToString(separator = ", ") { name -> SafeText.quoted(name) }
+            val hint = "; did you mean $names?".takeIf { suggestions.isNotEmpty() }.orEmpty()
             of(
-                pointer = key.pointer,
+                pointer = pointer,
                 code = ConfigurationViolationCodes.UNKNOWN,
                 severity = severity,
                 message = "The key is not part of the configuration$hint",
@@ -80,8 +80,8 @@ internal class Findings(private val definition: ConfigDefinition<*>, private val
             listOf(visit.pointer to visit.node.range) + keys
         }
         val diagnostics = problems.map { problem ->
-            val matching = places.filter { (_, range) -> range == problem.range }
-            val pointer = matching.map { (pointer, _) -> pointer }.lastOrNull() ?: JsonPointer.ROOT
+            val matching = places.filter { [_, range] -> range == problem.range }
+            val pointer = matching.map { [pointer, _] -> pointer }.lastOrNull() ?: JsonPointer.ROOT
             val code = DECODE_CODES[problem.code] ?: ConfigurationViolationCodes.INVALID
             of(
                 pointer = pointer,

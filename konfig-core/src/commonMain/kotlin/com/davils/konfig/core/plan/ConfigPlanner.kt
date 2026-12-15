@@ -93,7 +93,7 @@ public class ConfigPlanner<T> internal constructor(
             val value = found?.let { written ->
                 sanitized(
                     value = written,
-                    pointer = pointer,
+                    base = pointer,
                     root = new,
                     references = references,
                 )
@@ -135,8 +135,8 @@ public class ConfigPlanner<T> internal constructor(
     public fun drop(origins: ConfigOrigins, pointers: List<JsonPointer>): ConfigPlan {
         val planning = Planning(origins, target = null)
         val owners = pointers.mapNotNull { pointer -> ownerOf(origins, pointer) }
-        owners.forEach { (index, pointer) -> planning.removeFrom(index, pointer) }
-        return planning.plan(owners.map { (_, pointer) -> pointer })
+        owners.forEach { [index, pointer] -> planning.removeFrom(index, pointer) }
+        return planning.plan(owners.map { [_, pointer] -> pointer })
     }
 
     private fun ownerOf(origins: ConfigOrigins, pointer: JsonPointer): Pair<Int, JsonPointer>? {
@@ -145,24 +145,24 @@ public class ConfigPlanner<T> internal constructor(
     }
 
     private fun referencesOf(old: YamlNode, unresolved: YamlNode): Map<String, String> {
-        val pairs = definition.walk.walk(old).secrets.map { secret ->
-            secret.text to NodePaths.textAt(unresolved, secret.pointer)
+        val pairs = definition.walk.walk(old).secrets.map { (pointer, text) ->
+            text to NodePaths.textAt(unresolved, pointer)
         }
-        return pairs.filter { (_, text) -> SecretReference.parseOrNull(text) != null }.toMap()
+        return pairs.filter { [_, text] -> SecretReference.parseOrNull(text) != null }.toMap()
     }
 
     private fun sanitized(
         value: YamlNode,
-        pointer: JsonPointer,
+        base: JsonPointer,
         root: YamlNode,
         references: Map<String, String>,
     ): YamlNode {
-        val secrets = definition.walk.secretsAt(pointer = pointer, root = root, value = value)
-        val replaced = secrets.mapNotNull { secret ->
-            references[secret.text]?.let { found -> secret.pointer to found }
+        val secrets = definition.walk.secretsAt(pointer = base, root = root, value = value)
+        val replaced = secrets.mapNotNull { (pointer, text) ->
+            references[text]?.let { found -> pointer to found }
         }
-        return replaced.fold(value) { current, (at, reference) ->
-            NodePaths.with(current, NodePaths.relative(pointer = at, base = pointer), yamlScalar(reference))
+        return replaced.fold(value) { current, [at, reference] ->
+            NodePaths.with(current, NodePaths.relative(pointer = at, base = base), yamlScalar(reference))
         }
     }
 
@@ -206,7 +206,7 @@ public class ConfigPlanner<T> internal constructor(
             if (isShadowed) shadowed += write.pointer
             if (!isElided && value != null) {
                 diagnostics += plaintext(
-                    pointer = write.pointer,
+                    at = write.pointer,
                     value = value,
                     old = old,
                     new = new,
@@ -221,16 +221,16 @@ public class ConfigPlanner<T> internal constructor(
         }
 
         fun plan(changed: List<JsonPointer>): ConfigPlan {
-            val renderings = changedWrites().map { (index, content) ->
+            val renderings = changedWrites().map { [index, content] ->
                 val layer = origins.layers[index]
                 Triple(index, content, ConfigTexts.rendering(definition, layer.document, content))
             }
-            val writes = renderings.mapNotNull { (index, content, rendering) ->
+            val writes = renderings.mapNotNull { [index, content, rendering] ->
                 rendering.text?.let { text ->
                     LayerWrite(index = index, layer = origins.layers[index], content = content, text = text)
                 }
             }
-            val refused = renderings.mapNotNull { (_, _, rendering) ->
+            val refused = renderings.mapNotNull { [_, _, rendering] ->
                 when (rendering) {
                     is TextRendering.Refused -> rendering.diagnostic
                     is TextRendering.Rendered -> null
@@ -243,7 +243,7 @@ public class ConfigPlanner<T> internal constructor(
         private fun depthOf(layer: ConfigLayer): Int = layer.at.tokens.size
 
         private fun changedWrites(): List<Pair<Int, YamlNode>> =
-            contents.filter { (index, content) -> content != origins.layers[index].content }.toList()
+            contents.filter { [index, content] -> content != origins.layers[index].content }.toList()
 
         private fun targetOf(pointer: JsonPointer): Int? {
             val owner = origins.layerOf(pointer)?.takeIf { index -> index in writable }
@@ -256,15 +256,10 @@ public class ConfigPlanner<T> internal constructor(
             return owner ?: covering.maxWithOrNull(order)
         }
 
-        private fun plaintext(
-            pointer: JsonPointer,
-            value: YamlNode,
-            old: YamlNode,
-            new: YamlNode,
-        ): List<ConfigDiagnostic> {
+        private fun plaintext(at: JsonPointer, value: YamlNode, old: YamlNode, new: YamlNode): List<ConfigDiagnostic> {
             val severity = SEVERITIES[definition.policies.onPlaintextSecret] ?: return emptyList()
-            val secrets = definition.walk.secretsAt(pointer = pointer, root = new, value = value).filter { secret ->
-                SecretReference.parseOrNull(secret.text) == null && NodePaths.textAt(old, secret.pointer) != secret.text
+            val secrets = definition.walk.secretsAt(pointer = at, root = new, value = value).filter { (pointer, text) ->
+                SecretReference.parseOrNull(text) == null && NodePaths.textAt(old, pointer) != text
             }
             return secrets.map { secret ->
                 problem(

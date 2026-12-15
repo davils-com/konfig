@@ -236,7 +236,11 @@ class RemoteLayersTest : FunSpec({
             val environment = ConfigLayers.environment(SERVER, "APP", environmentOf(mapOf("APP_HOST" to "env")))
             val overrides = ConfigLayers.overrides(SERVER, mapOf(JsonPointer.of(PORT) to OVERRIDE_PORT.toString()))
             val remote = layerOf(objectOf(HOST to JsonPrimitive(REMOTE_HOST), PORT to JsonPrimitive(1)))
-            val layers = environment.layers + overrides.layers + remote
+            val layers = buildList {
+                addAll(environment.layers)
+                addAll(overrides.layers)
+                add(remote)
+            }
             val resolved = resolutionOf(layers).shouldBeInstanceOf<Resolution.Resolved<Server>>()
 
             resolved.value.host shouldBe "env"

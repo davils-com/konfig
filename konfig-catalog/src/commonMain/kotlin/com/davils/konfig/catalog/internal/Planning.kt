@@ -89,9 +89,9 @@ internal class Planning(private val catalog: ConfigCatalog, private val previous
 
     private fun lockOf(lock: LockReading, rendered: List<RenderedEntry>): String {
         val merged = OrderedMap<String, OrderedMap<Int, String>>()
-        lock.versions.entries.forEach { (id, hashes) ->
+        lock.versions.entries.forEach { [id, hashes] ->
             val copied = merged.getOrPut(id) { OrderedMap() }
-            hashes.entries.forEach { (version, hash) -> copied[version] = hash }
+            hashes.entries.forEach { [version, hash] -> copied[version] = hash }
         }
         rendered.forEach { entry ->
             val hashes = merged.getOrPut(entry.id) { OrderedMap() }

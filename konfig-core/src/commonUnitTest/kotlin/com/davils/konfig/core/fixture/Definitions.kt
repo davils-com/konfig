@@ -54,5 +54,5 @@ internal fun <T> layerOf(
 ): ConfigLayer = layerOf(documentOf(definition = definition, text = text, name = name, scope = scope))
 
 internal fun environmentOf(variables: Map<String, String>): Environment = environment {
-    variables.forEach { (name, value) -> variable(name = name, value = value) }
+    variables.forEach { [name, value] -> variable(name = name, value = value) }
 }

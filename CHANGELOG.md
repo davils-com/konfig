@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 2.0.0 - 2026-12-15
 
+### Added
+
+- **Kotlin/Native.** Every library module also builds for `linuxX64`, `macosArm64` and `mingwX64`, with the Kotlin/Native
+  toolchain resolved through Kreate and verified by its signature. The common tests run on the native target of the
+  host as well. `onDisk` of `konfig-store` lives in the source set the JVM and Kotlin/Native share, because katalog-local
+  serves both, and its test runs there against a real temporary directory; WebAssembly, which has no local disk, still
+  keeps its configurations on Web Storage or in memory. The class path floor of OpenTelemetry, 1.69.0, keeps the
+  dependencies of the native toolchain on a current release, and Node.js for the Wasm tests moves to 24.22.1, verified
+  against its published SHA-256 sums.
+
 ### Fixed
 
 - **An exception without a name is named alike on every target.** On WebAssembly, Kotlin 2.5 gives an anonymous class

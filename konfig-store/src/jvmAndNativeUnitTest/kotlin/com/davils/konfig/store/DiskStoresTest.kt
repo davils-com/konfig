@@ -17,6 +17,14 @@
 package com.davils.konfig.store
 
 import com.davils.katalog.directories.HostPath
+import com.davils.katalog.files.Disk
+import com.davils.katalog.files.DiskDirectory
+import com.davils.katalog.files.WalkEntry
+import com.davils.katalog.files.list
+import com.davils.katalog.files.readText
+import com.davils.katalog.files.realPath
+import com.davils.katalog.files.walk
+import com.davils.katalog.files.withTempDirectory
 import com.davils.konfig.store.fixture.SERVER
 import com.davils.kore.core.validation.report.ValidationException
 import io.kotest.assertions.throwables.shouldThrow
@@ -29,25 +37,22 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.withContext
-import kotlin.io.path.ExperimentalPathApi
-import kotlin.io.path.createTempDirectory
-import kotlin.io.path.deleteRecursively
-import kotlin.io.path.isRegularFile
-import kotlin.io.path.listDirectoryEntries
-import kotlin.io.path.name
-import kotlin.io.path.readText
-import kotlin.io.path.walk
-import java.nio.file.Path as JavaPath
+import kotlin.coroutines.EmptyCoroutineContext
 
 private const val APPLICATION: String = "inventory"
 private const val PORT: Int = 9090
+private const val SCRATCH_PREFIX: String = "konfig-disk-"
+private const val TEXT_NAME: String = "server.yaml"
 
-private suspend fun withDiskStore(root: JavaPath, test: suspend (ConfigStore) -> Unit) {
+private val testDisk: Disk = Disk(EmptyCoroutineContext)
+
+private suspend fun withDiskStore(root: DiskDirectory, test: suspend (ConfigStore) -> Unit) {
     val scope = CoroutineScope(Job())
+    val rootPath = HostPath.parse(root.path.toString(), root.path.style)
     val store = configStore(scope) {
-        onDisk(application = APPLICATION) { portableRoot = HostPath.parse(root.toString()) }
+        onDisk(application = APPLICATION) { portableRoot = rootPath }
     }
     try {
         test(store)
@@ -57,19 +62,15 @@ private suspend fun withDiskStore(root: JavaPath, test: suspend (ConfigStore) ->
     }
 }
 
-@OptIn(ExperimentalPathApi::class)
-private suspend fun withTemporaryRoot(test: suspend (JavaPath) -> Unit) {
-    val root = createTempDirectory("konfig-disk")
-    try {
-        test(root)
-    } finally {
-        root.deleteRecursively()
+private suspend fun withTemporaryRoot(test: suspend (DiskDirectory) -> Unit) {
+    testDisk.withTempDirectory(prefix = SCRATCH_PREFIX) { directory ->
+        test(testDisk.directory(directory.realPath()))
     }
 }
 
-private fun filesBelow(root: JavaPath): List<JavaPath> {
-    val all = root.walk()
-    return all.filter { path -> path.isRegularFile() }.toList()
+private suspend fun filesBelow(root: DiskDirectory): List<WalkEntry> {
+    val all = root.walk().toList()
+    return all.filter { walked -> walked.info.isFile }
 }
 
 class DiskStoresTest : FunSpec({
@@ -80,9 +81,9 @@ class DiskStoresTest : FunSpec({
                     store.openOrThrow(SERVER).update { current -> current.copy(port = PORT) }
                 }
 
-                val texts = filesBelow(root).filter { path -> path.name == "server.yaml" }
+                val texts = filesBelow(root).filter { walked -> walked.entry.name == TEXT_NAME }
                 texts shouldHaveSize 1
-                val text = texts.single()
+                val text = testDisk.file(texts.single().path)
                 text.readText() shouldContain "port: $PORT"
 
                 withDiskStore(root) { store ->
@@ -98,7 +99,7 @@ class DiskStoresTest : FunSpec({
                 withDiskStore(root) { store -> store.isClosed shouldBe false }
 
                 filesBelow(root).shouldBeEmpty()
-                runInterruptible { root.listDirectoryEntries() }.shouldBeEmpty()
+                root.list().shouldBeEmpty()
             }
         }
 

@@ -19,6 +19,8 @@ serialization = "1.13.0"
 tooling-jackson = "2.23.1"
 #noinspection UnusedVersionCatalogEntry
 tooling-bouncycastle = "1.87"
+#noinspection UnusedVersionCatalogEntry
+tooling-opentelemetry = "1.69.0"
 
 [libraries]
 # kore

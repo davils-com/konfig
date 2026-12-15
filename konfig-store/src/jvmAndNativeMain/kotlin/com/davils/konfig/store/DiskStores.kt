@@ -34,7 +34,8 @@ import com.davils.konfig.store.storage.fileStorage
  *
  * The store opens a file system of Katalog over those directories, through katalog-local, on its first access and
  * closes it with [ConfigStore.close]. Its writes are atomic and durable, confined below the directories and guarded by
- * the locks of the operating system. Only the JVM has a local disk.
+ * the locks of the operating system. It exists on the JVM and on Kotlin/Native, which have a local disk, and not on
+ * WebAssembly, which has none.
  *
  * ```kotlin
  * val store = configStore(scope) { onDisk(application = "inventory") }

@@ -29,13 +29,20 @@ dependencies {
     commonMainApi(project(":konfig-core"))
     commonMainApi(libs.katalog.core)
     commonMainApi(libs.katalog.web)
-    jvmMainImplementation(libs.katalog.local)
     commonMainApi(libs.knot.shutdown)
     commonMainApi(libs.konfetti.core)
     commonMainApi(libs.kollect.core)
 }
 
-val testConfigurations: Set<String> = setOf("commonUnitTestImplementation", "wasmJsTestImplementation")
+configurations.matching { configuration -> configuration.name == "jvmAndNativeMainImplementation" }.configureEach {
+    dependencies.add(project.dependencies.create(libs.katalog.local.get()))
+}
+
+val testConfigurations: Set<String> = setOf(
+    "commonUnitTestImplementation",
+    "wasmJsTestImplementation",
+    "nativeTestImplementation",
+)
 
 configurations.matching { configuration -> configuration.name in testConfigurations }.configureEach {
     dependencies.add(project.dependencies.create(libs.konfetti.testing.get()))

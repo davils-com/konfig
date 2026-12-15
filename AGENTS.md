@@ -23,8 +23,8 @@ with security first.
 
 `konfig-core` builds on `kore-core`, `knot-environment`, `kotlinx-coroutines-core`, `kotlinx-serialization-core`,
 `kotlinx-serialization-json`, `kaml-core`, `kaml-serialization`, `kaml-document` and `kaml-schema`; it does no I/O.
-`konfig-store` builds on `-core`, `katalog-core`, `katalog-web`, `knot-shutdown`, `konfetti-core` and `kollect-core` and, on the JVM, `katalog-local`
-for `onDisk`, `konfig-catalog` on `-core`,
+`konfig-store` builds on `-core`, `katalog-core`, `katalog-web`, `knot-shutdown`, `konfetti-core`, `kollect-core` and
+`kore-kheck` and, on the JVM and Kotlin/Native, `katalog-local` for `onDisk`, `konfig-catalog` on `-core`,
 `katalog-core` and, internally, `kotlinx-serialization-json`, and `konfig-testing` on `-core`, `-store`, `-catalog` and
 `kore-testing`. Configuration is usable without a file system: the store takes any `ConfigStorage`, such as memory or
 key-value storage.
@@ -32,9 +32,11 @@ key-value storage.
 The root package of a module is `com.davils.konfig.<module without konfig->`, such as `com.davils.konfig.store`. Its
 Java module has the same name. Every library module declares it in `src/jvmMain/java/module-info.java` and exports only
 packages with public API, never an `internal` package. `konfig-testing` has no `module-info.java`, because
-`kore-testing` is an automatic module. `katalog-local` declares the module `com.davils.katalog.local` since Katalog
-1.1.0 and brings its native libraries to the runtime by itself, so `konfig-store` names neither a platform artifact nor
-a suppression.
+`kore-testing` is an automatic module. `konfig-store` reads `com.davils.kore.kheck` through `com.davils.kollect.core`
+and `com.davils.knot.shutdown`, which both require it transitively, and names it itself once `kore-kheck` ships a module
+descriptor: `kore-kheck` 3.4.1 is an automatic module, and a `requires` of it would need a suppression. `katalog-local`
+declares the module `com.davils.katalog.local` since Katalog 1.1.0 and brings its native libraries to the runtime by
+itself, so `konfig-store` names neither a platform artifact nor a suppression.
 
 Konfig uses Kore, Knot, Katalog and kaml wherever they have the building block: `ValidatingBuilder` and `@DavilsDsl`,
 validation and violation codes, `Limits`, `SafeText`, `immutableList()`, `isolated` and `attempted` and `guard` of
@@ -123,9 +125,27 @@ not analyse them.
 - **Nothing global.** No mutable singletons, no static configuration and no threads or timers of the library's own. A
   store has no effect outside it; its work runs in children of the scope the caller hands it, and Konfig never chooses
   a dispatcher of its own.
-- **No logging.** Konfig has no logger and no log types. Telemetry runs only through the events on the topic `konfig`,
-  the meters, spans and health of kollect and the flows and reports of each store; an application maps them to its own
-  logs.
+- **Logging through kore-kheck only.** A store logs to the `Logger` of `kore-kheck` set in `ConfigStoreBuilder.logger`,
+  which defaults to `Logger.None`. `konfig-core` and `konfig-catalog` never log: core does no I/O and hands every
+  finding back as a typed diagnostic, and the catalog is a build tool that returns typed results.
+  - `kore-kheck` is the one logging dependency of Konfig. Konfig never depends on `kheck-core` or `kheck-testing`, not
+    even in tests: kheck depends on Konfig. Tests use the `RecordingLogger` fixture of their module.
+  - The internal classes of `internal/log` of `konfig-store`, `StoreLog` and `LogWriter`, are the only callers of the
+    logger. They make the child logger `store` once per store.
+  - A store writes exactly one record for every `ConfigEvent`, in `StoreTelemetry.emit`, whether or not an event bus
+    is set, so the log and the events never drift apart. A new event gets its level, message and fields in `StoreLog`,
+    whose exhaustive `when`s refuse to compile without them, and a test of them in `StoreLogTest`.
+  - Every call goes through the inline `log` of `kore-kheck`, so a disabled level never builds a record, and runs
+    inside `writer.write`, which contains every failure of the logger, a cancellation included, and counts it in the
+    gauge `konfig.logging_failures`. The logger never runs under a `guard` of Konfig.
+  - Messages are constant sentences and never interpolated. Field keys come from `LogKeys.kt` and start with
+    `konfig.`; enums are written by name. A record holds what its event holds, the id of the definition, the kind of
+    the storage, names of resources and snapshots, numbers, causes and outcomes, and never a value, a text or a secret.
+  - `LoggingCostTest` keeps the disabled path to one level check per record and free of allocations, and the secret
+    property test of `SecretsTest` reads every record.
+
+  Telemetry runs as well through the events on the topic `konfig`, the meters, spans and health of kollect and the
+  flows and reports of each store.
 
 ## Security rules
 
@@ -228,7 +248,8 @@ declares. Konfig is built so that a mistake of a caller fails closed.
   `release.publications.list` and `attest.subjects`. A module missing from the release list is silently left out of
   a release.
 - Dependencies are declared in `gradle/libs.versions.toml`. Libraries of JetBrains, Kore, Knot, Katalog, kaml,
-  konfetti and kollect may be added when they are needed; every other dependency needs the approval of a maintainer.
+  konfetti and kollect may be added when they are needed, and `kore-kheck` is the one logging dependency; every other
+  dependency needs the approval of a maintainer.
 - Only `repo.davils.com` serves `com.davils` and its subgroups, through `exclusiveContent`. Everything else comes
   from Maven Central, except the Gradle plugins `kotlin-dsl`, `kotlinx-benchmark-plugin` and
   `kotest-framework-plugin-gradle`, which only the Gradle Plugin Portal has, and Node.js and Yarn, which come from

@@ -67,6 +67,11 @@ internal class StoreMeters(registry: MeterRegistry, private val storage: String)
         metric = "konfig.rejected_events",
         text = "The events of configurations that their event bus did not take.",
     )
+    private val loggingFailures: Gauge = gaugeOf(
+        registry = registry,
+        metric = "konfig.logging_failures",
+        text = "The log records of configurations that their logger failed to write.",
+    )
 
     fun opened(outcome: String) {
         opens.with(storage, outcome).increment()
@@ -98,6 +103,10 @@ internal class StoreMeters(registry: MeterRegistry, private val storage: String)
 
     fun rejected(count: Long) {
         rejected.set(count.toDouble())
+    }
+
+    fun loggingFailed(count: Long) {
+        loggingFailures.set(count.toDouble())
     }
 
     private companion object {

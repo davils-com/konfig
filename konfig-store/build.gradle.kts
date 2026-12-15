@@ -32,6 +32,7 @@ dependencies {
     commonMainApi(libs.knot.shutdown)
     commonMainApi(libs.konfetti.core)
     commonMainApi(libs.kollect.core)
+    commonMainApi(libs.kore.kheck)
 }
 
 configurations.matching { configuration -> configuration.name == "jvmAndNativeMainImplementation" }.configureEach {

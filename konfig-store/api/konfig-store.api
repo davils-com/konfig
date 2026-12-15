@@ -232,6 +232,7 @@ public final class com/davils/konfig/store/ConfigStoreBuilder : com/davils/kore/
 	public final fun getEnvironment ()Lcom/davils/knot/environment/Environment;
 	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
 	public final fun getLockTimeout-UwyO8pc ()J
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
 	public final fun getMaxResourceSize ()J
 	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
 	public final fun getScope ()Lkotlinx/coroutines/CoroutineScope;
@@ -248,6 +249,7 @@ public final class com/davils/konfig/store/ConfigStoreBuilder : com/davils/kore/
 	public final fun setEnvironment (Lcom/davils/knot/environment/Environment;)V
 	public final fun setEvents (Lcom/davils/konfetti/core/EventBus;)V
 	public final fun setLockTimeout-LRDsOJo (J)V
+	public final fun setLogger (Lcom/davils/kore/kheck/Logger;)V
 	public final fun setMaxResourceSize (J)V
 	public final fun setMeters (Lcom/davils/kollect/core/MeterRegistry;)V
 	public final fun setStorage (Lcom/davils/konfig/store/storage/ConfigStorage;)V
@@ -262,6 +264,7 @@ public final class com/davils/konfig/store/ConfigStoreConfiguration : com/davils
 	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
 	public final fun getHistory ()Lcom/davils/konfig/store/history/HistoryPolicy;
 	public final fun getLockTimeout-UwyO8pc ()J
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
 	public final fun getMaxResourceSize ()J
 	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
 	public final fun getScope ()Lkotlinx/coroutines/CoroutineScope;

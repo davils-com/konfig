@@ -17,19 +17,17 @@
 package com.davils.konfig.store
 
 import com.davils.knot.shutdown.shutdown
-import com.davils.kollect.core.MeterRegistry
 import com.davils.kollect.core.health.HealthStatus
 import com.davils.kollect.core.meterRegistry
-import com.davils.kollect.core.name.MetricName
 import com.davils.konfetti.testing.EventRecorder
 import com.davils.konfetti.testing.testEventBus
 import com.davils.konfig.core.origin.ConfigScope
 import com.davils.konfig.store.fixture.SERVER
 import com.davils.konfig.store.fixture.config
 import com.davils.konfig.store.fixture.linesOf
-import com.davils.konfig.store.fixture.numberOf
 import com.davils.konfig.store.fixture.opened
 import com.davils.konfig.store.fixture.put
+import com.davils.konfig.store.fixture.valueOf
 import com.davils.konfig.store.fixture.withStore
 import com.davils.konfig.store.storage.memoryStorage
 import io.kotest.core.spec.style.FunSpec
@@ -48,12 +46,6 @@ private const val BROKEN: String = "port: [broken\n"
 private const val SERVER_YAML: String = "server.yaml"
 private const val MEMORY: String = "memory"
 private const val OK: String = "ok"
-
-private fun MeterRegistry.valueOf(name: String, labels: List<String>): Double? {
-    val family = snapshot().family(MetricName.of(name)) ?: return null
-    val point = family.points.firstOrNull { found -> found.labels.values == labels }
-    return point?.let(::numberOf)
-}
 
 class TelemetryTest : FunSpec({
     coroutineTestScope = true

@@ -24,6 +24,7 @@ import com.davils.konfig.store.internal.MemoryStorage
 import com.davils.konfig.store.storage.ConfigStorage
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
+import com.davils.kore.kheck.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlin.time.Clock
 import kotlin.time.Duration
@@ -76,6 +77,13 @@ public class ConfigStoreConfiguration internal constructor(
      * @since 1.0.0
      */
     public val meters: MeterRegistry? = builder.meters
+
+    /**
+     * See [ConfigStoreBuilder.logger].
+     *
+     * @since 2.0.0
+     */
+    public val logger: Logger = builder.logger
 
     /**
      * See [ConfigStoreBuilder.clock].

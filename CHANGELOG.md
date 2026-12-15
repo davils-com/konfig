@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`konfig-store` logs through kore-kheck.** `ConfigStoreBuilder.logger`, `Logger.None` by default, takes a `Logger`
+  of `kore-kheck`; the store writes one record for every `ConfigEvent` to its child logger `store`, whether or not an
+  event bus is set: openings, writes, reloads and restores at `Info`, failures, recoveries, refused snapshots and
+  dropped changes at `Warn`, quarantines at `Error` and a close at `Debug`. A record has a constant message and the id
+  of the definition, the kind of the storage and the names, numbers, causes and outcomes of its event as fields, never
+  a value, a text or a secret. A logger that throws, even a cancellation, is contained and counted in the new gauge
+  `konfig.logging_failures`; a disabled level costs one level check and allocates nothing. `konfig-core` and
+  `konfig-catalog` do not log.
 - **Kotlin/Native.** Every library module also builds for `linuxX64`, `macosArm64` and `mingwX64`, with the Kotlin/Native
   toolchain resolved through Kreate and verified by its signature. The common tests run on the native target of the
   host as well. `onDisk` of `konfig-store` lives in the source set the JVM and Kotlin/Native share, because katalog-local

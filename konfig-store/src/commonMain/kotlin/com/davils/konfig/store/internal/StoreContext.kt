@@ -24,6 +24,7 @@ internal class StoreContext(val configuration: ConfigStoreConfiguration, val sto
     val telemetry: StoreTelemetry = StoreTelemetry(
         bus = configuration.events,
         registry = configuration.meters,
+        logger = configuration.logger,
         storage = storage.kind,
     )
 

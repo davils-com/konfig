@@ -26,6 +26,7 @@ import com.davils.konfig.core.secret.SecretResolution
 import com.davils.konfig.core.secret.SecretResolver
 import com.davils.konfig.core.secret.environmentSecrets
 import com.davils.konfig.store.fixture.MEMORY
+import com.davils.konfig.store.fixture.RecordingLogger
 import com.davils.konfig.store.fixture.SERVER
 import com.davils.konfig.store.fixture.config
 import com.davils.konfig.store.fixture.linesOf
@@ -41,6 +42,7 @@ import com.davils.konfig.store.storage.ResourceListing
 import com.davils.konfig.store.storage.memoryStorage
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.matchers.collections.shouldNotBeEmpty
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
@@ -99,7 +101,7 @@ class SecretsTest : FunSpec({
     coroutineTestScope = true
 
     context("a resolved secret") {
-        test("never reaches a text, the history, a diagnostic, an event, an inspection or a description") {
+        test("never reaches a text, the history, a diagnostic, an event, a log, an inspection or a description") {
             checkAll(ITERATIONS, SECRETS) { secret ->
                 val storage = memoryStorage()
                 storage.put(config(SERVER_YAML), REFERENCED)
@@ -109,11 +111,13 @@ class SecretsTest : FunSpec({
                 bus.declare(ConfigEvent.TOPIC)
                 bus[ConfigEvent.TOPIC].consume("recorder") { handle(recorder::record) }
                 val shown = mutableListOf<String>()
+                val logger = RecordingLogger()
                 val variables = environment { variable(name = "DB_PASSWORD", value = secret) }
                 withStore(storage, block = {
                     environment = variables
                     secrets { resolver(environmentSecrets(variables)) }
                     events = bus
+                    this.logger = logger
                 }) { store ->
                     val config = store.opened(SERVER)
                     val value = config.value.value
@@ -132,6 +136,8 @@ class SecretsTest : FunSpec({
                     storage.textOf(config(SERVER_YAML)).orEmpty() shouldContain REFERENCE
                 }
                 shown += recorder.payloads.map { event -> event.toString() }
+                logger.records.shouldNotBeEmpty()
+                shown += logger.records.map { record -> record.shown }
                 shown += storage.everyText(ResourceArea.Config)
                 shown += storage.everyText(ResourceArea.State)
                 scope.cancel()

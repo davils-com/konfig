@@ -25,6 +25,7 @@ tooling-opentelemetry = "1.69.0"
 [libraries]
 # kore
 kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
+kore-kheck = { module = "com.davils:kore-kheck", version.ref = "kore" }
 kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
 
 # konfetti

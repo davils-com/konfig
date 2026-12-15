@@ -23,14 +23,19 @@ import com.davils.konfetti.core.EventBus
 import com.davils.konfetti.core.Topic
 import com.davils.konfetti.core.publish.PublishResult
 import com.davils.konfig.store.ConfigEvent
+import com.davils.konfig.store.internal.log.LogWriter
+import com.davils.konfig.store.internal.log.StoreLog
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.concurrency.Guard
 import com.davils.kore.core.concurrency.guard
 import com.davils.kore.core.failure.isolated
+import com.davils.kore.kheck.Logger
 
-internal class StoreTelemetry(bus: EventBus?, registry: MeterRegistry?, storage: String) {
+internal class StoreTelemetry(bus: EventBus?, registry: MeterRegistry?, logger: Logger, storage: String) {
     private val topic: Topic<ConfigEvent>? = bus?.let(::topicOf)
     private val meters: StoreMeters? = registry?.let { found -> StoreMeters(found, storage) }
+    private val writer: LogWriter = LogWriter(logger) { count -> meters?.loggingFailed(count) }
+    private val log: StoreLog = StoreLog(writer = writer, storage = storage)
     private val counts: Guard = guard()
     private var openCount: Int = 0
     private var degradedCount: Int = 0
@@ -39,6 +44,7 @@ internal class StoreTelemetry(bus: EventBus?, registry: MeterRegistry?, storage:
     val degraded: Int get() = counts.locked { degradedCount }
 
     fun emit(event: ConfigEvent) {
+        log.observed(event)
         val target = topic?.takeIf { listened -> listened.hasConsumers } ?: return
         val result = isolated { target.offer(event) }.getOrNull()
         if (result is PublishResult.Published) return

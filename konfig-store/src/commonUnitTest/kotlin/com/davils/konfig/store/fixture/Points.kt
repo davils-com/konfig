@@ -16,6 +16,8 @@
 
 package com.davils.konfig.store.fixture
 
+import com.davils.kollect.core.MeterRegistry
+import com.davils.kollect.core.name.MetricName
 import com.davils.kollect.core.snapshot.GaugePoint
 import com.davils.kollect.core.snapshot.HistogramPoint
 import com.davils.kollect.core.snapshot.InfoPoint
@@ -27,4 +29,10 @@ internal fun numberOf(point: Point): Double? = when (point) {
     is SumPoint -> point.value
     is GaugePoint -> point.value
     is HistogramPoint, is InfoPoint, is StateSetPoint -> null
+}
+
+internal fun MeterRegistry.valueOf(name: String, labels: List<String>): Double? {
+    val family = snapshot().family(MetricName.of(name)) ?: return null
+    val point = family.points.firstOrNull { found -> found.labels.values == labels }
+    return point?.let(::numberOf)
 }

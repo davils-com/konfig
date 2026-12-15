@@ -33,6 +33,7 @@ import com.davils.konfig.store.storage.keyValueStorage
 import com.davils.konfig.store.storage.webStorageValues
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
+import com.davils.kore.kheck.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlin.time.Clock
 import kotlin.time.Duration
@@ -57,8 +58,8 @@ public class ConfigStoreBuilder internal constructor(public val scope: Coroutine
     private var history: HistoryPolicy? = null
 
     /**
-     * Where the store keeps its texts and its state; required. [inFiles], [inLocalStorage] and, on the JVM, `onDisk`
-     * set it for the common places, and any [ConfigStorage] can be set directly.
+     * Where the store keeps its texts and its state; required. [inFiles], [inLocalStorage] and, on the JVM and
+     * Kotlin/Native, `onDisk` set it for the common places, and any [ConfigStorage] can be set directly.
      *
      * @since 1.0.0
      */
@@ -85,6 +86,26 @@ public class ConfigStoreBuilder internal constructor(public val scope: Coroutine
      * @since 1.0.0
      */
     public var meters: MeterRegistry? = null
+
+    /**
+     * The logger the store writes to, usually one the application takes from its kheck engine; [Logger.None], which
+     * writes nothing, by default.
+     *
+     * The store makes its child logger `store` once, when it is built, and writes one record for every [ConfigEvent],
+     * whether or not an event bus is set: an opening, a write, a reload, a recovery, a quarantine, a restore and a
+     * close, each with a constant message and the id of the definition, the kind of the storage and the names, numbers,
+     * causes and outcomes of its event as fields. A record never holds a value, a text or a secret of a configuration.
+     * Failures, a quarantine and a recovery are written at `Warn` or `Error`, successful openings, writes, reloads and
+     * restores at `Info` and a close at `Debug`.
+     *
+     * The store calls the logger on the coroutine that caused the event, never under a lock of its own. A logger that
+     * throws, even a cancellation, is contained and counted in the gauge `konfig.logging_failures` of [meters]; it
+     * never changes what the store does. As everywhere Kore's `isolated` contains foreign code, a fatal error of the
+     * logger is passed on, and a logger that blocks blocks the coroutine that writes.
+     *
+     * @since 2.0.0
+     */
+    public var logger: Logger = Logger.None
 
     /**
      * The clock of the snapshots and of the names of quarantined resources; [Clock.System] by default.

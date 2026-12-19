@@ -108,6 +108,13 @@ public class OpeningOptions internal constructor(
     public val onNewer: OnNewer = builder.onNewer
 
     /**
+     * See [OpeningBuilder.isDegradedAllowed].
+     *
+     * @since 2.1.0
+     */
+    public val isDegradedAllowed: Boolean = builder.isDegradedAllowed
+
+    /**
      * The schemes includes may name, see [OpeningBuilder.allowInclude].
      *
      * @since 1.0.0

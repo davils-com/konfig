@@ -53,12 +53,15 @@ internal class UnitLoader<T>(
     private val context: StoreContext,
     private val definition: ConfigDefinition<T>,
     private val options: OpeningOptions,
+    private val isUsed: (ScopeOptions) -> Boolean = { _ -> true },
 ) {
     private val sections: Sections = Sections(definition)
 
     suspend fun load(): Loading {
         val run = Run()
-        options.scopes.forEach { scope -> run.scope(scope) }
+        val (used, skipped) = options.scopes.partition(isUsed)
+        skipped.forEach(run::skip)
+        used.forEach { scope -> run.scope(scope) }
         return run.outcome()
     }
 
@@ -83,6 +86,12 @@ internal class UnitLoader<T>(
         fun outcome(): Loading {
             val invalid = Loading.Invalid(diagnostics.toList()).takeIf { diagnostics.any(ConfigDiagnostic::isError) }
             return fatal ?: invalid ?: Loading.Loaded(units.toList(), watched.toSet(), diagnostics.toList())
+        }
+
+        fun skip(scope: ScopeOptions) {
+            val root = Resource(ResourceArea.Config, scope.resource)
+            watched += root
+            watched += options.profiles.mapNotNull { profile -> profileOf(root, profile) }
         }
 
         suspend fun scope(scope: ScopeOptions) {
@@ -163,6 +172,7 @@ internal class UnitLoader<T>(
                         text = read.text,
                         stamp = read.stamp,
                         diagnostics = listOf(problem),
+                        isWritable = !request.scope.isReadOnly,
                     )
                 }
             }
@@ -181,6 +191,7 @@ internal class UnitLoader<T>(
                         text = read.text,
                         stamp = read.stamp,
                         diagnostics = parsing.diagnostics,
+                        isWritable = !request.scope.isReadOnly,
                     )
                     if (parsing.isTooLarge) diagnostics += parsing.diagnostics
                     if (!parsing.isTooLarge) fatal = corrupt

@@ -43,8 +43,10 @@ internal data class LoadedUnit(
 ) {
     val origin: ConfigOrigin.Document get() = originOf(resource, scope, profile)
 
+    private val layerRole: LayerRole get() = LayerRole.Enforced.takeIf { scope.isEnforced } ?: role
+
     val layer: ConfigLayer
-        get() = ConfigLayer(origin = origin, role = role, content = content, at = layerAt, document = document)
+        get() = ConfigLayer(origin = origin, role = layerRole, content = content, at = layerAt, document = document)
 
     companion object {
         fun originOf(resource: Resource, scope: ScopeOptions, profile: String?): ConfigOrigin.Document {

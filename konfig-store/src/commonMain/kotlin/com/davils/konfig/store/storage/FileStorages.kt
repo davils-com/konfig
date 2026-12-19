@@ -50,4 +50,22 @@ import com.davils.konfig.store.internal.FileStorage
  * @since 1.0.0
  */
 public fun fileStorage(fileSystem: FileSystem, root: Path, state: Path): ConfigStorage =
-    FileStorage(fileSystem = fileSystem, root = root, state = state)
+    fileStorage(fileSystem = fileSystem, root = root, state = state, shared = emptyList())
+
+/**
+ * Creates a storage over a file system of Katalog like the other `fileStorage`, which also watches the directories
+ * [shared], the places outside [root] that a scope or an include names with a scheme, such as `system://server.yaml`
+ * below `system://`.
+ *
+ * A directory that does not exist yet or whose watch ends is tried again every 30 seconds, and whoever watches reads
+ * again then, so that a directory an administrator creates later is followed without a restart.
+ *
+ * @param fileSystem the file system.
+ * @param root the directory of the configuration texts.
+ * @param state the directory of the state of the store.
+ * @param shared the further directories that are watched, each on a mount of its own.
+ * @return the storage.
+ * @since 2.1.0
+ */
+public fun fileStorage(fileSystem: FileSystem, root: Path, state: Path, shared: List<Path>): ConfigStorage =
+    FileStorage(fileSystem = fileSystem, root = root, state = state, shared = shared.toList())

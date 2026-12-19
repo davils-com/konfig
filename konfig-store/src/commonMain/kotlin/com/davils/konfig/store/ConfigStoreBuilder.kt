@@ -175,6 +175,26 @@ public class ConfigStoreBuilder internal constructor(public val scope: Coroutine
     }
 
     /**
+     * Keeps the configurations on [fileSystem] like the other `inFiles` and also follows the changes of the directories
+     * [shared], the places of the scopes whose resources are named with a scheme, such as the directory an
+     * administrator keeps defaults and enforced values in.
+     *
+     * @param fileSystem the file system.
+     * @param shared the further directories that are watched, such as `system://`.
+     * @param root where the texts lie; `config://` by default.
+     * @param state where the store keeps its own records; `state://konfig/` by default.
+     * @since 2.1.0
+     */
+    public fun inFiles(
+        fileSystem: FileSystem,
+        shared: List<Path>,
+        root: Path = DEFAULT_CONFIG_ROOT,
+        state: Path = DEFAULT_STATE_ROOT,
+    ) {
+        storage = fileStorage(fileSystem = fileSystem, root = root, state = state, shared = shared)
+    }
+
+    /**
      * Keeps the configurations in the local storage of the browser, one key per value below [prefix], such as
      * `inventory:config:server:…`, written atomically under a Web Lock and followed in other tabs.
      *

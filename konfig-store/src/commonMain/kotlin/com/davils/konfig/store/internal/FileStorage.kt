@@ -42,19 +42,27 @@ import com.davils.konfig.store.storage.ResourceStamp
 import com.davils.konfig.store.storage.ResourceWrite
 import com.davils.konfig.store.storage.StorageFailure
 import com.davils.kore.core.concurrency.OnceFlag
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.transform
 import kotlinx.io.bytestring.ByteString
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 private const val LOCKS: String = "locks"
 private const val LOCK_EXTENSION: String = ".lock"
 private const val LOCK_NAME_LENGTH: Int = 32
+private val WATCH_RETRY: Duration = 30.seconds
 
-internal class FileStorage(private val fileSystem: FileSystem, private val root: Path, private val state: Path) :
-    ConfigStorage {
+internal class FileStorage(
+    private val fileSystem: FileSystem,
+    private val root: Path,
+    private val state: Path,
+    private val shared: List<Path> = emptyList(),
+) : ConfigStorage {
     private val protection: OnceFlag = OnceFlag()
 
     override val kind: String = "files"
@@ -131,8 +139,20 @@ internal class FileStorage(private val fileSystem: FileSystem, private val root:
         }
     }
 
-    override fun watch(): Flow<ResourceChange> = flow {
-        val watched = fileSystem.watch(root, isRecursive = true) as? FileResult.Success
+    override fun watch(): Flow<ResourceChange> = (shared.map(::followed) + watched(root)).merge()
+
+    override fun toString(): String = "FileStorage($root, state=$state)"
+
+    private fun followed(directory: Path): Flow<ResourceChange> = flow {
+        while (true) {
+            emitAll(watched(directory))
+            delay(WATCH_RETRY)
+            emit(ResourceChange.Resynchronized)
+        }
+    }
+
+    private fun watched(directory: Path): Flow<ResourceChange> = flow {
+        val watched = fileSystem.watch(directory, isRecursive = true) as? FileResult.Success
         val batches = watched?.value
         val changes = batches?.transform { batch ->
             val found = batch.events.flatMap(::changesOf)
@@ -140,8 +160,6 @@ internal class FileStorage(private val fileSystem: FileSystem, private val root:
         }
         if (changes != null) emitAll(changes)
     }
-
-    override fun toString(): String = "FileStorage($root, state=$state)"
 
     private suspend fun sized(path: Path, attributes: FileAttributes, maxSize: Long): ResourceRead {
         val refusal = ResourceRead.Failed(StorageFailure.Unsupported).takeUnless { attributes.isFile }
@@ -235,8 +253,8 @@ internal class FileStorage(private val fileSystem: FileSystem, private val root:
     }
 
     private fun changeOf(path: Path): ResourceChange? {
-        val relative = path.relativeTo(root) ?: return null
-        return Resource.parseOrNull(ResourceArea.Config, relative.toString())?.let(ResourceChange::Changed)
+        val name = path.relativeTo(root)?.toString() ?: path.toString()
+        return Resource.parseOrNull(ResourceArea.Config, name)?.let(ResourceChange::Changed)
     }
 
     private sealed interface Expected {

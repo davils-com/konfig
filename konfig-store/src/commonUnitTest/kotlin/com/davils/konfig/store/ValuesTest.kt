@@ -259,6 +259,7 @@ class ValuesTest : FunSpec({
                 scope = ConfigScope.User,
                 resource = NAME,
                 isReadOnly = false,
+                isEnforced = false,
                 at = JsonPointer.ROOT,
             )
             equality(
@@ -267,12 +268,14 @@ class ValuesTest : FunSpec({
                     scope = ConfigScope.User,
                     resource = NAME,
                     isReadOnly = false,
+                    isEnforced = false,
                     at = JsonPointer.ROOT,
                 ),
                 other = ScopeOptions(
                     scope = ConfigScope.User,
                     resource = NAME,
                     isReadOnly = true,
+                    isEnforced = false,
                     at = JsonPointer.ROOT,
                 ),
                 shown = NAME,

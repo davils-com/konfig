@@ -39,6 +39,19 @@ public class ScopeBuilder internal constructor(public val scope: ConfigScope, pu
     public var isReadOnly: Boolean = false
 
     /**
+     * Whether an administrator enforces the values of the scope; `false` by default. They win over every other scope,
+     * the environment and the overrides, whatever the order of the scopes is, and a change of one is refused with
+     * [com.davils.konfig.core.ConfigurationViolationCodes.ENFORCED]. The store never writes, repairs or moves the
+     * resources of an enforced scope, so a resource of it that is not valid fails the opening whatever the policies
+     * say.
+     *
+     * Whether the user of the application can change the resources is up to the permissions of the storage.
+     *
+     * @since 2.1.0
+     */
+    public var isEnforced: Boolean = false
+
+    /**
      * Where the configuration lies in each resource of the scope, a pointer of mapping keys such as `/window` for a
      * resource `ui.yaml` that holds the configurations `window` and `editor`; the root by default. Every
      * configuration of such a resource keeps its own `$version` in its part, and a write changes only its part,
@@ -50,6 +63,11 @@ public class ScopeBuilder internal constructor(public val scope: ConfigScope, pu
 
     override val subject: String get() = "scope"
 
-    override fun assemble(): ScopeOptions =
-        ScopeOptions(scope = scope, resource = resource, isReadOnly = isReadOnly, at = at)
+    override fun assemble(): ScopeOptions = ScopeOptions(
+        scope = scope,
+        resource = resource,
+        isReadOnly = isReadOnly || isEnforced,
+        isEnforced = isEnforced,
+        at = at,
+    )
 }

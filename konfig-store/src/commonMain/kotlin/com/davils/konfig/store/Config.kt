@@ -130,6 +130,17 @@ public class Config<T> internal constructor(private val session: Session<T>) {
         .originOf(pointer)
 
     /**
+     * Returns whether an enforced scope sets the value at [pointer], so that a change of it is refused; a user
+     * interface shows such a value without a way to change it.
+     *
+     * @param pointer the place of the value.
+     * @return `true` if it is enforced; `false` for a mapping of which only some keys are.
+     * @since 2.1.0
+     */
+    public fun isEnforced(pointer: JsonPointer): Boolean = session.current.resolution.origins
+        .isEnforced(pointer)
+
+    /**
      * Changes the value with [transform] and writes the minimal change to the texts of [scope].
      *
      * @param scope the scope to write to, or `null` for [OpeningOptions.writeTo].

@@ -32,7 +32,8 @@ import com.davils.kore.core.validation.ValidationScope
  *
  * @property scope the scope.
  * @property resource the name of the main resource of the scope, such as `user/server.yaml`.
- * @property isReadOnly see [ScopeBuilder.isReadOnly].
+ * @property isReadOnly see [ScopeBuilder.isReadOnly]; `true` for an enforced scope.
+ * @property isEnforced see [ScopeBuilder.isEnforced].
  * @property at see [ScopeBuilder.at].
  * @since 1.0.0
  */
@@ -40,9 +41,10 @@ public class ScopeOptions internal constructor(
     public val scope: ConfigScope,
     public val resource: String,
     public val isReadOnly: Boolean,
+    public val isEnforced: Boolean,
     public val at: JsonPointer,
 ) : Validatable {
-    private val facts: List<Any> get() = listOf(scope, resource, isReadOnly, at)
+    private val facts: List<Any> get() = listOf(scope, resource, isReadOnly, isEnforced, at)
 
     override fun ValidationScope.validate() {
         if (!Resource.isValid(ResourceArea.Config, resource)) {
@@ -59,7 +61,7 @@ public class ScopeOptions internal constructor(
 
     override fun toString(): String = "ScopeOptions($scope, ${SafeText.quoted(
         resource,
-    )}, isReadOnly=$isReadOnly, at='$at')"
+    )}, isReadOnly=$isReadOnly, isEnforced=$isEnforced, at='$at')"
 
     private companion object {
         const val MAX_POINTER_LENGTH: Int = 1_024

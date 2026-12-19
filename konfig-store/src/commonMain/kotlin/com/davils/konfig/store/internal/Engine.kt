@@ -50,13 +50,7 @@ internal class Engine<T>(
 
     val writer: Writer = Writer(context, definition.id, history)
 
-    val preparation: Preparation<T> = Preparation(
-        context = context,
-        definition = definition,
-        options = options,
-        resolver = resolver,
-        planner = planner,
-    )
+    val preparation: Preparation<T> = preparationOf { _ -> true }
 
     suspend fun settled(): Prepared<T> {
         val first = preparation.prepare()
@@ -64,12 +58,19 @@ internal class Engine<T>(
             is Prepared.Refused -> first.loading as? Loading.Corrupt
             is Prepared.Ready -> null
         }
-        val repairable = corrupt?.takeUnless { context.storage.isReadOnly }
+        val repairable = corrupt?.takeIf { found -> found.isWritable && !context.storage.isReadOnly }
         val isRepaired = repairable?.let { found -> repaired(found) } == true
         val prepared = preparation.takeIf { isRepaired }?.prepare() ?: first
         val ready = prepared as? Prepared.Ready<T>
         val writable = ready?.takeIf { found -> found.pending.isNotEmpty() && !context.storage.isReadOnly }
         return writable?.let { found -> written(found) } ?: prepared
+    }
+
+    suspend fun degraded(loading: Loading.Refusal): Prepared.Ready<T>? {
+        val isAllowed = options.isDegradedAllowed && loading !is Loading.Unavailable
+        if (!isAllowed) return null
+        val attempts = listOf(ScopeOptions::isReadOnly, ScopeOptions::isEnforced)
+        return attempts.firstNotNullOfOrNull { isUsed -> preparationOf(isUsed).prepare() as? Prepared.Ready<T> }
     }
 
     suspend fun commit(changes: List<Change>, cause: ConfigChangeCause): Commit {
@@ -82,6 +83,15 @@ internal class Engine<T>(
         context.telemetry.emit(event)
         return commit
     }
+
+    private fun preparationOf(isUsed: (ScopeOptions) -> Boolean): Preparation<T> = Preparation(
+        context = context,
+        definition = definition,
+        options = options,
+        resolver = resolver,
+        planner = planner,
+        isUsed = isUsed,
+    )
 
     private suspend fun written(ready: Prepared.Ready<T>): Prepared<T> {
         val commit = commit(ready.pending, ready.cause)

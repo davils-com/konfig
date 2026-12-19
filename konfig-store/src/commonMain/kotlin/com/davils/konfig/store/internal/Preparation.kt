@@ -30,6 +30,7 @@ import com.davils.konfig.core.policy.OnUnknown
 import com.davils.konfig.core.resolve.ConfigResolver
 import com.davils.konfig.core.resolve.Resolution
 import com.davils.konfig.store.OpeningOptions
+import com.davils.konfig.store.ScopeOptions
 
 internal class Preparation<T>(
     private val context: StoreContext,
@@ -37,8 +38,10 @@ internal class Preparation<T>(
     private val options: OpeningOptions,
     private val resolver: ConfigResolver<T>,
     private val planner: ConfigPlanner<T>,
+    isUsed: (ScopeOptions) -> Boolean = { _ -> true },
 ) {
-    private val loader: UnitLoader<T> = UnitLoader(context, definition, options)
+    private val loader: UnitLoader<T> =
+        UnitLoader(context = context, definition = definition, options = options, isUsed = isUsed)
     val sections: Sections = Sections(definition)
 
     suspend fun prepare(): Prepared<T> = when (val loading = loader.load()) {

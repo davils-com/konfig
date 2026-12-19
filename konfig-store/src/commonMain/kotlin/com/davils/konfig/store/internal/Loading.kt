@@ -36,6 +36,7 @@ internal sealed interface Loading {
         val text: String,
         val stamp: ResourceStamp,
         val diagnostics: List<ConfigDiagnostic>,
+        val isWritable: Boolean,
     ) : Refusal
 
     class TooNew(val resource: Resource, val stored: Int) : Refusal

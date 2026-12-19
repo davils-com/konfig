@@ -24,6 +24,7 @@ import com.davils.kollect.core.health.ReasonCode
 import com.davils.konfig.core.ConfigDefinition
 import com.davils.konfig.store.internal.DeferredStorage
 import com.davils.konfig.store.internal.Engine
+import com.davils.konfig.store.internal.Loading
 import com.davils.konfig.store.internal.Outcomes
 import com.davils.konfig.store.internal.Prepared
 import com.davils.konfig.store.internal.Session
@@ -192,11 +193,16 @@ public class ConfigStore internal constructor(public val configuration: ConfigSt
         if (recovery != null) return Opening.Unavailable(recovery.resource?.name, recovery.failure)
         return when (val prepared = engine.settled()) {
             is Prepared.Ready -> started(engine, prepared)
-            is Prepared.Refused -> Outcomes.openingOf(prepared.loading, engine.definition.version)
+            is Prepared.Refused -> degraded(engine, prepared.loading)
         }
     }
 
-    private fun <T> started(engine: Engine<T>, ready: Prepared.Ready<T>): Opening<T> {
+    private suspend fun <T> degraded(engine: Engine<T>, loading: Loading.Refusal): Opening<T> {
+        val ready = engine.degraded(loading) ?: return Outcomes.openingOf(loading, engine.definition.version)
+        return started(engine, ready, degradation = Outcomes.nameOf(loading))
+    }
+
+    private fun <T> started(engine: Engine<T>, ready: Prepared.Ready<T>, degradation: String? = null): Opening<T> {
         val session = Session(
             engine,
             ready.state,
@@ -204,6 +210,7 @@ public class ConfigStore internal constructor(public val configuration: ConfigSt
         val created = Config(session)
         guard.locked { open += created }
         session.start()
+        degradation?.let(session::degrade)
         return Opening.Opened(created, ready.state.warnings)
     }
 

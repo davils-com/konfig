@@ -73,6 +73,11 @@ internal class Session<T>(engine: Engine<T>, initial: State<T>, private val onCl
 
     val isWritable: Boolean get() = live.refusalOf(scope = null) == null
 
+    fun degrade(outcome: String) {
+        live.degraded(isNowFailing = true)
+        context.telemetry.emit(ConfigEvent.ReloadFailed(definition = definition.id, outcome = outcome))
+    }
+
     fun start() {
         context.telemetry.changeOpen(1)
         val scope = context.configuration.scope

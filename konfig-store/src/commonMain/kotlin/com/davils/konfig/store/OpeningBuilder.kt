@@ -82,6 +82,19 @@ public class OpeningBuilder internal constructor(private val id: String) : Valid
      */
     public var onNewer: OnNewer = OnNewer.Fail
 
+    /**
+     * Whether the configuration opens degraded instead of failing when one of its resources is not valid, corrupt or of
+     * a newer version; `false` by default.
+     *
+     * A degraded configuration leaves out every scope it could write to and, when that is not enough, every scope but
+     * the enforced ones, so that its value is made of the defaults and what is left. [Config.isDegraded] tells so, the
+     * resources stay as they are, an update is refused and the configuration takes its resources up again once they are
+     * valid. An enforced scope is never left out, and a storage that cannot be read still fails the opening.
+     *
+     * @since 2.1.0
+     */
+    public var isDegradedAllowed: Boolean = false
+
     override val subject: String get() = "opening"
 
     /**

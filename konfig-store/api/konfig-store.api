@@ -29,6 +29,7 @@ public final class com/davils/konfig/store/Config {
 	public final fun inspect ()Lcom/davils/konfig/store/ConfigInspection;
 	public final fun isClosed ()Z
 	public final fun isDegraded ()Z
+	public final fun isEnforced (Lcom/davils/kaml/document/pointer/JsonPointer;)Z
 	public final fun isWritable ()Z
 	public final fun originOf (Lcom/davils/kaml/document/pointer/JsonPointer;)Lcom/davils/konfig/core/origin/ConfigOrigin;
 	public final fun reload (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -240,7 +241,9 @@ public final class com/davils/konfig/store/ConfigStoreBuilder : com/davils/kore/
 	public final fun getWatchDebounce-UwyO8pc ()J
 	public final fun history (Lkotlin/jvm/functions/Function1;)V
 	public final fun inFiles (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;Lcom/davils/katalog/core/path/Path;)V
+	public final fun inFiles (Lcom/davils/katalog/core/FileSystem;Ljava/util/List;Lcom/davils/katalog/core/path/Path;Lcom/davils/katalog/core/path/Path;)V
 	public static synthetic fun inFiles$default (Lcom/davils/konfig/store/ConfigStoreBuilder;Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;Lcom/davils/katalog/core/path/Path;ILjava/lang/Object;)V
+	public static synthetic fun inFiles$default (Lcom/davils/konfig/store/ConfigStoreBuilder;Lcom/davils/katalog/core/FileSystem;Ljava/util/List;Lcom/davils/katalog/core/path/Path;Lcom/davils/katalog/core/path/Path;ILjava/lang/Object;)V
 	public final fun inLocalStorage (Ljava/lang/String;)V
 	public final fun isWatching ()Z
 	public final fun secrets (Lkotlin/jvm/functions/Function1;)V
@@ -391,11 +394,13 @@ public final class com/davils/konfig/store/OpeningBuilder : com/davils/kore/core
 	public final fun getOnNewer ()Lcom/davils/konfig/store/OnNewer;
 	public final fun getWriteTo-w7evnlI ()Ljava/lang/String;
 	public final fun isDefaultElided ()Z
+	public final fun isDegradedAllowed ()Z
 	public final fun override (Lcom/davils/kaml/document/pointer/JsonPointer;Ljava/lang/String;)V
 	public final fun profiles ([Ljava/lang/String;)V
 	public final fun scope-E7vAYVE (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 	public static synthetic fun scope-E7vAYVE$default (Lcom/davils/konfig/store/OpeningBuilder;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 	public final fun setDefaultElided (Z)V
+	public final fun setDegradedAllowed (Z)V
 	public final fun setEnvironmentPrefix (Ljava/lang/String;)V
 	public final fun setOnCorrupt (Lcom/davils/konfig/store/OnCorrupt;)V
 	public final fun setOnNewer (Lcom/davils/konfig/store/OnNewer;)V
@@ -413,6 +418,7 @@ public final class com/davils/konfig/store/OpeningOptions : com/davils/kore/core
 	public final fun getScopes ()Ljava/util/List;
 	public final fun getWriteTo-w7evnlI ()Ljava/lang/String;
 	public final fun isDefaultElided ()Z
+	public final fun isDegradedAllowed ()Z
 	public fun toString ()Ljava/lang/String;
 	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
 }
@@ -422,8 +428,10 @@ public final class com/davils/konfig/store/ScopeBuilder : com/davils/kore/core/d
 	public final fun getAt ()Lcom/davils/kaml/document/pointer/JsonPointer;
 	public final fun getResource ()Ljava/lang/String;
 	public final fun getScope-4ne-Qm0 ()Ljava/lang/String;
+	public final fun isEnforced ()Z
 	public final fun isReadOnly ()Z
 	public final fun setAt (Lcom/davils/kaml/document/pointer/JsonPointer;)V
+	public final fun setEnforced (Z)V
 	public final fun setReadOnly (Z)V
 }
 
@@ -433,6 +441,7 @@ public final class com/davils/konfig/store/ScopeOptions : com/davils/kore/core/v
 	public final fun getResource ()Ljava/lang/String;
 	public final fun getScope-4ne-Qm0 ()Ljava/lang/String;
 	public fun hashCode ()I
+	public final fun isEnforced ()Z
 	public final fun isReadOnly ()Z
 	public fun toString ()Ljava/lang/String;
 	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
@@ -556,6 +565,7 @@ public abstract interface class com/davils/konfig/store/storage/ConfigStorage {
 
 public final class com/davils/konfig/store/storage/FileStoragesKt {
 	public static final fun fileStorage (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;Lcom/davils/katalog/core/path/Path;)Lcom/davils/konfig/store/storage/ConfigStorage;
+	public static final fun fileStorage (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;Lcom/davils/katalog/core/path/Path;Ljava/util/List;)Lcom/davils/konfig/store/storage/ConfigStorage;
 }
 
 public abstract interface class com/davils/konfig/store/storage/KeyValueChange {

@@ -242,5 +242,13 @@ public object ConfigurationViolationCodes {
      */
     public val REMOTE_SECRET: ViolationCode = code("remote-secret")
 
+    /**
+     * A planned write changes a value that a layer of role
+     * [Enforced][com.davils.konfig.core.layer.LayerRole.Enforced] sets.
+     *
+     * @since 2.1.0
+     */
+    public val ENFORCED: ViolationCode = code("enforced")
+
     private fun code(name: String): ViolationCode = ViolationCode("konfig.$name")
 }

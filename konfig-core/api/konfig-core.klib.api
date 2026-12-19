@@ -83,6 +83,7 @@ final enum class com.davils.konfig.core.compatibility/SchemaChangeKind : kotlin/
 
 final enum class com.davils.konfig.core.layer/LayerRole : kotlin/Enum<com.davils.konfig.core.layer/LayerRole> { // com.davils.konfig.core.layer/LayerRole|null[0]
     enum entry Defaults // com.davils.konfig.core.layer/LayerRole.Defaults|null[0]
+    enum entry Enforced // com.davils.konfig.core.layer/LayerRole.Enforced|null[0]
     enum entry Environment // com.davils.konfig.core.layer/LayerRole.Environment|null[0]
     enum entry Include // com.davils.konfig.core.layer/LayerRole.Include|null[0]
     enum entry Override // com.davils.konfig.core.layer/LayerRole.Override|null[0]
@@ -548,6 +549,7 @@ final class com.davils.konfig.core.layer/ConfigOrigins { // com.davils.konfig.co
     final val node // com.davils.konfig.core.layer/ConfigOrigins.node|{}node[0]
         final fun <get-node>(): com.davils.kaml.core.node/YamlNode // com.davils.konfig.core.layer/ConfigOrigins.node.<get-node>|<get-node>(){}[0]
 
+    final fun isEnforced(com.davils.kaml.document.pointer/JsonPointer): kotlin/Boolean // com.davils.konfig.core.layer/ConfigOrigins.isEnforced|isEnforced(com.davils.kaml.document.pointer.JsonPointer){}[0]
     final fun layerOf(com.davils.kaml.document.pointer/JsonPointer): kotlin/Int? // com.davils.konfig.core.layer/ConfigOrigins.layerOf|layerOf(com.davils.kaml.document.pointer.JsonPointer){}[0]
     final fun locationOf(com.davils.kaml.document.pointer/JsonPointer): com.davils.konfig.core.diagnostic/ConfigLocation? // com.davils.konfig.core.layer/ConfigOrigins.locationOf|locationOf(com.davils.kaml.document.pointer.JsonPointer){}[0]
     final fun originOf(com.davils.kaml.document.pointer/JsonPointer): com.davils.konfig.core.origin/ConfigOrigin // com.davils.konfig.core.layer/ConfigOrigins.originOf|originOf(com.davils.kaml.document.pointer.JsonPointer){}[0]
@@ -920,6 +922,8 @@ final object com.davils.konfig.core/ConfigurationLimits { // com.davils.konfig.c
 }
 
 final object com.davils.konfig.core/ConfigurationViolationCodes { // com.davils.konfig.core/ConfigurationViolationCodes|null[0]
+    final val ENFORCED // com.davils.konfig.core/ConfigurationViolationCodes.ENFORCED|{}ENFORCED[0]
+        final fun <get-ENFORCED>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.ENFORCED.<get-ENFORCED>|<get-ENFORCED>(){}[0]
     final val ENVIRONMENT_COLLISION // com.davils.konfig.core/ConfigurationViolationCodes.ENVIRONMENT_COLLISION|{}ENVIRONMENT_COLLISION[0]
         final fun <get-ENVIRONMENT_COLLISION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.konfig.core/ConfigurationViolationCodes.ENVIRONMENT_COLLISION.<get-ENVIRONMENT_COLLISION>|<get-ENVIRONMENT_COLLISION>(){}[0]
     final val INCLUDE // com.davils.konfig.core/ConfigurationViolationCodes.INCLUDE|{}INCLUDE[0]

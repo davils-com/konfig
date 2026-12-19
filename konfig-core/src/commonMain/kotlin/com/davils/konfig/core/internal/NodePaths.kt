@@ -75,6 +75,13 @@ internal object NodePaths {
         return leavesOf(entry.value, at.child(key))
     }
 
+    fun valuesOf(node: YamlNode, at: JsonPointer): List<Pair<JsonPointer, YamlNode>> {
+        val keyed = entriesOf(node).mapNotNull { entry -> keyOf(entry)?.let { key -> key to entry.value } }
+        val isNamed = node is YamlNode.Mapping && keyed.size == node.entries.size
+        if (!isNamed) return listOf(at to node)
+        return keyed.flatMap { [key, value] -> valuesOf(value, at.child(key)) }
+    }
+
     fun entriesOf(node: YamlNode): List<YamlEntry> = when (node) {
         is YamlNode.Mapping -> node.entries
         is YamlNode.Scalar, is YamlNode.Sequence -> emptyList()

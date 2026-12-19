@@ -23,7 +23,7 @@ package com.davils.konfig.core.layer
  * [Profile] layers in the order they are handed over, so that a store lists them scope by scope. [Remote] layers are
  * applied next as JSON merge patches of RFC 7396, in the order handed over. [Environment] and [Override] layers are
  * not merged: each sets its value at its pointer after the merge and the merge patches, in the order handed over, so
- * they always win.
+ * they win over every other text. [Enforced] layers come last and win over everything.
  *
  * @since 1.0.0
  */
@@ -78,4 +78,15 @@ public enum class LayerRole {
      * @since 1.1.0
      */
     Remote,
+
+    /**
+     * A text that an administrator enforces: every value it holds is set after the environment and the overrides, in
+     * the order handed over, so that nothing else changes it. A mapping enforces only the keys it names, a list is
+     * enforced as a whole, and a planner never writes to it and refuses to change what it enforces. A key the
+     * configuration does not know is an error here whatever the policies say, so that a typing error never leaves a
+     * value unenforced.
+     *
+     * @since 2.1.0
+     */
+    Enforced,
 }

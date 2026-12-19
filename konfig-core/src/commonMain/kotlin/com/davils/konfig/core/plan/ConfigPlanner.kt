@@ -64,7 +64,8 @@ public class ConfigPlanner<T> internal constructor(
      * @param after the new value.
      * @return the plan; rejected if no layer of [target] can take a value or a secret would be written in plain
      * text under [OnPlaintextSecret.Refuse], or if a value or a text cannot be written as YAML, with the code
-     * [ConfigurationViolationCodes.UNWRITABLE].
+     * [ConfigurationViolationCodes.UNWRITABLE], or if it changes an enforced value, with the code
+     * [ConfigurationViolationCodes.ENFORCED].
      * @since 1.0.0
      */
     public fun update(resolution: Resolution.Resolved<T>, target: ConfigScope, after: T): ConfigPlan {
@@ -101,6 +102,11 @@ public class ConfigPlanner<T> internal constructor(
             Write(pointer, value)
         }
         val planning = Planning(resolution.origins, target)
+        val enforced = resolution.origins.enforced
+        val touched = enforced.filter { pointer ->
+            NodePaths.valueAt(old, pointer) != NodePaths.valueAt(new, pointer)
+        }
+        touched.forEach(planning::refuse)
         writes.forEach { write -> planning.add(write, old, new) }
         return planning.plan(writes.map(Write::pointer))
     }
@@ -111,11 +117,12 @@ public class ConfigPlanner<T> internal constructor(
      * @param origins the origins of the current resolution.
      * @param target the scope whose layers lose the value.
      * @param pointer the place of the value.
-     * @return the plan.
+     * @return the plan; rejected with the code [ConfigurationViolationCodes.ENFORCED] if the value is enforced.
      * @since 1.0.0
      */
     public fun reset(origins: ConfigOrigins, target: ConfigScope, pointer: JsonPointer): ConfigPlan {
         val planning = Planning(origins, target)
+        if (origins.isEnforced(pointer)) planning.refuse(pointer)
         planning.writable.filter { index -> holds(origins.layers[index], pointer) }.forEach { index ->
             planning.removeFrom(index, pointer)
         }
@@ -141,7 +148,9 @@ public class ConfigPlanner<T> internal constructor(
 
     private fun ownerOf(origins: ConfigOrigins, pointer: JsonPointer): Pair<Int, JsonPointer>? {
         val index = origins.layerOf(pointer) ?: return null
-        return (index to pointer).takeIf { origins.layers[index].origin is ConfigOrigin.Document }
+        val layer = origins.layers[index]
+        val isOwned = layer.origin is ConfigOrigin.Document && layer.role != LayerRole.Enforced
+        return (index to pointer).takeIf { isOwned }
     }
 
     private fun referencesOf(old: YamlNode, unresolved: YamlNode): Map<String, String> {
@@ -212,6 +221,15 @@ public class ConfigPlanner<T> internal constructor(
                     new = new,
                 )
             }
+        }
+
+        fun refuse(pointer: JsonPointer) {
+            diagnostics += problem(
+                pointer = pointer,
+                code = ConfigurationViolationCodes.ENFORCED,
+                severity = Severity.Error,
+                message = ENFORCED,
+            )
         }
 
         fun removeFrom(index: Int, pointer: JsonPointer) {
@@ -289,6 +307,8 @@ public class ConfigPlanner<T> internal constructor(
         val DELETE: YamlTag = YamlTag("!delete")
 
         const val NO_TARGET: String = "No writable text of the scope can hold the value"
+
+        const val ENFORCED: String = "The value is enforced and cannot be changed"
 
         const val PLAINTEXT: String = $$"The secret would be written in plain text; set a reference such as ${env:NAME}"
 

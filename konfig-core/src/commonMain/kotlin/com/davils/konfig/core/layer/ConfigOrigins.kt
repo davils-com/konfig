@@ -52,6 +52,10 @@ public class ConfigOrigins internal constructor(
 
     private val patches: List<Patch> = patches.immutableList()
 
+    internal val enforced: List<JsonPointer> = this.patches
+        .filter { patch -> this.layers[patch.index].role == LayerRole.Enforced }
+        .map(Patch::pointer)
+
     /**
      * Returns the index in [layers] of the layer that set the value at [pointer].
      *
@@ -88,6 +92,19 @@ public class ConfigOrigins internal constructor(
         val layer = layers[index]
         return layer.document?.locationOf(NodePaths.relative(pointer = pointer, base = layer.at))
     }
+
+    /**
+     * Returns whether a layer of role [LayerRole.Enforced] sets the value at [pointer] or a value that contains it, so
+     * that nothing beneath changes it.
+     *
+     * @param pointer the place of the value.
+     * @return `true` if it is enforced; `false` for a mapping of which only some keys are.
+     * @since 2.1.0
+     */
+    public fun isEnforced(pointer: JsonPointer): Boolean = enforced.any { candidate -> pointer.startsWith(candidate) }
+
+    internal fun isEnforcedWithin(pointer: JsonPointer): Boolean =
+        isEnforced(pointer) || enforced.any { candidate -> candidate.startsWith(pointer) }
 
     internal fun beneath(index: Int): YamlNode = below(index)
 

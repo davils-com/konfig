@@ -58,7 +58,13 @@ private val MESSAGES: Map<ViolationCode, String> = mapOf(
 
 internal class Findings(private val definition: ConfigDefinition<*>, private val origins: ConfigOrigins) {
     fun unknown(keys: List<UnknownKey>): List<ConfigDiagnostic> {
-        val severity = UNKNOWN_SEVERITIES[definition.policies.onUnknown] ?: return emptyList()
+        val (enforced, other) = keys.partition { key -> origins.isEnforcedWithin(key.pointer) }
+        val severity = UNKNOWN_SEVERITIES[definition.policies.onUnknown]
+        val found = severity?.let { shown -> unknown(other, shown) }.orEmpty()
+        return unknown(enforced, Severity.Error) + found
+    }
+
+    private fun unknown(keys: List<UnknownKey>, severity: Severity): List<ConfigDiagnostic> {
         val diagnostics = keys.map { (pointer, suggestions) ->
             val names = suggestions.joinToString(separator = ", ") { name -> SafeText.quoted(name) }
             val hint = "; did you mean $names?".takeIf { suggestions.isNotEmpty() }.orEmpty()

@@ -88,6 +88,17 @@ internal class Merging(private val definition: ConfigDefinition<*>, private val 
     }
 
     private fun patchedOf(node: YamlNode, layer: ConfigLayer): Patched? {
+        if (layer.role == LayerRole.Enforced) return enforced(node, layer)
+        return overridden(node, layer)
+    }
+
+    private fun enforced(node: YamlNode, layer: ConfigLayer): Patched {
+        val values = NodePaths.valuesOf(layer.content, layer.at)
+        val set = values.fold(node) { current, [pointer, value] -> NodePaths.with(current, pointer, value) }
+        return Patched(set, values.map { [pointer, _] -> pointer })
+    }
+
+    private fun overridden(node: YamlNode, layer: ConfigLayer): Patched? {
         val tokens = layer.at.tokens
         val isReachable = tokens.indices.all { depth ->
             isOpen(NodePaths.valueAt(node, JsonPointer.of(tokens.take(depth))), tokens[depth])
@@ -134,7 +145,11 @@ internal class Merging(private val definition: ConfigDefinition<*>, private val 
     private class Patched(val node: YamlNode, val pointers: List<JsonPointer>)
 
     private companion object {
-        val RANKS: Map<LayerRole, Int> = mapOf(LayerRole.Environment to 1, LayerRole.Override to 2)
+        val RANKS: Map<LayerRole, Int> = mapOf(
+            LayerRole.Environment to 1,
+            LayerRole.Override to 2,
+            LayerRole.Enforced to 3,
+        )
 
         const val TOO_LARGE: String = "The merged configuration exceeds the limits of its definition"
 

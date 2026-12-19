@@ -42,7 +42,7 @@ public class ConfigLayer(
     internal val isPatch: Boolean
         get() = when (role) {
             LayerRole.Defaults, LayerRole.Include, LayerRole.Root, LayerRole.Profile -> false
-            LayerRole.Remote, LayerRole.Environment, LayerRole.Override -> true
+            LayerRole.Remote, LayerRole.Environment, LayerRole.Override, LayerRole.Enforced -> true
         }
 
     /**

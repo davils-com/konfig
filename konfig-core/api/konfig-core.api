@@ -81,6 +81,7 @@ public final class com/davils/konfig/core/ConfigurationLimits {
 
 public final class com/davils/konfig/core/ConfigurationViolationCodes {
 	public static final field INSTANCE Lcom/davils/konfig/core/ConfigurationViolationCodes;
+	public final fun getENFORCED-J_S2PC0 ()Ljava/lang/String;
 	public final fun getENVIRONMENT_COLLISION-J_S2PC0 ()Ljava/lang/String;
 	public final fun getINCLUDE-J_S2PC0 ()Ljava/lang/String;
 	public final fun getINVALID-J_S2PC0 ()Ljava/lang/String;
@@ -348,6 +349,7 @@ public final class com/davils/konfig/core/layer/ConfigLayers {
 public final class com/davils/konfig/core/layer/ConfigOrigins {
 	public final fun getLayers ()Ljava/util/List;
 	public final fun getNode ()Lcom/davils/kaml/core/node/YamlNode;
+	public final fun isEnforced (Lcom/davils/kaml/document/pointer/JsonPointer;)Z
 	public final fun layerOf (Lcom/davils/kaml/document/pointer/JsonPointer;)Ljava/lang/Integer;
 	public final fun locationOf (Lcom/davils/kaml/document/pointer/JsonPointer;)Lcom/davils/konfig/core/diagnostic/ConfigLocation;
 	public final fun originOf (Lcom/davils/kaml/document/pointer/JsonPointer;)Lcom/davils/konfig/core/origin/ConfigOrigin;
@@ -362,6 +364,7 @@ public final class com/davils/konfig/core/layer/LayerReading {
 
 public final class com/davils/konfig/core/layer/LayerRole : java/lang/Enum {
 	public static final field Defaults Lcom/davils/konfig/core/layer/LayerRole;
+	public static final field Enforced Lcom/davils/konfig/core/layer/LayerRole;
 	public static final field Environment Lcom/davils/konfig/core/layer/LayerRole;
 	public static final field Include Lcom/davils/konfig/core/layer/LayerRole;
 	public static final field Override Lcom/davils/konfig/core/layer/LayerRole;

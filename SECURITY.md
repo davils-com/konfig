@@ -6,8 +6,8 @@ Security fixes are released for the latest minor version of the current major re
 
 | Version | Supported |
 |---------|-----------|
-| 1.1.x   | Yes       |
-| < 1.1   | No        |
+| 2.1.x   | Yes       |
+| < 2.1   | No        |
 
 ## Reporting a Vulnerability
 
@@ -80,7 +80,7 @@ Releases are published to `https://repo.davils.com/releases` and signed with the
 Actions run that built it:
 
 ```bash
-gh attestation verify konfig-store-jvm-2.0.0.jar --repo davils-com/konfig --signer-repo davils-com/kotlin-workflow
+gh attestation verify konfig-store-jvm-2.1.0.jar --repo davils-com/konfig --signer-repo davils-com/kotlin-workflow
 ```
 
 Snapshots in `https://repo.davils.com/snapshots` are neither signed nor attested and are not meant for production.

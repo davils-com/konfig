@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- **Enforced scopes.** `ScopeBuilder.isEnforced` declares a scope whose values an administrator enforces: they win over
+  every other scope, the environment and the overrides, whatever the order of the scopes is, and follow their texts
+  while the configuration is open. `Config.isEnforced` tells whether a value is enforced, and an update or a reset of one
+  is refused with `konfig.enforced`. A key the configuration does not know is an error in an enforced text whatever
+  `onUnknown` says, so that a typing error never leaves a value unenforced. In `konfig-core` the layers have the role
+  `LayerRole.Enforced`, and `ConfigOrigins.isEnforced` answers the same question.
+- **A configuration can open degraded.** With `OpeningBuilder.isDegradedAllowed` a resource that is not valid, corrupt or
+  newer no longer fails the opening: the configuration runs on its defaults and the scopes that are left, is marked
+  `isDegraded`, writes nothing and takes the resource up again once it is valid. An enforced scope is never left out.
+- **Directories outside the root are followed.** `inFiles` and `fileStorage` take `shared`, the directories of scopes
+  whose resources are named with a scheme, such as `system://server.yaml`, and watch them next to the root. One that
+  does not exist yet, or whose watch ended, is tried again every 30 seconds.
+
+### Fixed
+
+- **A read-only scope is never repaired.** `OnCorrupt.Reset`, `Restore` and `Quarantine` wrote to or moved aside a
+  corrupt resource of a scope declared with `isReadOnly`; such a resource now fails the opening.
+
 ## 2.0.0 - 2026-12-15
 
 ### Added

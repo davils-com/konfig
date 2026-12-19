@@ -43,7 +43,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:konfig-bom:2.0.0"))
+    implementation(platform("com.davils:konfig-bom:2.1.0"))
     implementation("com.davils:konfig-store")
     implementation("com.davils:konfig-catalog")
     testImplementation("com.davils:konfig-testing")
@@ -102,7 +102,8 @@ be handled.
   column of every finding. `SchemaCompatibility` compares two versions of a schema and classifies the change as
   Compatible, RequiresMigration or Breaking.
 - **Layers**: defaults, includes, the file of each scope, profiles, environment variables named `PREFIX_A__B` (lists
-  and maps reachable by index and key, collisions reported when the definition is built) and overrides, with
+  and maps reachable by index and key, collisions reported when the definition is built), overrides and, above all of
+  them, the scopes an administrator enforces with `isEnforced`, with
   `!delete`, `@MergeByKey` and `@MergeAppend`. Writes go to one scope, keep every comment of the text and never
   contain a resolved secret.
 - **Storage** (`konfig-store`): `fileStorage` on any file system of Katalog (local disk, OPFS, memory, a read-only

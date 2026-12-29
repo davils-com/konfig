@@ -109,6 +109,8 @@ public class Config<T> internal constructor(private val session: Session<T>) {
      */
     public val isClosed: Boolean get() = session.isClosed
 
+    internal val migratedFrom: List<Int> get() = session.current.migratedFrom
+
     /**
      * Returns the changes of one part of the value.
      *

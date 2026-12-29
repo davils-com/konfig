@@ -43,6 +43,8 @@ internal data class LoadedUnit(
 ) {
     val origin: ConfigOrigin.Document get() = originOf(resource, scope, profile)
 
+    val migratedFrom: Int? get() = storedVersion.takeIf { isMigrated }
+
     private val layerRole: LayerRole get() = LayerRole.Enforced.takeIf { scope.isEnforced } ?: role
 
     val layer: ConfigLayer

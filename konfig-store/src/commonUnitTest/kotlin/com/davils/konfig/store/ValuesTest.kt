@@ -23,6 +23,7 @@ import com.davils.konfig.core.origin.ConfigScope
 import com.davils.konfig.store.fixture.config
 import com.davils.konfig.store.history.ConfigSnapshot
 import com.davils.konfig.store.history.HistoryPolicy
+import com.davils.konfig.store.internal.VersionStep
 import com.davils.konfig.store.storage.KeyValueChange
 import com.davils.konfig.store.storage.KeyValueListing
 import com.davils.konfig.store.storage.KeyValueRead
@@ -317,9 +318,14 @@ class ValuesTest : FunSpec({
 
         test("describe the events by names and numbers only") {
             listOf(
-                ConfigEvent.Opened(SERVER_ID, 1),
+                ConfigEvent.Opened(SERVER_ID, 1, VersionStep(from = listOf(1), to = 2)),
                 ConfigEvent.OpenFailed(definition = SERVER_ID, outcome = "Corrupt"),
-                ConfigEvent.Written(SERVER_ID, ConfigChangeCause.Updated, 1),
+                ConfigEvent.Written(
+                    definition = SERVER_ID,
+                    cause = ConfigChangeCause.Updated,
+                    resources = 1,
+                    versions = VersionStep(from = emptyList(), to = 2),
+                ),
                 ConfigEvent.WriteFailed(definition = SERVER_ID, outcome = "Conflict"),
                 ConfigEvent.Reloaded(SERVER_ID, 1),
                 ConfigEvent.ReloadFailed(definition = SERVER_ID, outcome = "Invalid"),

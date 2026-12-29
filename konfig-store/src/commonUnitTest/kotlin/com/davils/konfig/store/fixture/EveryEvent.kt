@@ -19,18 +19,27 @@ package com.davils.konfig.store.fixture
 import com.davils.konfig.core.change.ConfigChangeCause
 import com.davils.konfig.store.ConfigEvent
 import com.davils.konfig.store.StoreViolationCodes
+import com.davils.konfig.store.internal.VersionStep
 
 internal const val EVENT_DEFINITION: String = "server"
 internal const val CORRUPT_OUTCOME: String = "Corrupt"
 internal const val QUARANTINED_RESOURCE: String = "server.yaml"
 internal const val QUARANTINE_NAME: String = "server.yaml.bad"
 internal const val SNAPSHOT_ID: String = "kept"
+internal const val EVENT_VERSION: Int = 4
 internal const val RELOADED_CHANGES: Int = 3
 
+private val CURRENT: VersionStep = VersionStep(from = emptyList(), to = EVENT_VERSION)
+
 internal val EVERY_EVENT: List<ConfigEvent> = listOf(
-    ConfigEvent.Opened(definition = EVENT_DEFINITION, resources = 2),
+    ConfigEvent.Opened(definition = EVENT_DEFINITION, resources = 2, versions = CURRENT),
     ConfigEvent.OpenFailed(definition = EVENT_DEFINITION, outcome = CORRUPT_OUTCOME),
-    ConfigEvent.Written(definition = EVENT_DEFINITION, cause = ConfigChangeCause.Updated, resources = 1),
+    ConfigEvent.Written(
+        definition = EVENT_DEFINITION,
+        cause = ConfigChangeCause.Updated,
+        resources = 1,
+        versions = CURRENT,
+    ),
     ConfigEvent.WriteFailed(definition = EVENT_DEFINITION, outcome = "Conflict"),
     ConfigEvent.Reloaded(definition = EVENT_DEFINITION, changes = RELOADED_CHANGES),
     ConfigEvent.ReloadFailed(definition = EVENT_DEFINITION, outcome = CORRUPT_OUTCOME),

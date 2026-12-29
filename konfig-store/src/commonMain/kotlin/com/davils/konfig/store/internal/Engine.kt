@@ -73,13 +73,22 @@ internal class Engine<T>(
         return attempts.firstNotNullOfOrNull { isUsed -> preparationOf(isUsed).prepare() as? Prepared.Ready<T> }
     }
 
-    suspend fun commit(changes: List<Change>, cause: ConfigChangeCause): Commit {
+    suspend fun commit(changes: List<Change>, cause: ConfigChangeCause, version: Int = definition.version): Commit {
         val commit = writer.write(changes, cause, definition.version)
         val outcome = outcomeOf(commit)
         context.telemetry.written(cause = cause.name, outcome = outcome)
-        val written = ConfigEvent.Written(definition = definition.id, cause = cause, resources = changes.size)
-        val event = written.takeIf { commit is Commit.Written }
-            ?: ConfigEvent.WriteFailed(definition = definition.id, outcome = outcome)
+        val written = ConfigEvent.Written(
+            definition = definition.id,
+            cause = cause,
+            resources = changes.size,
+            versions = VersionStep(from = VersionStep.originsOf(changes.map(Change::migratedFrom)), to = version),
+        )
+        val failure = (commit as? Commit.Failed)?.failure
+        val event = written.takeIf { commit is Commit.Written } ?: ConfigEvent.WriteFailed(
+            definition = definition.id,
+            outcome = outcome,
+            reasons = FailureReasons(failure = failure),
+        )
         context.telemetry.emit(event)
         return commit
     }

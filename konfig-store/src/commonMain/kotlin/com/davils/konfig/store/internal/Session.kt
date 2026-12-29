@@ -73,9 +73,14 @@ internal class Session<T>(engine: Engine<T>, initial: State<T>, private val onCl
 
     val isWritable: Boolean get() = live.refusalOf(scope = null) == null
 
-    fun degrade(outcome: String) {
+    fun degrade(loading: Loading.Refusal) {
         live.degraded(isNowFailing = true)
-        context.telemetry.emit(ConfigEvent.ReloadFailed(definition = definition.id, outcome = outcome))
+        val event = ConfigEvent.ReloadFailed(
+            definition = definition.id,
+            outcome = Outcomes.nameOf(loading),
+            reasons = Outcomes.reasonsOf(loading),
+        )
+        context.telemetry.emit(event)
     }
 
     fun start() {

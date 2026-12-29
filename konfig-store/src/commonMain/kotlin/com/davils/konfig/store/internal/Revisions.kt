@@ -46,7 +46,8 @@ internal class Revisions<T>(private val live: Live<T>, private val writes: Write
 
     fun downgradeRefusal(to: Int): ConfigResult? {
         val isReachable = to < definition.version && definition.migrations.canReach(from = definition.version, to = to)
-        return Refusals.rejected(ConfigurationViolationCodes.IRREVERSIBLE, IRREVERSIBLE).takeUnless { isReachable }
+        val refusal = Refusals.rejected(ConfigurationViolationCodes.IRREVERSIBLE, IRREVERSIBLE)
+        return refusal.takeUnless { isReachable }?.let(writes::observed)
     }
 
     suspend fun backedUp(label: String): ConfigResult {
@@ -81,7 +82,7 @@ internal class Revisions<T>(private val live: Live<T>, private val writes: Write
             )
         }
         val failed = migrated.firstNotNullOfOrNull { [_, migration] -> migration as? MigrationOutcome.Failed }
-        if (failed != null) return ConfigResult.Rejected(listOf(failed.diagnostic))
+        if (failed != null) return writes.observed(ConfigResult.Rejected(listOf(failed.diagnostic)))
         val renderings = migrated.map { [unit, migration] ->
             val content = (migration as MigrationOutcome.Migrated).content
             unit to ConfigTexts.rendering(
@@ -91,14 +92,18 @@ internal class Revisions<T>(private val live: Live<T>, private val writes: Write
                 version = to,
             )
         }
-        return downgradedWith(renderings)
+        return downgradedWith(renderings, to)
     }
 
-    private suspend fun downgradedWith(renderings: List<Pair<LoadedUnit, TextRendering>>): ConfigResult {
+    private suspend fun downgradedWith(renderings: List<Pair<LoadedUnit, TextRendering>>, to: Int): ConfigResult {
         val refused = renderings.firstNotNullOfOrNull { [_, rendering] -> rendering as? TextRendering.Refused }
-        if (refused != null) return ConfigResult.Rejected(listOf(refused.diagnostic))
-        val changes = renderings.map { [unit, rendering] -> changeWith(unit, rendering.text) }
-        return writes.resultOf(engine.commit(changes, ConfigChangeCause.Downgraded)) {
+        if (refused != null) return writes.observed(ConfigResult.Rejected(listOf(refused.diagnostic)))
+        val changes = renderings.map { [unit, rendering] ->
+            val stored = unit.storedVersion ?: definition.version
+            changeWith(unit, rendering.text).copy(migratedFrom = stored.takeUnless { found -> found == to })
+        }
+        val commit = engine.commit(changes = changes, cause = ConfigChangeCause.Downgraded, version = to)
+        return writes.resultOf(commit) {
             live.isRetired = true
             ConfigResult.Applied(emptyList(), emptyList(), emptyList())
         }
@@ -121,7 +126,9 @@ internal class Revisions<T>(private val live: Live<T>, private val writes: Write
             unit.role == LayerRole.Root && unit.scope.scope == target && unit.document == null
         }
         val rendering = ConfigTexts.rendering(definition = definition, document = null, content = EMPTY)
-        if (rendering is TextRendering.Refused) return ConfigResult.Rejected(listOf(rendering.diagnostic))
+        if (rendering is TextRendering.Refused) {
+            return writes.observed(ConfigResult.Rejected(listOf(rendering.diagnostic)))
+        }
         val section = rendering.text
         val changes = roots.map { unit ->
             Change(

@@ -916,6 +916,10 @@ sealed class com.davils.konfig.store/ConfigEvent : com.davils.konfetti.core/Even
     }
 
     final class OpenFailed : com.davils.konfig.store/ConfigEvent { // com.davils.konfig.store/ConfigEvent.OpenFailed|null[0]
+        final val diagnostics // com.davils.konfig.store/ConfigEvent.OpenFailed.diagnostics|{}diagnostics[0]
+            final fun <get-diagnostics>(): kotlin.collections/List<com.davils.konfig.core.diagnostic/ConfigDiagnostic> // com.davils.konfig.store/ConfigEvent.OpenFailed.diagnostics.<get-diagnostics>|<get-diagnostics>(){}[0]
+        final val failure // com.davils.konfig.store/ConfigEvent.OpenFailed.failure|{}failure[0]
+            final fun <get-failure>(): com.davils.konfig.store.storage/StorageFailure? // com.davils.konfig.store/ConfigEvent.OpenFailed.failure.<get-failure>|<get-failure>(){}[0]
         final val outcome // com.davils.konfig.store/ConfigEvent.OpenFailed.outcome|{}outcome[0]
             final fun <get-outcome>(): kotlin/String // com.davils.konfig.store/ConfigEvent.OpenFailed.outcome.<get-outcome>|<get-outcome>(){}[0]
 
@@ -923,8 +927,12 @@ sealed class com.davils.konfig.store/ConfigEvent : com.davils.konfetti.core/Even
     }
 
     final class Opened : com.davils.konfig.store/ConfigEvent { // com.davils.konfig.store/ConfigEvent.Opened|null[0]
+        final val migratedFrom // com.davils.konfig.store/ConfigEvent.Opened.migratedFrom|{}migratedFrom[0]
+            final fun <get-migratedFrom>(): kotlin.collections/List<kotlin/Int> // com.davils.konfig.store/ConfigEvent.Opened.migratedFrom.<get-migratedFrom>|<get-migratedFrom>(){}[0]
         final val resources // com.davils.konfig.store/ConfigEvent.Opened.resources|{}resources[0]
             final fun <get-resources>(): kotlin/Int // com.davils.konfig.store/ConfigEvent.Opened.resources.<get-resources>|<get-resources>(){}[0]
+        final val version // com.davils.konfig.store/ConfigEvent.Opened.version|{}version[0]
+            final fun <get-version>(): kotlin/Int // com.davils.konfig.store/ConfigEvent.Opened.version.<get-version>|<get-version>(){}[0]
 
         final fun toString(): kotlin/String // com.davils.konfig.store/ConfigEvent.Opened.toString|toString(){}[0]
     }
@@ -953,6 +961,10 @@ sealed class com.davils.konfig.store/ConfigEvent : com.davils.konfetti.core/Even
     }
 
     final class ReloadFailed : com.davils.konfig.store/ConfigEvent { // com.davils.konfig.store/ConfigEvent.ReloadFailed|null[0]
+        final val diagnostics // com.davils.konfig.store/ConfigEvent.ReloadFailed.diagnostics|{}diagnostics[0]
+            final fun <get-diagnostics>(): kotlin.collections/List<com.davils.konfig.core.diagnostic/ConfigDiagnostic> // com.davils.konfig.store/ConfigEvent.ReloadFailed.diagnostics.<get-diagnostics>|<get-diagnostics>(){}[0]
+        final val failure // com.davils.konfig.store/ConfigEvent.ReloadFailed.failure|{}failure[0]
+            final fun <get-failure>(): com.davils.konfig.store.storage/StorageFailure? // com.davils.konfig.store/ConfigEvent.ReloadFailed.failure.<get-failure>|<get-failure>(){}[0]
         final val outcome // com.davils.konfig.store/ConfigEvent.ReloadFailed.outcome|{}outcome[0]
             final fun <get-outcome>(): kotlin/String // com.davils.konfig.store/ConfigEvent.ReloadFailed.outcome.<get-outcome>|<get-outcome>(){}[0]
 
@@ -981,6 +993,10 @@ sealed class com.davils.konfig.store/ConfigEvent : com.davils.konfetti.core/Even
     }
 
     final class WriteFailed : com.davils.konfig.store/ConfigEvent { // com.davils.konfig.store/ConfigEvent.WriteFailed|null[0]
+        final val diagnostics // com.davils.konfig.store/ConfigEvent.WriteFailed.diagnostics|{}diagnostics[0]
+            final fun <get-diagnostics>(): kotlin.collections/List<com.davils.konfig.core.diagnostic/ConfigDiagnostic> // com.davils.konfig.store/ConfigEvent.WriteFailed.diagnostics.<get-diagnostics>|<get-diagnostics>(){}[0]
+        final val failure // com.davils.konfig.store/ConfigEvent.WriteFailed.failure|{}failure[0]
+            final fun <get-failure>(): com.davils.konfig.store.storage/StorageFailure? // com.davils.konfig.store/ConfigEvent.WriteFailed.failure.<get-failure>|<get-failure>(){}[0]
         final val outcome // com.davils.konfig.store/ConfigEvent.WriteFailed.outcome|{}outcome[0]
             final fun <get-outcome>(): kotlin/String // com.davils.konfig.store/ConfigEvent.WriteFailed.outcome.<get-outcome>|<get-outcome>(){}[0]
 
@@ -990,8 +1006,12 @@ sealed class com.davils.konfig.store/ConfigEvent : com.davils.konfetti.core/Even
     final class Written : com.davils.konfig.store/ConfigEvent { // com.davils.konfig.store/ConfigEvent.Written|null[0]
         final val cause // com.davils.konfig.store/ConfigEvent.Written.cause|{}cause[0]
             final fun <get-cause>(): com.davils.konfig.core.change/ConfigChangeCause // com.davils.konfig.store/ConfigEvent.Written.cause.<get-cause>|<get-cause>(){}[0]
+        final val migratedFrom // com.davils.konfig.store/ConfigEvent.Written.migratedFrom|{}migratedFrom[0]
+            final fun <get-migratedFrom>(): kotlin.collections/List<kotlin/Int> // com.davils.konfig.store/ConfigEvent.Written.migratedFrom.<get-migratedFrom>|<get-migratedFrom>(){}[0]
         final val resources // com.davils.konfig.store/ConfigEvent.Written.resources|{}resources[0]
             final fun <get-resources>(): kotlin/Int // com.davils.konfig.store/ConfigEvent.Written.resources.<get-resources>|<get-resources>(){}[0]
+        final val version // com.davils.konfig.store/ConfigEvent.Written.version|{}version[0]
+            final fun <get-version>(): kotlin/Int // com.davils.konfig.store/ConfigEvent.Written.version.<get-version>|<get-version>(){}[0]
 
         final fun toString(): kotlin/String // com.davils.konfig.store/ConfigEvent.Written.toString|toString(){}[0]
     }

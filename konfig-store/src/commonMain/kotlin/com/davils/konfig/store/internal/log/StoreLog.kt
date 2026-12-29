@@ -14,11 +14,18 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.konfig.store.internal.log
 
+import com.davils.konfig.core.diagnostic.ConfigDiagnostic
 import com.davils.konfig.store.ConfigEvent
+import com.davils.konfig.store.storage.StorageFailure
+import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.core.text.SafeText
 import com.davils.kore.kheck.LogLevel
 import com.davils.kore.kheck.record.LogEventBuilder
+import com.davils.kore.kheck.record.LogValue
 
 private const val OPENED: String = "A configuration was opened"
 private const val OPEN_FAILED: String = "A configuration could not be opened"
@@ -33,6 +40,7 @@ private const val SNAPSHOT_REFUSED: String = "A snapshot of a configuration was 
 private const val PENDING_DROPPED: String = "Coalesced changes were dropped because their write failed"
 private const val RESTORED: String = "A snapshot of a configuration was restored"
 private const val CLOSED: String = "A configuration was closed"
+private const val MAX_LISTED: Int = 16
 
 internal class StoreLog(private val writer: LogWriter, private val storage: String) {
     fun observed(event: ConfigEvent) {
@@ -47,11 +55,11 @@ internal class StoreLog(private val writer: LogWriter, private val storage: Stri
     private companion object {
         fun levelOf(event: ConfigEvent): LogLevel = when (event) {
             is ConfigEvent.Opened -> LogLevel.Info
-            is ConfigEvent.OpenFailed -> LogLevel.Warn
+            is ConfigEvent.OpenFailed -> levelOf(event.failure)
             is ConfigEvent.Written -> LogLevel.Info
-            is ConfigEvent.WriteFailed -> LogLevel.Warn
+            is ConfigEvent.WriteFailed -> levelOf(event.failure)
             is ConfigEvent.Reloaded -> LogLevel.Info
-            is ConfigEvent.ReloadFailed -> LogLevel.Warn
+            is ConfigEvent.ReloadFailed -> levelOf(event.failure)
             is ConfigEvent.Quarantined -> LogLevel.Error
             is ConfigEvent.Recovered -> LogLevel.Warn
             is ConfigEvent.ManifestQuarantined -> LogLevel.Error
@@ -60,6 +68,8 @@ internal class StoreLog(private val writer: LogWriter, private val storage: Stri
             is ConfigEvent.Restored -> LogLevel.Info
             is ConfigEvent.Closed -> LogLevel.Debug
         }
+
+        fun levelOf(failure: StorageFailure?): LogLevel = LogLevel.Error.takeIf { failure != null } ?: LogLevel.Warn
 
         fun messageOf(event: ConfigEvent): String = when (event) {
             is ConfigEvent.Opened -> OPENED
@@ -79,12 +89,12 @@ internal class StoreLog(private val writer: LogWriter, private val storage: Stri
 
         fun LogEventBuilder.details(event: ConfigEvent) {
             when (event) {
-                is ConfigEvent.Opened -> field(name = RESOURCES_KEY, value = event.resources)
-                is ConfigEvent.OpenFailed -> field(name = OUTCOME_KEY, value = event.outcome)
+                is ConfigEvent.Opened -> opened(event)
+                is ConfigEvent.OpenFailed -> failed(event.outcome, event.diagnostics, event.failure)
                 is ConfigEvent.Written -> written(event)
-                is ConfigEvent.WriteFailed -> field(name = OUTCOME_KEY, value = event.outcome)
+                is ConfigEvent.WriteFailed -> failed(event.outcome, event.diagnostics, event.failure)
                 is ConfigEvent.Reloaded -> field(name = CHANGES_KEY, value = event.changes)
-                is ConfigEvent.ReloadFailed -> field(name = OUTCOME_KEY, value = event.outcome)
+                is ConfigEvent.ReloadFailed -> failed(event.outcome, event.diagnostics, event.failure)
                 is ConfigEvent.Quarantined -> quarantined(event)
                 is ConfigEvent.Recovered -> field(name = OUTCOME_KEY, value = event.outcome)
                 is ConfigEvent.SnapshotRefused -> field(name = CODE_KEY, value = event.code)
@@ -97,6 +107,33 @@ internal class StoreLog(private val writer: LogWriter, private val storage: Stri
         fun LogEventBuilder.written(event: ConfigEvent.Written) {
             field(name = CAUSE_KEY, value = event.cause.name)
             field(name = RESOURCES_KEY, value = event.resources)
+            versions(event.version, event.migratedFrom)
+        }
+
+        fun LogEventBuilder.opened(event: ConfigEvent.Opened) {
+            field(name = RESOURCES_KEY, value = event.resources)
+            versions(event.version, event.migratedFrom)
+        }
+
+        fun LogEventBuilder.versions(version: Int, migratedFrom: List<Int>) {
+            field(name = VERSION_KEY, value = version)
+            if (migratedFrom.isEmpty()) return
+            val origins = migratedFrom.take(MAX_LISTED).map { origin -> LogValue.Integer(origin.toLong()) }
+            field(name = MIGRATED_FROM_KEY, value = LogValue.Items(origins))
+        }
+
+        fun LogEventBuilder.failed(outcome: String, diagnostics: List<ConfigDiagnostic>, failure: StorageFailure?) {
+            field(name = OUTCOME_KEY, value = outcome)
+            if (failure != null) field(name = FAILURE_KEY, value = failure.name)
+            val errors = diagnostics.filter(ConfigDiagnostic::isError)
+            if (errors.isEmpty()) return
+            field(name = FINDING_COUNT_KEY, value = errors.size)
+            field(name = FINDINGS_KEY, value = LogValue.Items(errors.take(MAX_LISTED).map(::findingOf)))
+        }
+
+        fun findingOf(diagnostic: ConfigDiagnostic): LogValue {
+            val code = SafeText.text(diagnostic.code.value)
+            return LogValue.Text("$code at '${SafeText.text(diagnostic.pointer.text)}'")
         }
 
         fun LogEventBuilder.quarantined(event: ConfigEvent.Quarantined) {

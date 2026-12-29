@@ -52,7 +52,7 @@ internal class Writes<T>(private val live: Live<T>) {
         val next = transform(shown)
         val plan = engine.planner.update(state.resolution, live.targetOf(scope = null), next)
         val problem = problemOf(plan, engine.preparation.resolve(unitsOf(plan), state.extra))
-        if (problem != null) return problem
+        if (problem != null) return observed(problem)
         live.pending = next
         val changes = ConfigChanges.between(
             definition = definition,
@@ -86,7 +86,7 @@ internal class Writes<T>(private val live: Live<T>) {
     suspend fun applied(plan: ConfigPlan, cause: ConfigChangeCause): ConfigResult {
         val resolution = engine.preparation.resolve(unitsOf(plan), live.state.extra)
         val problem = problemOf(plan, resolution)
-        if (problem != null) return problem
+        if (problem != null) return observed(problem)
         val plaintext = (resolution as Resolution.Resolved<T>).plaintext
         val changes = plan.writes.map { write ->
             val unit = live.state.units[write.index]
@@ -96,11 +96,23 @@ internal class Writes<T>(private val live: Live<T>) {
                 beforeText = unit.outer,
                 after = engine.preparation.textOf(unit, write.text),
                 isPrivate = unit.origin in plaintext,
+                migratedFrom = unit.migratedFrom,
             )
         }
         return written(changes, cause) { result ->
             ConfigResult.Applied(result.changes, plan.shadowed, plan.diagnostics + result.diagnostics)
         }
+    }
+
+    fun observed(result: ConfigResult): ConfigResult {
+        val rejected = result as? ConfigResult.Rejected ?: return result
+        val event = ConfigEvent.WriteFailed(
+            definition = definition.id,
+            outcome = Outcomes.nameOf(rejected),
+            reasons = FailureReasons(diagnostics = rejected.diagnostics),
+        )
+        context.telemetry.emit(event)
+        return rejected
     }
 
     suspend fun written(
@@ -174,7 +186,12 @@ internal class Writes<T>(private val live: Live<T>) {
         val result = Outcomes.resultOf(loading)
         val name = Outcomes.nameOf(loading)
         context.telemetry.reloaded(name)
-        context.telemetry.emit(ConfigEvent.ReloadFailed(definition = definition.id, outcome = name))
+        val event = ConfigEvent.ReloadFailed(
+            definition = definition.id,
+            outcome = name,
+            reasons = Outcomes.reasonsOf(loading),
+        )
+        context.telemetry.emit(event)
         return result
     }
 }

@@ -75,12 +75,16 @@ public final class com/davils/konfig/store/ConfigEvent$ManifestQuarantined : com
 }
 
 public final class com/davils/konfig/store/ConfigEvent$OpenFailed : com/davils/konfig/store/ConfigEvent {
+	public final fun getDiagnostics ()Ljava/util/List;
+	public final fun getFailure ()Lcom/davils/konfig/store/storage/StorageFailure;
 	public final fun getOutcome ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/davils/konfig/store/ConfigEvent$Opened : com/davils/konfig/store/ConfigEvent {
+	public final fun getMigratedFrom ()Ljava/util/List;
 	public final fun getResources ()I
+	public final fun getVersion ()I
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -101,6 +105,8 @@ public final class com/davils/konfig/store/ConfigEvent$Recovered : com/davils/ko
 }
 
 public final class com/davils/konfig/store/ConfigEvent$ReloadFailed : com/davils/konfig/store/ConfigEvent {
+	public final fun getDiagnostics ()Ljava/util/List;
+	public final fun getFailure ()Lcom/davils/konfig/store/storage/StorageFailure;
 	public final fun getOutcome ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 }
@@ -121,13 +127,17 @@ public final class com/davils/konfig/store/ConfigEvent$SnapshotRefused : com/dav
 }
 
 public final class com/davils/konfig/store/ConfigEvent$WriteFailed : com/davils/konfig/store/ConfigEvent {
+	public final fun getDiagnostics ()Ljava/util/List;
+	public final fun getFailure ()Lcom/davils/konfig/store/storage/StorageFailure;
 	public final fun getOutcome ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/davils/konfig/store/ConfigEvent$Written : com/davils/konfig/store/ConfigEvent {
 	public final fun getCause ()Lcom/davils/konfig/core/change/ConfigChangeCause;
+	public final fun getMigratedFrom ()Ljava/util/List;
 	public final fun getResources ()I
+	public final fun getVersion ()I
 	public fun toString ()Ljava/lang/String;
 }
 

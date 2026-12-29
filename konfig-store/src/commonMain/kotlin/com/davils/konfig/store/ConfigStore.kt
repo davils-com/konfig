@@ -29,6 +29,7 @@ import com.davils.konfig.store.internal.Outcomes
 import com.davils.konfig.store.internal.Prepared
 import com.davils.konfig.store.internal.Session
 import com.davils.konfig.store.internal.StoreContext
+import com.davils.konfig.store.internal.VersionStep
 import com.davils.konfig.store.storage.StorageFailure
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.concurrency.Guard
@@ -199,10 +200,14 @@ public class ConfigStore internal constructor(public val configuration: ConfigSt
 
     private suspend fun <T> degraded(engine: Engine<T>, loading: Loading.Refusal): Opening<T> {
         val ready = engine.degraded(loading) ?: return Outcomes.openingOf(loading, engine.definition.version)
-        return started(engine, ready, degradation = Outcomes.nameOf(loading))
+        return started(engine, ready, degradation = loading)
     }
 
-    private fun <T> started(engine: Engine<T>, ready: Prepared.Ready<T>, degradation: String? = null): Opening<T> {
+    private fun <T> started(
+        engine: Engine<T>,
+        ready: Prepared.Ready<T>,
+        degradation: Loading.Refusal? = null,
+    ): Opening<T> {
         val session = Session(
             engine,
             ready.state,
@@ -220,11 +225,15 @@ public class ConfigStore internal constructor(public val configuration: ConfigSt
         val event = when (opening) {
             is Opening.Opened -> {
                 val inspection = opening.config.inspect()
-                ConfigEvent.Opened(definition = id, resources = inspection.resources.size)
+                ConfigEvent.Opened(
+                    definition = id,
+                    resources = inspection.resources.size,
+                    versions = VersionStep(from = opening.config.migratedFrom, to = inspection.version),
+                )
             }
 
             is Opening.Invalid, is Opening.Corrupt, is Opening.TooNew, is Opening.Unavailable -> {
-                ConfigEvent.OpenFailed(definition = id, outcome = outcome)
+                ConfigEvent.OpenFailed(definition = id, outcome = outcome, reasons = Outcomes.reasonsOf(opening))
             }
         }
         context.telemetry.emit(event)

@@ -30,5 +30,7 @@ internal class State<T>(
 ) {
     val value: T get() = resolution.value
 
+    val migratedFrom: List<Int> get() = VersionStep.originsOf(units.map(LoadedUnit::migratedFrom))
+
     val isNewer: Boolean get() = units.any(LoadedUnit::isNewer)
 }

@@ -19,13 +19,19 @@ package com.davils.konfig.store
 import com.davils.konfetti.core.Event
 import com.davils.konfetti.core.TopicKey
 import com.davils.konfig.core.change.ConfigChangeCause
+import com.davils.konfig.core.diagnostic.ConfigDiagnostic
+import com.davils.konfig.store.internal.FailureReasons
+import com.davils.konfig.store.internal.VersionStep
+import com.davils.konfig.store.storage.StorageFailure
 
 /**
  * What happened to a configuration of a store, published on the konfetti topic [TOPIC] of the event bus the store
  * was built with.
  *
- * Events show the id of the definition, names of resources, numbers, causes and simple type names only, never a
- * value or a text.
+ * Events show the id of the definition, names of resources, numbers, causes, simple type names and findings only,
+ * never a value or a text. The message of a finding of the validation of an application is what the application wrote,
+ * so it may show a value; the log leaves it out. A path shows the keys of a map and unknown keys as they are, so a
+ * secret must never be a key.
  *
  * @property definition the id of the definition.
  * @since 1.0.0
@@ -37,9 +43,27 @@ public sealed class ConfigEvent(public val definition: String) : Event {
      * @property resources how many resources it read.
      * @since 1.0.0
      */
-    public class Opened internal constructor(definition: String, public val resources: Int) :
-        ConfigEvent(definition) {
-        override fun toString(): String = "Opened($definition, resources=$resources)"
+    public class Opened internal constructor(
+        definition: String,
+        public val resources: Int,
+        private val versions: VersionStep,
+    ) : ConfigEvent(definition) {
+        /**
+         * The version of the definition it was opened with.
+         *
+         * @since 2.2.0
+         */
+        public val version: Int = versions.to
+
+        /**
+         * The older versions of resources that were migrated to [version] only in memory, in ascending order, because
+         * their texts could not be written. A migration that was written is told by [Written] instead.
+         *
+         * @since 2.2.0
+         */
+        public val migratedFrom: List<Int> = versions.from
+
+        override fun toString(): String = "Opened($definition, resources=$resources, $versions)"
     }
 
     /**
@@ -48,8 +72,25 @@ public sealed class ConfigEvent(public val definition: String) : Event {
      * @property outcome the simple name of the [Opening], such as `Corrupt`.
      * @since 1.0.0
      */
-    public class OpenFailed internal constructor(definition: String, public val outcome: String) :
-        ConfigEvent(definition) {
+    public class OpenFailed internal constructor(
+        definition: String,
+        public val outcome: String,
+        reasons: FailureReasons = FailureReasons.NONE,
+    ) : ConfigEvent(definition) {
+        /**
+         * What rejected it, each finding with its rule and its path; empty if it failed for another reason.
+         *
+         * @since 2.2.0
+         */
+        public val diagnostics: List<ConfigDiagnostic> = reasons.diagnostics
+
+        /**
+         * Why the storage failed, or `null` if it did not.
+         *
+         * @since 2.2.0
+         */
+        public val failure: StorageFailure? = reasons.failure
+
         override fun toString(): String = "OpenFailed($definition, $outcome)"
     }
 
@@ -64,18 +105,55 @@ public sealed class ConfigEvent(public val definition: String) : Event {
         definition: String,
         public val cause: ConfigChangeCause,
         public val resources: Int,
+        private val versions: VersionStep,
     ) : ConfigEvent(definition) {
-        override fun toString(): String = "Written($definition, $cause, resources=$resources)"
+        /**
+         * The version the write was made for: the version of the definition, or the older one of a downgrade. A text
+         * that was restored keeps the version it had and is migrated by the next write.
+         *
+         * @since 2.2.0
+         */
+        public val version: Int = versions.to
+
+        /**
+         * The versions the written texts had before this write migrated them to [version], in ascending order; empty
+         * if it migrated none of them.
+         *
+         * @since 2.2.0
+         */
+        public val migratedFrom: List<Int> = versions.from
+
+        override fun toString(): String = "Written($definition, $cause, resources=$resources, $versions)"
     }
 
     /**
-     * A write failed or conflicted; nothing was written.
+     * A write failed, conflicted or was rejected; nothing was written.
      *
-     * @property outcome the simple name of the [ConfigResult], such as `Conflict`.
+     * Since 2.2.0 this also tells an update, a reset or a downgrade that validation, a policy or a missing migration
+     * rejected, with the outcome `Rejected`.
+     *
+     * @property outcome `conflict`, `Rejected` or the name of the [StorageFailure].
      * @since 1.0.0
      */
-    public class WriteFailed internal constructor(definition: String, public val outcome: String) :
-        ConfigEvent(definition) {
+    public class WriteFailed internal constructor(
+        definition: String,
+        public val outcome: String,
+        reasons: FailureReasons = FailureReasons.NONE,
+    ) : ConfigEvent(definition) {
+        /**
+         * What rejected it, each finding with its rule and its path; empty if it failed for another reason.
+         *
+         * @since 2.2.0
+         */
+        public val diagnostics: List<ConfigDiagnostic> = reasons.diagnostics
+
+        /**
+         * Why the storage failed, or `null` if it did not.
+         *
+         * @since 2.2.0
+         */
+        public val failure: StorageFailure? = reasons.failure
+
         override fun toString(): String = "WriteFailed($definition, $outcome)"
     }
 
@@ -96,8 +174,25 @@ public sealed class ConfigEvent(public val definition: String) : Event {
      * @property outcome the simple name of what failed, such as `Corrupt`.
      * @since 1.0.0
      */
-    public class ReloadFailed internal constructor(definition: String, public val outcome: String) :
-        ConfigEvent(definition) {
+    public class ReloadFailed internal constructor(
+        definition: String,
+        public val outcome: String,
+        reasons: FailureReasons = FailureReasons.NONE,
+    ) : ConfigEvent(definition) {
+        /**
+         * What rejected it, each finding with its rule and its path; empty if it failed for another reason.
+         *
+         * @since 2.2.0
+         */
+        public val diagnostics: List<ConfigDiagnostic> = reasons.diagnostics
+
+        /**
+         * Why the storage failed, or `null` if it did not.
+         *
+         * @since 2.2.0
+         */
+        public val failure: StorageFailure? = reasons.failure
+
         override fun toString(): String = "ReloadFailed($definition, $outcome)"
     }
 

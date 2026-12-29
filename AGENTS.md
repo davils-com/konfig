@@ -19,7 +19,7 @@ is published under the Apache License 2.0, with security first.
 | `konfig-store` | `com.davils:konfig-store` | The store: live `Config`s, the `ConfigStorage` SPI with files on a file system of Katalog, key-value storage such as Web Storage and memory, crash-safe journaled writes, history, backup, rollback and downgrade, collections, watching, telemetry and shutdown |
 | `konfig-catalog` | `com.davils:konfig-catalog` | The catalog of an application: exported defaults, schemas and documentation, `index.json` and the `versions.lock` that freezes every released version, and the typed decision whether a new version may ship |
 | `konfig-testing` | `com.davils:konfig-testing` | Test support: the migration contract, the frozen-version contract, the storage contract every `ConfigStorage` passes, fakes of secret resolvers and key-value storage and fault-injecting storage |
-| `konfig-bom` | `com.davils:konfig-bom` | The bill of materials of every module |
+| `konfig-bom` | `com.davils:konfig-bom` | The bill of materials of every module and of its `-jvm` artifact for Maven; `konfigBomCheck` compares the POM with the modules |
 | `build-logic` | - | One convention plugin per Kreate concern, composed by `konfig.serialization-library` for a library module, `konfig.bom` for the BOM and `konfig.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
 `konfig-core` builds on `kore-core`, `knot-environment`, `kotlinx-coroutines-core`, `kotlinx-serialization-core`,
@@ -35,7 +35,7 @@ Java module has the same name. Every library module declares it in `src/jvmMain/
 packages with public API, never an `internal` package. `konfig-testing` has no `module-info.java`, because
 `kore-testing` is an automatic module. `konfig-store` reads `com.davils.kore.kheck` through `com.davils.kollect.core`
 and `com.davils.knot.shutdown`, which both require it transitively, and names it itself once `kore-kheck` ships a module
-descriptor: `kore-kheck` 3.4.1 is an automatic module, and a `requires` of it would need a suppression. `katalog-local`
+descriptor: `kore-kheck` 3.5.0 is an automatic module, and a `requires` of it would need a suppression. `katalog-local`
 declares the module `com.davils.katalog.local` since Katalog 1.1.0 and brings its native libraries to the runtime by
 itself, so `konfig-store` names neither a platform artifact nor a suppression.
 
@@ -147,6 +147,8 @@ not analyse them.
   - Messages are constant sentences and never interpolated. Field keys come from `LogKeys.kt` and start with
     `konfig.`; enums are written by name. A record holds what its event holds, the id of the definition, the kind of
     the storage, names of resources and snapshots, numbers, causes and outcomes, and never a value, a text or a secret.
+    A finding is logged as its code and its pointer only: its message may come from the validation of the application
+    and show a value. A pointer shows the keys of maps and unknown keys, which are never secrets. A failure of the storage is an error, a rejection and a conflict are warnings.
   - `LoggingCostTest` keeps the disabled path to one level check per record and free of allocations, and the secret
     property test of `SecretsTest` reads every record.
 
@@ -220,7 +222,8 @@ declares. Konfig is built so that a mistake of a caller fails closed.
   suite through `konfig.testing`. Detekt, Kover, Kotest, Trivy, the compiler and publishing are configured only in
   `build-logic`, through Kreate.
 - `build-logic` holds no Kotlin classes, no tasks of its own and no Gradle API calls beyond reading the version
-  catalog. What Kreate cannot express yet is added to Kreate, never programmed here.
+  catalog, with one exception: `BomCheck`, the task behind `konfigBomCheck`. What Kreate cannot express yet is added to
+  Kreate, never programmed here.
 - Every plugin in `build-logic` configures one Kreate concern and applies `konfig.base`:
 
   | Plugin | Configures |

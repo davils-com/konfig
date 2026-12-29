@@ -25,4 +25,5 @@ internal data class Change(
     val beforeText: String?,
     val after: String?,
     val isPrivate: Boolean = false,
+    val migratedFrom: Int? = null,
 )

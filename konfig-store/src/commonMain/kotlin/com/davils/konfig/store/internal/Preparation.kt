@@ -153,8 +153,14 @@ internal class Preparation<T>(
 
     private fun pendingOf(unit: LoadedUnit, section: String?): Change? {
         val text = section?.let { found -> textOf(unit, found) } ?: return null
-        return Change(resource = unit.resource, before = unit.stamp, beforeText = unit.outer, after = text)
-            .takeIf { context.storage.canonicalOf(unit.resource, text) != unit.outer }
+        val change = Change(
+            resource = unit.resource,
+            before = unit.stamp,
+            beforeText = unit.outer,
+            after = text,
+            migratedFrom = unit.migratedFrom,
+        )
+        return change.takeIf { context.storage.canonicalOf(unit.resource, text) != unit.outer }
     }
 
     private data class ExtraReading(val layers: List<ConfigLayer>, val diagnostics: List<ConfigDiagnostic>)

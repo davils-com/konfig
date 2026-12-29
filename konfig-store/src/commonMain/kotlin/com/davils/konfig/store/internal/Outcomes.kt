@@ -27,17 +27,25 @@ internal object Outcomes {
     private const val NEWER: String = "a resource was written by a newer version of the definition"
 
     fun openingOf(loading: Loading.Refusal, version: Int): Opening<Nothing> = when (loading) {
-        is Loading.Corrupt -> Opening.Corrupt(loading.resource.name, loading.diagnostics)
+        is Loading.Corrupt -> {
+            Opening.Corrupt(loading.resource.name, loading.diagnostics)
+        }
 
-        is Loading.TooNew -> Opening.TooNew(
-            resource = loading.resource.name,
-            stored = loading.stored,
-            supported = version,
-        )
+        is Loading.TooNew -> {
+            Opening.TooNew(
+                resource = loading.resource.name,
+                stored = loading.stored,
+                supported = version,
+            )
+        }
 
-        is Loading.Invalid -> Opening.Invalid(loading.diagnostics)
+        is Loading.Invalid -> {
+            Opening.Invalid(loading.diagnostics)
+        }
 
-        is Loading.Unavailable -> Opening.Unavailable(loading.resource?.name, loading.failure)
+        is Loading.Unavailable -> {
+            Opening.Unavailable(loading.resource?.name, loading.failure)
+        }
     }
 
     fun resultOf(loading: Loading.Refusal): ConfigResult = when (loading) {
@@ -45,6 +53,20 @@ internal object Outcomes {
         is Loading.TooNew -> ConfigResult.ReadOnly(NEWER)
         is Loading.Invalid -> ConfigResult.Rejected(loading.diagnostics)
         is Loading.Unavailable -> ConfigResult.Failed(loading.resource?.name, loading.failure)
+    }
+
+    fun reasonsOf(loading: Loading.Refusal): FailureReasons = when (loading) {
+        is Loading.Corrupt -> FailureReasons(diagnostics = loading.diagnostics)
+        is Loading.Invalid -> FailureReasons(diagnostics = loading.diagnostics)
+        is Loading.Unavailable -> FailureReasons(failure = loading.failure)
+        is Loading.TooNew -> FailureReasons.NONE
+    }
+
+    fun reasonsOf(opening: Opening<*>): FailureReasons = when (opening) {
+        is Opening.Corrupt -> FailureReasons(diagnostics = opening.diagnostics)
+        is Opening.Invalid -> FailureReasons(diagnostics = opening.diagnostics)
+        is Opening.Unavailable -> FailureReasons(failure = opening.failure)
+        is Opening.Opened, is Opening.TooNew -> FailureReasons.NONE
     }
 
     fun failedOf(resource: Resource?, failure: StorageFailure, context: StoreContext): ConfigResult {

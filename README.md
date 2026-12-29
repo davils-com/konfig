@@ -43,7 +43,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:konfig-bom:2.1.0"))
+    implementation(platform("com.davils:konfig-bom:2.2.0"))
     implementation("com.davils:konfig-store")
     implementation("com.davils:konfig-catalog")
     testImplementation("com.davils:konfig-testing")
@@ -52,6 +52,37 @@ dependencies {
 
 In a multiplatform project, declare it in `commonMain`; Gradle picks the artifact of each target. A Maven build names
 the JVM artifacts directly, such as `com.davils:konfig-store-jvm`.
+
+A Maven build imports the BOM, which manages the JVM artifact of every module:
+
+```xml
+<!-- pom.xml -->
+<repositories>
+    <repository>
+        <id>davils</id>
+        <url>https://repo.davils.com/releases</url>
+    </repository>
+</repositories>
+
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.davils</groupId>
+            <artifactId>konfig-bom</artifactId>
+            <version>2.2.0</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+
+<dependencies>
+    <dependency>
+        <groupId>com.davils</groupId>
+        <artifactId>konfig-store-jvm</artifactId>
+    </dependency>
+</dependencies>
+```
 
 ## Configuration
 
@@ -115,6 +146,27 @@ be handled.
 - **Catalog** (`konfig-catalog`): exports the defaults, the schema and Markdown documentation of every
   definition with `index.json` and a `versions.lock` that freezes every released version, and refuses a new version
   that lowers a version, edits a released one, lacks a migration or breaks compatibility.
+
+## Logging
+
+A store writes one record for each of its events to the `Logger` of `kore-kheck` set in `logger`, on the child logger
+`store`. Without a logger nothing is written, and a disabled level costs one check.
+
+| Level | Record | Fields besides `konfig.definition` and `konfig.storage` |
+|---|---|---|
+| Info | A configuration was opened | `konfig.resources`, `konfig.version`, `konfig.migrated_from` if it was migrated only in memory |
+| Info | Resources were written, also by a migration or a downgrade | `konfig.cause`, `konfig.resources`, `konfig.version`, `konfig.migrated_from` |
+| Info | A configuration was reloaded, a snapshot was restored | `konfig.changes`, `konfig.snapshot` |
+| Warn | An opening, a write or a reload was rejected, or a write conflicted | `konfig.outcome`, `konfig.findings`, `konfig.finding_count` |
+| Error | An opening, a write or a reload failed because the storage or the store could not do it, such as a closed store | `konfig.outcome`, `konfig.failure` |
+| Warn | An interrupted write was settled, coalesced changes were dropped, a snapshot was not kept | `konfig.outcome`, `konfig.code` |
+| Error | A corrupt resource or manifest was set aside | `konfig.resource`, `konfig.quarantine` |
+| Debug | A configuration was closed | - |
+
+A finding is the code of the rule and the path of the value, such as `konfig.type at '/port'`; at most 16 are listed.
+**No record shows a value, a text or a message of your own validation.** A path shows the keys of a map and unknown keys
+as they are, so never use a secret as a key. Konfig does not know who changes a configuration; log that next to your call of `update`. `konfig-core` and
+`konfig-catalog` write nothing and return what they find to the caller.
 
 ## Testing
 

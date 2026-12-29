@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.2.0 - 2026-12-29
+
+### Added
+
+- **The log and the events of a store tell which version was opened, what was migrated and why something was refused**
+  ([#1](https://github.com/davils-com/konfig/issues/1)).
+  - `ConfigEvent.Opened` and `ConfigEvent.Written` have `version` and `migratedFrom`, logged as `konfig.version` and
+    `konfig.migrated_from`.
+  - `ConfigEvent.OpenFailed`, `WriteFailed` and `ReloadFailed` have `diagnostics` and `failure`. The log shows the code
+    and the path of at most 16 findings in `konfig.findings`, their number in `konfig.finding_count`, and the failure of
+    the storage in `konfig.failure`. It never shows a value or the message of a finding.
+  - The README describes every record in its section "Logging".
+
+### Changed
+
+- **A change that validation or a policy rejects is now an event and a record**, `ConfigEvent.WriteFailed` with the
+  outcome `Rejected`. Until now only the caller of `update`, `reset` or `downgrade` learned of it.
+- A failure of the storage while a configuration is opened, written or reloaded is logged at the level Error instead of
+  Warn. A rejection and a conflict stay at Warn.
+- **Konfig builds on Kore 3.5.0, konfetti 2.1.2, kollect 3.1.0, knot 4.0.1, katalog 2.0.2, kaml 1.3.0, Kreate 5.12.2 and
+  the pipeline of kotlin-workflow 2.2.0.** The JVM variants of every module now declare `org.gradle.jvm.version` 25, so
+  Gradle refuses Konfig on an older JDK when it resolves the dependencies and not at run time.
+
+### Fixed
+
+- **`konfig-bom` manages the `-jvm` artifact of every module**, such as `com.davils:konfig-store-jvm`, so a Maven build
+  that imports it needs no version of its own for them.
+
 ## 2.1.0 - 2026-12-19
 
 ### Added

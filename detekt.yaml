@@ -57,7 +57,7 @@ comments:
     active: true
   DocumentationOverPrivateProperty:
     active: true
-  # Detekt 2.0.0-alpha.6 reads the template inline only; kreateLicenseHeaderCheck covers the files Detekt never reads.
+  # Detekt reads the template inline only; kreateLicenseHeaderCheck covers the files Detekt never reads.
   AbsentOrWrongFileLicense:
     active: true
     licenseTemplateIsRegex: false
@@ -114,7 +114,21 @@ ktlint:
   SpacingAroundSquareBrackets:
     active: false
 
+coroutines:
+  # The rule asks exceptions with fields to implement StackTraceRecoverable, an experimental API, which would become
+  # part of public signatures. The fields carry the typed failure and stay readable without a copy.
+  MissingStackTraceRecoverable:
+    active: false
+
 potential-bugs:
+  # Tests included: a test never needs lateinit either.
+  LateinitUsage:
+    active: true
+    excludes: []
+  UnnamedParameterUse:
+    active: true
+
+standard-library:
   # Tests keep handlers and installations open on purpose, to inspect them after the act.
   MissingUseCall:
     active: true
@@ -123,12 +137,6 @@ potential-bugs:
   DontDowncastCollectionTypes:
     active: true
     excludes: *testSources
-  # Tests included: a test never needs lateinit either.
-  LateinitUsage:
-    active: true
-    excludes: []
-  UnnamedParameterUse:
-    active: true
 
 style:
   ForbiddenComment:

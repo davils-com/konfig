@@ -1,14 +1,14 @@
 [versions]
 kotlin = "2.5.0"
-kreate = "5.12.0"
+kreate = "5.12.2"
 
 # davils
-kore = "3.4.1"
-konfetti = "2.1.1"
-kollect = "3.0.0"
-knot = "4.0.0"
-katalog = "2.0.0"
-kaml = "1.2.1"
+kore = "3.5.0"
+konfetti = "2.1.2"
+kollect = "3.1.0"
+knot = "4.0.1"
+katalog = "2.0.2"
+kaml = "1.3.0"
 
 # kotlinx
 coroutines = "1.11.0"
@@ -20,7 +20,11 @@ tooling-jackson = "2.23.1"
 #noinspection UnusedVersionCatalogEntry
 tooling-bouncycastle = "1.87"
 #noinspection UnusedVersionCatalogEntry
-tooling-opentelemetry = "1.69.0"
+tooling-opentelemetry = "1.69.1"
+#noinspection UnusedVersionCatalogEntry
+tooling-guava = "33.8.0-jre"
+#noinspection UnusedVersionCatalogEntry
+tooling-lz4 = "1.17.1"
 
 [libraries]
 # kore

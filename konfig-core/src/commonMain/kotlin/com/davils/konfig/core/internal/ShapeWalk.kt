@@ -58,17 +58,27 @@ internal class ShapeWalk(private val root: SerialDescriptor, private val discrim
         val descriptor = position.descriptor
         val child = position.pointer.child(token)
         return when (Shapes.kindOf(descriptor)) {
-            Shapes.Kind.Record -> recordChild(position, Shapes.unwrapped(descriptor), token)
-
-            Shapes.Kind.Sealed -> sealedChild(position, node, token)
-
-            Shapes.Kind.Items -> NodePaths.indexOf(token)?.let {
-                Position(child, Shapes.itemOf(descriptor), position.restartAt)
+            Shapes.Kind.Record -> {
+                recordChild(position, Shapes.unwrapped(descriptor), token)
             }
 
-            Shapes.Kind.Entries -> Position(child, Shapes.valueOf(descriptor), position.restartAt)
+            Shapes.Kind.Sealed -> {
+                sealedChild(position, node, token)
+            }
 
-            Shapes.Kind.Leaf, Shapes.Kind.Opaque -> null
+            Shapes.Kind.Items -> {
+                NodePaths.indexOf(token)?.let {
+                    Position(child, Shapes.itemOf(descriptor), position.restartAt)
+                }
+            }
+
+            Shapes.Kind.Entries -> {
+                Position(child, Shapes.valueOf(descriptor), position.restartAt)
+            }
+
+            Shapes.Kind.Leaf, Shapes.Kind.Opaque -> {
+                null
+            }
         }
     }
 
@@ -101,20 +111,28 @@ internal class ShapeWalk(private val root: SerialDescriptor, private val discrim
             visits += Visit(position, node)
             val descriptor = position.descriptor
             when (Shapes.kindOf(descriptor)) {
-                Shapes.Kind.Record -> record(
-                    node = node,
-                    position = position,
-                    record = Shapes.unwrapped(descriptor),
-                    reserved = emptySet(),
-                )
+                Shapes.Kind.Record -> {
+                    record(
+                        node = node,
+                        position = position,
+                        record = Shapes.unwrapped(descriptor),
+                        reserved = emptySet(),
+                    )
+                }
 
-                Shapes.Kind.Sealed -> sealed(node, position)
+                Shapes.Kind.Sealed -> {
+                    sealed(node, position)
+                }
 
-                Shapes.Kind.Items -> items(node, position)
+                Shapes.Kind.Items -> {
+                    items(node, position)
+                }
 
-                Shapes.Kind.Entries -> entries(node, position)
+                Shapes.Kind.Entries -> {
+                    entries(node, position)
+                }
 
-                Shapes.Kind.Leaf, Shapes.Kind.Opaque -> Unit
+                Shapes.Kind.Leaf, Shapes.Kind.Opaque -> {}
             }
         }
 

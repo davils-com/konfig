@@ -65,15 +65,23 @@ internal class History(private val context: StoreContext, private val id: String
 
     suspend fun manifest(): Attempt<ManifestRecord> =
         when (val read = storage.read(manifest, context.maxManifestLength)) {
-            ResourceRead.Absent -> Attempt.Ok(ManifestRecord(emptyList()))
+            ResourceRead.Absent -> {
+                Attempt.Ok(ManifestRecord(emptyList()))
+            }
 
-            is ResourceRead.Present -> parsed(read)
+            is ResourceRead.Present -> {
+                parsed(read)
+            }
 
-            is ResourceRead.TooLarge -> quarantined(
-                Quarantine(resource = manifest, text = "", stamp = null, kind = Quarantines.CORRUPT),
-            )
+            is ResourceRead.TooLarge -> {
+                quarantined(
+                    Quarantine(resource = manifest, text = "", stamp = null, kind = Quarantines.CORRUPT),
+                )
+            }
 
-            is ResourceRead.Failed -> Attempt.Refused(manifest, read.failure)
+            is ResourceRead.Failed -> {
+                Attempt.Refused(manifest, read.failure)
+            }
         }
 
     suspend fun record(snapshot: SnapshotRecord): StorageFailure? = when (val plan = planned(snapshot)) {

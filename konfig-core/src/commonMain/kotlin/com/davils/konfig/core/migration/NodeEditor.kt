@@ -185,14 +185,20 @@ public class NodeEditor internal constructor(root: YamlNode, private val format:
     }
 
     private fun edited(value: YamlNode, step: NodeEditor.() -> Unit): YamlNode = when (value) {
-        is YamlNode.Sequence -> NodePaths.rebuilt(value, value.items.map { item -> editedItem(item, step) })
+        is YamlNode.Sequence -> {
+            NodePaths.rebuilt(value, value.items.map { item -> editedItem(item, step) })
+        }
 
-        is YamlNode.Mapping -> NodePaths.rebuilt(
-            value,
-            value.entries.map { entry -> YamlEntry(key = entry.key, value = editedItem(entry.value, step)) },
-        )
+        is YamlNode.Mapping -> {
+            NodePaths.rebuilt(
+                value,
+                value.entries.map { entry -> YamlEntry(key = entry.key, value = editedItem(entry.value, step)) },
+            )
+        }
 
-        is YamlNode.Scalar -> value
+        is YamlNode.Scalar -> {
+            value
+        }
     }
 
     private fun editedItem(item: YamlNode, step: NodeEditor.() -> Unit): YamlNode {

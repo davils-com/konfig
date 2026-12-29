@@ -52,8 +52,13 @@ public sealed interface Resolution<out T> {
     /**
      * The configuration is valid.
      *
+     * @param T the type of the model.
      * @property value the decoded and validated value, with every secret reference resolved.
      * @property origins see [Resolution.origins].
+     * @param diagnostics see [Resolution.diagnostics].
+     * @param leases how long each resolved secret stays valid.
+     * @param unknown the pointers of the keys the model does not know.
+     * @param plaintext the documents that hold a secret in plain text.
      * @since 1.0.0
      */
     public class Resolved<out T> internal constructor(

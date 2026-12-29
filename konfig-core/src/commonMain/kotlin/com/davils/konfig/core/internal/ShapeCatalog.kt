@@ -46,19 +46,31 @@ internal class ShapeCatalog(root: SerialDescriptor) {
     private fun visit(step: Step) {
         val descriptor = step.descriptor
         when (Shapes.kindOf(descriptor)) {
-            Shapes.Kind.Record -> record(step, Shapes.unwrapped(descriptor))
-
-            Shapes.Kind.Sealed -> Shapes.subclassesOf(descriptor).forEach { subclass ->
-                record(step.copy(isReachable = false), subclass)
+            Shapes.Kind.Record -> {
+                record(step, Shapes.unwrapped(descriptor))
             }
 
-            Shapes.Kind.Items -> visit(childOf(step, Shapes.itemOf(descriptor), ANY))
+            Shapes.Kind.Sealed -> {
+                Shapes.subclassesOf(descriptor).forEach { subclass ->
+                    record(step.copy(isReachable = false), subclass)
+                }
+            }
 
-            Shapes.Kind.Entries -> visit(childOf(step, Shapes.valueOf(descriptor), ANY).copy(isMapFree = false))
+            Shapes.Kind.Items -> {
+                visit(childOf(step, Shapes.itemOf(descriptor), ANY))
+            }
 
-            Shapes.Kind.Leaf -> hasSecrets = hasSecrets || Shapes.isSecret(descriptor)
+            Shapes.Kind.Entries -> {
+                visit(childOf(step, Shapes.valueOf(descriptor), ANY).copy(isMapFree = false))
+            }
 
-            Shapes.Kind.Opaque -> hasSecrets = true
+            Shapes.Kind.Leaf -> {
+                hasSecrets = hasSecrets || Shapes.isSecret(descriptor)
+            }
+
+            Shapes.Kind.Opaque -> {
+                hasSecrets = true
+            }
         }
     }
 

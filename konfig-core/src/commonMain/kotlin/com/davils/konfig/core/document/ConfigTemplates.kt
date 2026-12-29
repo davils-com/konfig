@@ -80,17 +80,23 @@ public object ConfigTemplates {
 
     private fun commented(builder: YamlCommentsBuilder, node: YamlNode, descriptor: SerialDescriptor) {
         when (Shapes.kindOf(descriptor)) {
-            Shapes.Kind.Record -> record(builder, node, Shapes.unwrapped(descriptor))
-
-            Shapes.Kind.Items -> NodePaths.itemsOf(node).forEach { item ->
-                commented(builder, item, Shapes.itemOf(descriptor))
+            Shapes.Kind.Record -> {
+                record(builder, node, Shapes.unwrapped(descriptor))
             }
 
-            Shapes.Kind.Entries -> NodePaths.entriesOf(node).forEach { entry ->
-                commented(builder, entry.value, Shapes.valueOf(descriptor))
+            Shapes.Kind.Items -> {
+                NodePaths.itemsOf(node).forEach { item ->
+                    commented(builder, item, Shapes.itemOf(descriptor))
+                }
             }
 
-            Shapes.Kind.Sealed, Shapes.Kind.Leaf, Shapes.Kind.Opaque -> Unit
+            Shapes.Kind.Entries -> {
+                NodePaths.entriesOf(node).forEach { entry ->
+                    commented(builder, entry.value, Shapes.valueOf(descriptor))
+                }
+            }
+
+            Shapes.Kind.Sealed, Shapes.Kind.Leaf, Shapes.Kind.Opaque -> {}
         }
     }
 

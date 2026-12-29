@@ -114,12 +114,18 @@ internal class Generations(
             layout.headOfBase(base),
         )
     ) {
-        is KeyValueRead.Value -> GenerationHead.parse(read.value)?.let { head ->
-            (head.retired + head.own).map(Retired::generation).toSet()
+        is KeyValueRead.Value -> {
+            GenerationHead.parse(read.value)?.let { head ->
+                (head.retired + head.own).map(Retired::generation).toSet()
+            }
         }
 
-        KeyValueRead.Absent -> emptySet()
+        KeyValueRead.Absent -> {
+            emptySet()
+        }
 
-        is KeyValueRead.Failed -> null
+        is KeyValueRead.Failed -> {
+            null
+        }
     }
 }

@@ -49,6 +49,8 @@ import com.davils.kore.core.validation.violation.ViolationCode
  * covers its pointer; a value that equals what lies beneath that layer is removed from it instead when
  * [isDefaultElided], and an inherited value that is removed is marked with `!delete`. A planner does no I/O.
  *
+ * @param T the type of the model.
+ * @param definition the configuration.
  * @property isDefaultElided whether a value that equals what lies beneath is removed instead of written.
  * @since 1.0.0
  */

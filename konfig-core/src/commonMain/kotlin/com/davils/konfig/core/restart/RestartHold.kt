@@ -25,7 +25,9 @@ import com.davils.kore.core.collection.immutableList
 /**
  * The value a program uses while values that need a restart are held, created by [RestartHolding.hold].
  *
+ * @param T the type of the model.
  * @property value the new value, except below every pending pointer, where it keeps the value of the start.
+ * @param pending the properties whose new value waits for a restart.
  * @since 1.0.0
  */
 public class RestartHold<out T> internal constructor(public val value: T, pending: List<JsonPointer>) {

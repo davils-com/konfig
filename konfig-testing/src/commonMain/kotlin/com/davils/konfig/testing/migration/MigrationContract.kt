@@ -46,9 +46,14 @@ import com.davils.kore.core.validation.ValidationScope
  * The work grows with the samples times the square of the versions; both are bounded by
  * [TestingLimits.MAX_SAMPLES] and [ConfigurationLimits.MAX_MIGRATION_STEPS].
  *
+ * @param T the type of the model.
  * @property definition the definition.
+ * @param samples the texts of older versions to check.
+ * @param resolver the resolver that decodes an upgraded sample.
  * @property unknownKey the key added to every sample to check that unknown keys survive.
  * @property isEveryVersionSampled whether every version needs a sample.
+ * @param isOverflowing whether more samples were declared than allowed.
+ * @param unencodable how many samples could not be encoded.
  * @since 1.0.0
  */
 public class MigrationContract<T> internal constructor(

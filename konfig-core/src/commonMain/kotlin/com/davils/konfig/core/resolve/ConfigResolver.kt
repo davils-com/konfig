@@ -63,7 +63,10 @@ private val SCHEME: NameRule = nameRule {
  *
  * A resolver is immutable and safe to share; [resolve] can run concurrently.
  *
+ * @param T the type of the model.
  * @property definition the configuration.
+ * @param defaults the value beneath every layer, or `null` for the defaults of the model.
+ * @param resolvers the resolvers of secret references.
  * @property timeout how long a secret resolver may take for one reference.
  * @since 1.0.0
  */
@@ -115,11 +118,15 @@ public class ConfigResolver<T> internal constructor(
 
     private fun decoded(resolving: Resolving, secrets: SecretPass.SecretOutcome): Resolution<T> =
         when (val decoding = definition.revealing.decodeOrFailure(definition.serializer, secrets.node)) {
-            is YamlDecoding.Failed -> resolving.rejected(
-                resolving.findings.decoding(resolving.walked, decoding.diagnostics),
-            )
+            is YamlDecoding.Failed -> {
+                resolving.rejected(
+                    resolving.findings.decoding(resolving.walked, decoding.diagnostics),
+                )
+            }
 
-            is YamlDecoding.Decoded -> validated(resolving, secrets, decoding.value)
+            is YamlDecoding.Decoded -> {
+                validated(resolving, secrets, decoding.value)
+            }
         }
 
     private fun validated(resolving: Resolving, secrets: SecretPass.SecretOutcome, value: T): Resolution<T> {

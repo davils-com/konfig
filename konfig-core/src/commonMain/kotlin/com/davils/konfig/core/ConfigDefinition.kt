@@ -65,11 +65,15 @@ private val ID: NameRule = nameRule {
  * A definition is immutable and safe to share. It does no I/O; documents, resolvers and planners use it to read,
  * merge, validate and write the texts a store hands over.
  *
+ * @param T the type of the model.
  * @property id see [configuration].
  * @property serializer the serializer of the model.
  * @property version see [ConfigDefinitionBuilder.version].
+ * @param unversioned the version a text without a version has, or `null` for the current one.
+ * @param steps the migrations that lead to the current version.
  * @property policies how unknown keys, secrets in plain text and rejected configurations are treated.
  * @property limits the limits of the texts, includes and overrides.
+ * @param validation the rules of the application for the value, or `null` for none.
  * @since 1.0.0
  */
 public class ConfigDefinition<T> internal constructor(

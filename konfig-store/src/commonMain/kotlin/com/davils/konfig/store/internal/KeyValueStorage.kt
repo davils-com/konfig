@@ -88,19 +88,27 @@ internal class KeyValueStorage(private val store: KeyValueStore, private val opt
     override fun toString(): String = "KeyValueStorage(${store.kind}, prefix=${options.prefix})"
 
     private suspend fun readOnce(resource: Resource, maxSize: Long): Reading = when (val found = headOf(resource)) {
-        is Attempt.Ok -> found.value?.let { head -> generationRead(resource, head, maxSize) }
-            ?: Reading.Done(ResourceRead.Absent)
+        is Attempt.Ok -> {
+            found.value?.let { head -> generationRead(resource, head, maxSize) }
+                ?: Reading.Done(ResourceRead.Absent)
+        }
 
-        is Attempt.Refused -> Reading.Done(ResourceRead.Failed(found.failure))
+        is Attempt.Refused -> {
+            Reading.Done(ResourceRead.Failed(found.failure))
+        }
     }
 
     private suspend fun generationRead(resource: Resource, head: GenerationHead, maxSize: Long): Reading =
         when (val suffixes = generations.suffixesOf(resource, head.own)) {
-            is Attempt.Ok -> suffixes.value?.let { found ->
-                leavesRead(resource = resource, head = head, suffixes = found, maxSize = maxSize)
-            } ?: Reading.Retry
+            is Attempt.Ok -> {
+                suffixes.value?.let { found ->
+                    leavesRead(resource = resource, head = head, suffixes = found, maxSize = maxSize)
+                } ?: Reading.Retry
+            }
 
-            is Attempt.Refused -> Reading.Done(ResourceRead.Failed(suffixes.failure))
+            is Attempt.Refused -> {
+                Reading.Done(ResourceRead.Failed(suffixes.failure))
+            }
         }
 
     private suspend fun leavesRead(
@@ -211,12 +219,18 @@ internal class KeyValueStorage(private val store: KeyValueStore, private val opt
 
     private suspend fun headOf(resource: Resource): Attempt<GenerationHead?> =
         when (val read = store.get(layout.headOf(resource))) {
-            is KeyValueRead.Value -> GenerationHead.parse(read.value)?.let { head -> Attempt.Ok(head) }
-                ?: Attempt.Refused(resource, StorageFailure.Corrupt)
+            is KeyValueRead.Value -> {
+                GenerationHead.parse(read.value)?.let { head -> Attempt.Ok(head) }
+                    ?: Attempt.Refused(resource, StorageFailure.Corrupt)
+            }
 
-            KeyValueRead.Absent -> Attempt.Ok(null)
+            KeyValueRead.Absent -> {
+                Attempt.Ok(null)
+            }
 
-            is KeyValueRead.Failed -> Attempt.Refused(resource, read.failure)
+            is KeyValueRead.Failed -> {
+                Attempt.Refused(resource, read.failure)
+            }
         }
 
     private fun changeOf(change: KeyValueChange): ResourceChange? = when (change) {

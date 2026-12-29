@@ -156,17 +156,23 @@ public object ConfigDocuments {
     }
 
     private fun includeOf(item: YamlNode): ConfigInclude? = when (item) {
-        is YamlNode.Scalar -> item.string()?.let { location ->
-            ConfigInclude(
-                location = location,
-                isOptional = false,
-                at = JsonPointer.ROOT,
-            )
+        is YamlNode.Scalar -> {
+            item.string()?.let { location ->
+                ConfigInclude(
+                    location = location,
+                    isOptional = false,
+                    at = JsonPointer.ROOT,
+                )
+            }
         }
 
-        is YamlNode.Mapping -> mappedInclude(item)
+        is YamlNode.Mapping -> {
+            mappedInclude(item)
+        }
 
-        is YamlNode.Sequence -> null
+        is YamlNode.Sequence -> {
+            null
+        }
     }
 
     private fun mappedInclude(mapping: YamlNode.Mapping): ConfigInclude? {

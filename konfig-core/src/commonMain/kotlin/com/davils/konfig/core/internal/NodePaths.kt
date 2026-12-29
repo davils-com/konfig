@@ -112,7 +112,7 @@ internal object NodePaths {
         val existing = mapping.entries.firstOrNull { entry -> keyOf(entry) == head }
         if (existing == null) {
             val added = YamlEntry(key = yamlScalar(head), value = with(null, rest, value))
-            return rebuilt(mapping, mapping.entries.plus(added))
+            return rebuilt(mapping, mapping.entries + added)
         }
         val entry = YamlEntry(key = existing.key, value = with(existing.value, rest, value))
         return rebuilt(

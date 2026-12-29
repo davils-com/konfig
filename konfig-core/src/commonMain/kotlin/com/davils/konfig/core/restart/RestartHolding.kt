@@ -32,6 +32,8 @@ import com.davils.konfig.core.internal.Pointers
  * new holding with its first value, and [acceptRestart] makes a new value the boot value once the program applied
  * it, such as after restarting a server. A holding is immutable and safe to share.
  *
+ * @param T the type of the model.
+ * @param definition the configuration.
  * @property boot the value the program started with.
  * @since 1.0.0
  */
